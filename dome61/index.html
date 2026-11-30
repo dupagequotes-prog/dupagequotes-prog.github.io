@@ -1,0 +1,82 @@
+<title>Dome 61 Student Deals</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap"><style>
+:root{--bg:#1f2a20;--card:#2a382b;--line:#3d4e3e;--fg:#f3f4f0;--mut:#b9c4b6;--gold:#e9c98a;--wine:#a3303a;--ok:#9ad49a;--bad:#f0a0a0}
+html{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:2.1rem;color:var(--gold);line-height:1.1}
+h2{font-size:1.35rem;color:var(--gold);margin:32px 0 12px}
+p{margin:6px 0;color:var(--mut)}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.price{font:700 1.7rem 'Playfair Display',Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.was{color:var(--mut);text-decoration:line-through;font-size:.9rem;font-variant-numeric:tabular-nums}
+.save{display:inline-block;background:var(--gold);color:#2a2a1a;font-weight:700;font-size:.78rem;padding:2px 9px;border-radius:99px}
+.tag{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+ul{margin:8px 0 0;padding-left:18px;color:var(--fg)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin:3px 6px 3px 0;font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.scroll{overflow-x:auto}
+input{background:#18221a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:76px;font:inherit;text-align:right}
+input:focus-visible{outline:2px solid var(--gold)}
+.good{color:var(--ok)}.warn{color:var(--bad)}
+.note{font-size:.85rem;color:var(--mut)}
+
+.tabs{display:flex;gap:8px;margin:18px 0 6px}
+.tabs button{flex:1;background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:10px;font:600 .95rem Inter,system-ui,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);color:#2a2a1a;border-color:var(--gold)}
+.tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.thumbs{display:flex;gap:8px;margin:12px 0 4px;flex-wrap:wrap}
+.thumbs img,.thumbs .ic{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#1b241c;border:1px solid var(--line)}
+.thumbs .ic{display:flex;align-items:center;justify-content:center}
+.when{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:5px 14px;font-size:.85rem;margin-top:10px}
+.beer{display:flex;gap:14px}
+.beer img{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;background:#1b241c}
+.beer .body{flex:1;min-width:0}
+.sz{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums;padding-top:6px}
+.sz b{color:var(--gold)}
+</style>
+<div class="wrap">
+<p class="eyebrow">Dome 61 · Student deals</p>
+<h1>Eat well. Pay less.</h1>
+<p>Pick a combo from our own menu at a student price.</p>
+<span class="when">Every Thursday · 9 pm to 1 am</span>
+<div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">Combos</button><button role="tab" id="t2" aria-selected="false">Beers</button></div>
+<div id="combos"></div>
+<div id="beers" hidden></div>
+<p class="note" style="margin-top:20px">Prices in euro. Combos are subject to availability. Pizza is served as a tray portion. Table service charge of €1.50 per person applies.</p>
+</div>
+<script>
+const D={"parts": {"pizza": {"label": "Roman pizza tray portion (Mortadella or Porchetta)", "list": 8, "cost": 2.4}, "fried": {"label": "Fried bite (\u20ac6 item)", "list": 6, "cost": 1.8}, "panino": {"label": "Panino (Romolo, Numa or Tullo)", "list": 10, "cost": 3.0}, "mixed": {"label": "Mixed fries to share", "list": 10, "cost": 3.0}, "beer": {"label": "Small draft beer (20 cl)", "list": 4, "cost": 0.9}, "wine": {"label": "Glass of house wine", "list": 5, "cost": 1.2}, "cock": {"label": "Classic cocktail / spritz", "list": 8, "cost": 1.8}}, "combos": [{"id": "pizza-pint", "name": "Pizza & Pint", "tag": "Most popular pick", "parts": {"pizza": 1, "beer": 1}, "price": 9, "who": "1 person"}, {"id": "pizza-wine", "name": "Pizza & Wine", "tag": "", "parts": {"pizza": 1, "wine": 1}, "price": 10, "who": "1 person"}, {"id": "pizza-spritz", "name": "Pizza & Spritz", "tag": "", "parts": {"pizza": 1, "cock": 1}, "price": 12, "who": "1 person"}, {"id": "fry-up", "name": "Fry Up", "tag": "Cheapest meal", "parts": {"fried": 1, "beer": 1}, "price": 7, "who": "1 person"}, {"id": "panino-pint", "name": "Panino & Pint", "tag": "", "parts": {"panino": 1, "beer": 1}, "price": 11, "who": "1 person"}, {"id": "two-spritz", "name": "Two Spritz", "tag": "Drinks only", "parts": {"cock": 2}, "price": 14, "who": "2 people"}, {"id": "wine-share", "name": "Wine & Share", "tag": "", "parts": {"wine": 2, "fried": 1}, "price": 12, "who": "2 people"}, {"id": "squad", "name": "Squad Table", "tag": "Best per person", "parts": {"pizza": 2, "mixed": 1, "beer": 4}, "price": 32, "who": "4 people"}]},B=[{"n": "Stella Artois", "img": "stella", "d": "Premier lager, 5.0%", "s": [["Small 20 cl", 4, true]]}, {"n": "Peroni Gran Riserva", "img": "peroni", "d": "Pure malt lager, 6.6%", "s": [["Small 20 cl", 4.5, true]]}, {"n": "Franziskaner Weiss", "img": "weiss", "d": "Unfiltered wheat beer, 5.0%", "s": [["Small 30 cl", 5, true]]}, {"n": "Guinness", "img": "guinness", "d": "Irish stout, 4.2%", "s": [["Small 28 cl", 5, true]]}],IM={"pizza-mortadella": "img/pizza-mortadella.jpg", "pizza-porchetta": "img/pizza-porchetta.jpg", "fries": "img/fries.jpg", "olive": "img/olive.jpg", "fiori": "img/fiori.jpg", "onion": "img/onion.jpg", "stella": "img/stella.jpg", "peroni": "img/peroni.jpg", "guinness": "img/guinness.jpg", "leffe": "img/leffe.jpg", "weiss": "img/weiss.jpg", "goose": "img/goose.jpg", "amarcord": "img/amarcord.jpg"},PH={"pizza": ["pizza-mortadella", "pizza-porchetta"], "fried": ["fries", "olive", "fiori"], "mixed": ["fries", "onion"], "beer": ["stella"]};
+const eur=n=>'€'+(Number.isInteger(n)?n:n.toFixed(2).replace('.',','));
+const ICON={wine:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e9c98a" stroke-width="1.5"><path d="M7 3h10l-.5 6a4.5 4.5 0 0 1-9 0L7 3zM12 13.5V21M8.5 21h7"/></svg>',
+cock:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e9c98a" stroke-width="1.5"><path d="M4 4h16l-8 9-8-9zM12 13v8M8 21h8M15 7l3-4"/></svg>',
+panino:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e9c98a" stroke-width="1.5"><path d="M3 11a9 6 0 0 1 18 0H3zM3 14h18M4 17h16a0 0 0 0 1 0 0 3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>'};
+let h='';
+for(const c of D.combos){
+ let list=0,items='',th='';
+ for(const k in c.parts){const n=c.parts[k],p=D.parts[k];list+=p.list*n;items+='<li>'+(n>1?n+' × ':'')+p.label+'</li>';
+  if(PH[k])PH[k].forEach(i=>th+=`<img src="${IM[i]}" alt="" loading="lazy">`);else if(ICON[k])th+=`<div class="ic">${ICON[k]}</div>`;}
+ h+=`<div class="card"><div class="row"><div><div class="tag">${c.tag||c.who}</div><h3>${c.name}</h3></div>
+ <div style="text-align:right"><div class="price">${eur(c.price)}</div><div class="was">${eur(list)}</div></div></div>
+ <div class="thumbs">${th}</div><ul>${items}</ul><div style="margin-top:10px"><span class="save">Save ${eur(list-c.price)}</span> <span class="note">· ${c.who}</span></div></div>`;
+}
+document.getElementById('combos').innerHTML=h;
+let b='<div class="card"><div class="tag">Student drink prices</div><div class="row"><span>Small draft beer</span><span class="price">€1 off</span></div><div class="row"><span>Shot</span><span class="price">€2</span></div></div>';
+for(const x of B){
+ b+=`<div class="card beer"><img src="${IM[x.img]}" alt="${x.n}"><div class="body"><h3 style="font-size:1.1rem">${x.n}</h3><div class="note">${x.d}</div>`;
+ for(const [l,p,dc] of x.s)b+=`<div class="sz"><span>${l}</span><span>${dc?`<span class="was">${eur(p)}</span> <b>${eur(p-1)}</b>`:`<b>${eur(p)}</b>`}</span></div>`;
+ b+='</div></div>';
+}
+document.getElementById('beers').innerHTML=b;
+const t1=document.getElementById('t1'),t2=document.getElementById('t2');
+function tab(a){t1.setAttribute('aria-selected',a===1);t2.setAttribute('aria-selected',a===2);document.getElementById('combos').hidden=a!==1;document.getElementById('beers').hidden=a!==2;}
+t1.onclick=()=>tab(1);t2.onclick=()=>tab(2);
+</script>
