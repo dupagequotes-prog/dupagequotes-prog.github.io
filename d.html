@@ -1035,7 +1035,7 @@ function vBoot(){
   document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { vLoad(true); rLoad(true); } });
 }
 function vLoad(quiet){ if (VLOADING) return; VLOADING = true; const old = JSON.stringify(VS());
-  return rapi('venue_get').then(j => { vSetState(j.state); window.__Vok = 1; if (JSON.stringify(j.state) !== old) renderVenue(); })
+  return rapi('venue_get').then(j => { const first = !window.__Vok; vSetState(j.state); window.__Vok = 1; if (first || JSON.stringify(j.state) !== old) renderVenue(); })
     .catch(() => { if (!quiet) toast(t('errNet')); }).finally(() => { VLOADING = false; }); }
 function vOp(op, okMsg, after){
   toast(t('saving'));
@@ -1057,7 +1057,7 @@ function renderVenue(){
   const due = tabs.reduce((a,tb)=>a + tTot(tb), 0), rv = V.rev || {total:0, tables:0, days:{}}, today = (rv.days || {})[vDay()] || 0;
   const kpi = (i,cls,l,v,s,key) => `<div class="kpi rise ${cls}" style="--i:${i};--d0:120ms;cursor:pointer" data-act="vk" data-v="${key}"><div class="l">${l}</div><b class="num">${v}</b><small>${s||''}</small></div>`;
   const _inst = !(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) && !localStorage.getItem('vn_inst');
-  const syncing = !window.__Vok ? `<span style="font-size:12px;color:var(--mute)">⟳ ${t('saving').replace('…','')}…</span>` : '';
+  const syncing = !window.__Vok ? '⟳' : '';
   document.getElementById('main').innerHTML = (_inst ? `<div class="card rise" style="display:flex;align-items:center;gap:12px;margin-bottom:14px;--i:0;--d0:120ms"><div style="font-size:26px">📲</div><div style="flex:1;font-size:14px">${t('vInstall')}</div><button class="btn sec" style="padding:7px 14px" data-act="vinst">${t('vGot')}</button></div>` : '') + `
   <div class="card rise" data-act="vrev" style="--i:0;--d0:120ms;margin-bottom:14px;cursor:pointer"><div class="ch"><h2>💶 ${t('vRev')}</h2><span>${syncing || '›'}</span></div>
    <div class="num" style="font-size:36px;font-weight:800;letter-spacing:-.02em">${eur(rv.total)}</div>
