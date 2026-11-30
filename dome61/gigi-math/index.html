@@ -1,0 +1,102 @@
+<title>Dome 61 Combo Math</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap"><style>
+:root{--bg:#1f2a20;--card:#2a382b;--line:#3d4e3e;--fg:#f3f4f0;--mut:#b9c4b6;--gold:#e9c98a;--wine:#a3303a;--ok:#9ad49a;--bad:#f0a0a0}
+html{color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 Inter,system-ui,sans-serif;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:720px;margin:0 auto}
+h1,h2,h3{font-family:'Playfair Display',Georgia,serif;margin:0;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:2.1rem;color:var(--gold);line-height:1.1}
+h2{font-size:1.35rem;color:var(--gold);margin:32px 0 12px}
+p{margin:6px 0;color:var(--mut)}
+.eyebrow{font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.price{font:700 1.7rem 'Playfair Display',Georgia,serif;color:var(--gold);font-variant-numeric:tabular-nums}
+.was{color:var(--mut);text-decoration:line-through;font-size:.9rem;font-variant-numeric:tabular-nums}
+.save{display:inline-block;background:var(--gold);color:#2a2a1a;font-weight:700;font-size:.78rem;padding:2px 9px;border-radius:99px}
+.tag{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+ul{margin:8px 0 0;padding-left:18px;color:var(--fg)}
+.pill{display:inline-block;border:1px solid var(--line);border-radius:99px;padding:4px 12px;margin:3px 6px 3px 0;font-size:.9rem}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.scroll{overflow-x:auto}
+input{background:#18221a;color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 8px;width:76px;font:inherit;text-align:right}
+input:focus-visible{outline:2px solid var(--gold)}
+.good{color:var(--ok)}.warn{color:var(--bad)}
+.note{font-size:.85rem;color:var(--mut)}
+</style>
+<div class="wrap">
+<p class="eyebrow">Working draft · not for students · Thursday 9 pm to 1 am</p>
+<h1>Dome 61 combo math</h1>
+<p>Every combo price below is editable. Costs are my rough guesses (food about 30% of menu price, draft beer about €0.90 a small glass). Replace them with Gigi's real numbers and the margins update.</p>
+
+<h2>1. Cost assumptions (what a portion costs the owner)</h2>
+<div class="card scroll"><table id="costs"></table></div>
+
+<h2>2. Combos</h2>
+<div class="card scroll"><table id="combos"></table></div>
+<p class="note">"List" is today's menu price (small beer shown at €4, Stella 20 cl). "Owner gives up" is list minus combo price. "Profit" is combo price minus guessed cost. Aim for profit above €4 per person and margin above 55%.</p>
+
+<h2>3. Pizza ideas (owner interest)</h2>
+<div class="card"><ul>
+<li>Only two pizzas were visible on the Roman Specialties menu: Mortadella and Porchetta, €8 base and €10 with buffalo mozzarella or smoked provola. I built the combos on the €8 versions and offer the €10 as a +€2 upgrade.</li>
+<li>Pizza is sold as a tray portion, not by the slice. Combos use the €8 tray portion.</li>
+<li>Pizza is the strongest hook: guessed cost about €2.40 against €8, so even at €9 with a beer the owner keeps roughly €5.70.</li>
+<li>Ask Gigi: are there other tray pizzas (Margherita, Diavola) that cost less than Mortadella? A Margherita-type tray at €5 would unlock a €6 pizza + beer deal.</li>
+</ul></div>
+
+<h2>4. Wine suggestions</h2>
+<div class="card"><ul>
+<li><b>Frascati DOC San Marco (white, €5 glass)</b> and <b>Cenasese San Marco (red, €5 glass)</b>: the two house glasses. They are the cheapest wines on the list, so use them in every wine combo.</li>
+<li>Pairing story for the page: Frascati with fried food and Mortadella pizza; Cenasese with Porchetta and the salami panini.</li>
+<li>Keep out of combos: Montepulciano d'Abruzzo (€7 glass) and the €30 bottles. They eat margin.</li>
+<li>Prosecco: already in the Hugo, Aperol and Campari spritz. Ask for the glass price. A €4 Prosecco glass inside a €6 "Pizza & Bubbles" combo could work.</li>
+<li>Optional group deal: one house bottle for the table at a fixed price, only if Gigi shares his bottle cost. I did not see the bottle list for house wines.</li>
+</ul></div>
+
+<h2>5. Student drink prices</h2>
+<div class="card"><ul>
+<li>Small beers (20 cl Stella €4, Peroni €4.50): €1 off, so €3 and €3.50.</li>
+<li>Shots: €2 (menu price €3).</li>
+<li>Drinks like these are stand-alone deals, so the combos above do not stack on top of them.</li>
+</ul></div>
+
+<h2>6. Questions for Gigi</h2>
+<div class="card"><ul>
+<li>Real cost per portion for pizza, fried food, panini and cocktails?</li>
+<li>Deals run Thursday 9 pm to 1 am (confirmed). At that hour cocktails and shots will sell most. Is the kitchen open until 1 am for pizza and fried food?</li>
+<li>Leffe Rossa (30 cl) and Goose IPA (33 cl) have one size only. Should they get €1 off too? Amarcord Tabachera's price was cut off in my screenshot.</li>
+<li>How does a student prove they are a student (ID, university email)?</li>
+<li>Cap per person: one combo per student per visit?</li>
+<li>I have not seen the Taglieri, Salads, Desserts, Prosecco or bottle pages. Send those screenshots to add more combo ideas.</li>
+</ul></div>
+</div>
+<script>
+const D={"parts": {"pizza": {"label": "Roman pizza tray portion (Mortadella or Porchetta)", "list": 8, "cost": 2.4}, "fried": {"label": "Fried bite (\u20ac6 item)", "list": 6, "cost": 1.8}, "panino": {"label": "Panino (Romolo, Numa or Tullo)", "list": 10, "cost": 3.0}, "mixed": {"label": "Mixed fries to share", "list": 10, "cost": 3.0}, "beer": {"label": "Small draft beer (20 cl)", "list": 4, "cost": 0.9}, "wine": {"label": "Glass of house wine", "list": 5, "cost": 1.2}, "cock": {"label": "Classic cocktail / spritz", "list": 8, "cost": 1.8}}, "combos": [{"id": "pizza-pint", "name": "Pizza & Pint", "tag": "Most popular pick", "parts": {"pizza": 1, "beer": 1}, "price": 9, "who": "1 person"}, {"id": "pizza-wine", "name": "Pizza & Wine", "tag": "", "parts": {"pizza": 1, "wine": 1}, "price": 10, "who": "1 person"}, {"id": "pizza-spritz", "name": "Pizza & Spritz", "tag": "", "parts": {"pizza": 1, "cock": 1}, "price": 12, "who": "1 person"}, {"id": "fry-up", "name": "Fry Up", "tag": "Cheapest meal", "parts": {"fried": 1, "beer": 1}, "price": 7, "who": "1 person"}, {"id": "panino-pint", "name": "Panino & Pint", "tag": "", "parts": {"panino": 1, "beer": 1}, "price": 11, "who": "1 person"}, {"id": "two-spritz", "name": "Two Spritz", "tag": "Drinks only", "parts": {"cock": 2}, "price": 14, "who": "2 people"}, {"id": "wine-share", "name": "Wine & Share", "tag": "", "parts": {"wine": 2, "fried": 1}, "price": 12, "who": "2 people"}, {"id": "squad", "name": "Squad Table", "tag": "Best per person", "parts": {"pizza": 2, "mixed": 1, "beer": 4}, "price": 32, "who": "4 people"}]};
+const eur=n=>'€'+n.toFixed(2).replace('.',',');
+const costTable=document.getElementById('costs');
+let ch='<tr><th>Item</th><th>List</th><th>Guess cost</th></tr>';
+for(const k in D.parts){const p=D.parts[k];ch+=`<tr><td>${p.label}</td><td>${eur(p.list)}</td><td><input type="number" step="0.1" min="0" data-k="${k}" value="${p.cost}" aria-label="Cost of ${p.label}"></td></tr>`;}
+costTable.innerHTML=ch;
+const T=document.getElementById('combos');
+function draw(){
+ let h='<tr><th>Combo</th><th>List</th><th>Price</th><th>Gives up</th><th>Cost</th><th>Profit</th><th>Margin</th></tr>';
+ D.combos.forEach((c,i)=>{
+  let list=0,cost=0,who=c.who==='1 person'?1:parseInt(c.who);
+  for(const k in c.parts){const n=c.parts[k];list+=D.parts[k].list*n;cost+=D.parts[k].cost*n;}
+  const pr=c.price,profit=pr-cost,m=profit/pr*100,pp=profit/who;
+  const cls=(pp>=4&&m>=55)?'good':'warn';
+  h+=`<tr><td><b>${c.name}</b><br><span class="note">${c.who}</span></td><td>${eur(list)}</td>
+  <td><input type="number" step="0.5" min="0" data-i="${i}" value="${pr}" aria-label="Price of ${c.name}"></td>
+  <td>${eur(list-pr)}</td><td>${eur(cost)}</td><td class="${cls}">${eur(profit)}<br><span class="note">${eur(pp)} / person</span></td><td class="${cls}">${m.toFixed(0)}%</td></tr>`;
+ });
+ T.innerHTML=h;
+}
+draw();
+costTable.addEventListener('input',e=>{const k=e.target.dataset.k;if(k){D.parts[k].cost=parseFloat(e.target.value)||0;const a=document.activeElement.dataset.k;draw();}});
+T.addEventListener('change',e=>{const i=e.target.dataset.i;if(i!==undefined){D.combos[i].price=parseFloat(e.target.value)||0;draw();}});
+</script>
