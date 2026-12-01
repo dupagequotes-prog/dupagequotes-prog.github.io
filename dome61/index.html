@@ -1,4 +1,4 @@
-<title>Dome 61 Student Deals</title>
+<title>Dome 61 Student Thursday</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Playfair+Display:wght@600;700&display=swap"><style>
 :root{--bg:#1f2a20;--card:#2a382b;--line:#3d4e3e;--fg:#f3f4f0;--mut:#b9c4b6;--gold:#e9c98a;--wine:#a3303a;--ok:#9ad49a;--bad:#f0a0a0}
@@ -37,46 +37,48 @@ input:focus-visible{outline:2px solid var(--gold)}
 .thumbs img,.thumbs .ic{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#1b241c;border:1px solid var(--line)}
 .thumbs .ic{display:flex;align-items:center;justify-content:center}
 .when{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:99px;padding:5px 14px;font-size:.85rem;margin-top:10px}
-.beer{display:flex;gap:14px}
-.beer img{width:76px;height:76px;border-radius:12px;object-fit:cover;flex:none;background:#1b241c}
-.beer .body{flex:1;min-width:0}
-.sz{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums;padding-top:6px}
-.sz b{color:var(--gold)}
+.big{font:700 2.4rem 'Playfair Display',Georgia,serif;color:var(--gold);line-height:1}
+.it{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.it:last-child{border-bottom:0}
+.it img{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:#1b241c}
+.it .b{flex:1;min-width:0}
+.it .n{font-weight:600;text-transform:uppercase;letter-spacing:.02em;font-size:.92rem}
+.pr{display:flex;justify-content:space-between;gap:10px;font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--mut)}
+.pr b{color:var(--gold);font-size:1rem}
 </style>
 <div class="wrap">
-<p class="eyebrow">Dome 61 · Student deals</p>
-<h1>Eat well. Pay less.</h1>
-<p>Pick a combo from our own menu at a student price.</p>
-<span class="when">Every Thursday · 9 pm to 1 am</span>
-<div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">Combos</button><button role="tab" id="t2" aria-selected="false">Beers</button></div>
-<div id="combos"></div>
-<div id="beers" hidden></div>
-<p class="note" style="margin-top:20px">Prices in euro. Combos are subject to availability. Pizza is served as a tray portion. Table service charge of €1.50 per person applies.</p>
+<p class="eyebrow">DOME SIXTYONE · Student Thursday</p>
+<h1>20% off your whole bill</h1>
+<p>Every Thursday for Italian and international students. All prices below already show the 20% off.</p>
+<span class="when">Thursday · 9 pm to 1 am</span>
+<div class="tabs" role="tablist"><button role="tab" id="t1" aria-selected="true">Food</button><button role="tab" id="t2" aria-selected="false">Drinks</button></div>
+<div id="food"></div>
+<div id="drinks" hidden></div>
+<p class="note" style="margin-top:20px">Prices in euro, with 20% already taken off the menu price (crossed out). Pizza is served as a tray portion. Table service charge of €1.50 per person applies.</p>
 </div>
 <script>
-const D={"parts": {"pizza": {"label": "Roman pizza tray portion (Mortadella or Porchetta)", "list": 8, "cost": 2.4}, "fried": {"label": "Fried bite (\u20ac6 item)", "list": 6, "cost": 1.8}, "panino": {"label": "Panino (Romolo, Numa or Tullo)", "list": 10, "cost": 3.0}, "mixed": {"label": "Mixed fries to share", "list": 10, "cost": 3.0}, "beer": {"label": "Small draft beer (20 cl)", "list": 4, "cost": 0.9}, "wine": {"label": "Glass of house wine", "list": 5, "cost": 1.2}, "cock": {"label": "Classic cocktail / spritz", "list": 8, "cost": 1.8}}, "combos": [{"id": "pizza-pint", "name": "Pizza & Pint", "tag": "Most popular pick", "parts": {"pizza": 1, "beer": 1}, "price": 9, "who": "1 person"}, {"id": "pizza-wine", "name": "Pizza & Wine", "tag": "", "parts": {"pizza": 1, "wine": 1}, "price": 10, "who": "1 person"}, {"id": "pizza-spritz", "name": "Pizza & Spritz", "tag": "", "parts": {"pizza": 1, "cock": 1}, "price": 12, "who": "1 person"}, {"id": "fry-up", "name": "Fry Up", "tag": "Cheapest meal", "parts": {"fried": 1, "beer": 1}, "price": 7, "who": "1 person"}, {"id": "panino-pint", "name": "Panino & Pint", "tag": "", "parts": {"panino": 1, "beer": 1}, "price": 11, "who": "1 person"}, {"id": "two-spritz", "name": "Two Spritz", "tag": "Drinks only", "parts": {"cock": 2}, "price": 14, "who": "2 people"}, {"id": "wine-share", "name": "Wine & Share", "tag": "", "parts": {"wine": 2, "fried": 1}, "price": 12, "who": "2 people"}, {"id": "squad", "name": "Squad Table", "tag": "Best per person", "parts": {"pizza": 2, "mixed": 1, "beer": 4}, "price": 32, "who": "4 people"}]},B=[{"n": "Stella Artois", "img": "stella", "d": "Premier lager, 5.0%", "s": [["Small 20 cl", 4, true]]}, {"n": "Peroni Gran Riserva", "img": "peroni", "d": "Pure malt lager, 6.6%", "s": [["Small 20 cl", 4.5, true]]}, {"n": "Franziskaner Weiss", "img": "weiss", "d": "Unfiltered wheat beer, 5.0%", "s": [["Small 30 cl", 5, true]]}, {"n": "Guinness", "img": "guinness", "d": "Irish stout, 4.2%", "s": [["Small 28 cl", 5, true]]}],IM={"pizza-mortadella": "img/pizza-mortadella.jpg", "pizza-porchetta": "img/pizza-porchetta.jpg", "fries": "img/fries.jpg", "olive": "img/olive.jpg", "fiori": "img/fiori.jpg", "onion": "img/onion.jpg", "stella": "img/stella.jpg", "peroni": "img/peroni.jpg", "guinness": "img/guinness.jpg", "leffe": "img/leffe.jpg", "weiss": "img/weiss.jpg", "goose": "img/goose.jpg", "amarcord": "img/amarcord.jpg"},PH={"pizza": ["pizza-mortadella", "pizza-porchetta"], "fried": ["fries", "olive", "fiori"], "mixed": ["fries", "onion"], "beer": ["stella"]};
-const eur=n=>'€'+(Number.isInteger(n)?n:n.toFixed(2).replace('.',','));
+const D={"parts": {"pizza": {"label": "Roman pizza tray portion (Mortadella or Porchetta)", "list": 8, "cost": 2.4}, "fried": {"label": "Fried bite (\u20ac6 item)", "list": 6, "cost": 1.8}, "panino": {"label": "Panino (Romolo, Numa or Tullo)", "list": 10, "cost": 3.0}, "mixed": {"label": "Mixed fries to share", "list": 10, "cost": 3.0}, "beer": {"label": "Small draft beer (20 cl)", "list": 4, "cost": 0.9}, "wine": {"label": "Glass of house wine", "list": 5, "cost": 1.2}, "cock": {"label": "Classic cocktail / spritz", "list": 8, "cost": 1.8}}, "combos": [{"id": "pizza-pint", "name": "Pizza & Pint", "tag": "Most popular pick", "parts": {"pizza": 1, "beer": 1}, "price": 9, "who": "1 person"}, {"id": "pizza-wine", "name": "Pizza & Wine", "tag": "", "parts": {"pizza": 1, "wine": 1}, "price": 10, "who": "1 person"}, {"id": "pizza-spritz", "name": "Pizza & Spritz", "tag": "", "parts": {"pizza": 1, "cock": 1}, "price": 12, "who": "1 person"}, {"id": "fry-up", "name": "Fry Up", "tag": "Cheapest meal", "parts": {"fried": 1, "beer": 1}, "price": 7, "who": "1 person"}, {"id": "panino-pint", "name": "Panino & Pint", "tag": "", "parts": {"panino": 1, "beer": 1}, "price": 11, "who": "1 person"}, {"id": "two-spritz", "name": "Two Spritz", "tag": "Drinks only", "parts": {"cock": 2}, "price": 14, "who": "2 people"}, {"id": "wine-share", "name": "Wine & Share", "tag": "", "parts": {"wine": 2, "fried": 1}, "price": 12, "who": "2 people"}, {"id": "squad", "name": "Squad Table", "tag": "Best per person", "parts": {"pizza": 2, "mixed": 1, "beer": 4}, "price": 32, "who": "4 people"}]},F=[{"t": "Fried", "items": [{"n": "Tris Bruschette", "d": "artichoke cream, tomato, olive cream", "p": [["", 6]]}, {"n": "French Fries", "d": "", "img": "fries", "p": [["", 6]]}, {"n": "Olive Ascolane", "d": "Breaded olives stuffed with meat", "img": "olive", "p": [["", 6]]}, {"n": "Fiori di Zucca", "d": "courgette flowers, mozzarella, anchovies", "img": "fiori", "p": [["", 6]]}, {"n": "Onion Rings", "d": "", "img": "onion", "p": [["", 6]]}, {"n": "Fried Artichokes", "d": "", "p": [["", 6]]}, {"n": "Cod Fillet", "d": "", "p": [["", 6]]}, {"n": "Mixed Fries", "d": "to share", "p": [["", 10]]}]}, {"t": "Roman pizza trays", "items": [{"n": "Mortadella", "d": "Mortadella, pecorino cream, pistachio grains", "img": "pizza-mortadella", "p": [["with pecorino cream and pistachio", 8], ["with buffalo mozzarella", 10]]}, {"n": "Porchetta", "d": "", "img": "pizza-porchetta", "p": [["just porchetta", 8], ["with smoked provola and caramelized onion", 10]]}]}, {"t": "The Seven Kings of Rome (panini)", "items": [{"n": "Romolo", "d": "Porchetta, chili cream, caramelized onion", "p": [["", 10]]}, {"n": "Numa Pompilio", "d": "Burrata, grilled vegetables, sun-dried tomatoes, basil", "p": [["", 10]]}, {"n": "Tullo Ostilio", "d": "Salami, smoked provola, grilled eggplant", "p": [["", 10]]}, {"n": "Anco Marzio", "d": "Prosciutto crudo, stracciatella, artichoke cream", "p": [["", 11]]}, {"n": "Servio Tullio", "d": "Bresaola, rocket, Grana Padano flakes, lemon oil", "p": [["", 11]]}, {"n": "Tarquino Prisco", "d": "Cinta senese pork loin, Pecorino flakes, bell pepper cream", "p": [["", 12]]}, {"n": "Tarquinio il Superbo", "d": "Roast beef and Guinness mustard", "p": [["", 12]]}]}],DR=[{"t": "Beers on tap (small)", "items": [{"n": "Stella Artois", "d": "Premier lager, 5.0% \u00b7 20 cl", "img": "stella", "p": [["", 4]]}, {"n": "Peroni Gran Riserva", "d": "Pure malt lager, 6.6% \u00b7 20 cl", "img": "peroni", "p": [["", 4.5]]}, {"n": "Franziskaner Weiss", "d": "Unfiltered wheat beer, 5.0% \u00b7 30 cl", "img": "weiss", "p": [["", 5]]}, {"n": "Guinness", "d": "Irish stout, 4.2% \u00b7 28 cl", "img": "guinness", "p": [["", 5]]}]}, {"t": "Shots", "items": [{"n": "Shot", "d": "", "p": [["", 3]]}]}, {"t": "Wine by the glass", "items": [{"n": "Frascati DOC San Marco", "d": "White, Lazio. Dry, fresh and well-balanced", "p": [["", 5]]}, {"n": "Cenasese San Marco", "d": "Red, Lazio. Full-bodied, soft", "p": [["", 5]]}]}, {"t": "Cocktails", "items": [{"n": "Americano", "d": "", "p": [["", 8]]}, {"n": "Aperol Spritz", "d": "", "p": [["", 8]]}, {"n": "Campari Spritz", "d": "", "p": [["", 8]]}, {"n": "Hugo Spritz", "d": "", "p": [["", 8]]}, {"n": "Negroni", "d": "", "p": [["", 8]]}, {"n": "Negroni Sbagliato", "d": "", "p": [["", 8]]}, {"n": "Negroski", "d": "", "p": [["", 8]]}, {"n": "Boulevardier", "d": "", "p": [["", 8]]}, {"n": "Cuba Libre", "d": "", "p": [["", 8]]}, {"n": "Gin Tonic", "d": "", "p": [["", 8]]}, {"n": "Gin Lemon", "d": "", "p": [["", 8]]}, {"n": "London Mule", "d": "", "p": [["", 8]]}, {"n": "Moscow Mule", "d": "", "p": [["", 8]]}, {"n": "Mojito", "d": "", "p": [["", 8]]}, {"n": "Jack Cola", "d": "", "p": [["", 8]]}, {"n": "Jagerbomb", "d": "", "p": [["", 8]]}, {"n": "Tequila Sunrise", "d": "", "p": [["", 8]]}, {"n": "Vodka Lemon", "d": "", "p": [["", 8]]}, {"n": "Vodka Redbull", "d": "", "p": [["", 8]]}, {"n": "Vodka Tonic", "d": "", "p": [["", 8]]}]}, {"t": "Long drinks", "items": [{"n": "Japanese Ice Tea", "d": "", "p": [["", 10]]}, {"n": "Long Island Iced Tea", "d": "", "p": [["", 10]]}, {"n": "Miami Ice Tea", "d": "", "p": [["", 10]]}, {"n": "Margarita", "d": "", "p": [["", 10]]}]}, {"t": "Signature drinks", "items": [{"n": "Habemus Spicy", "d": "Mezcal, ancho reyes rosso, lime, spicy mango syrup, tabasco", "p": [["", 12]]}, {"n": "Holy Spirit", "d": "Vodka, blue curacao, lime, green apple, cranberry", "p": [["", 12]]}, {"n": "Il Vescovo", "d": "Rum, Passoa, lime, peach, grenadine, passion fruit", "p": [["", 12]]}, {"n": "La Dolce Vita", "d": "Bumbu, caramel toffee liqueur, lime, passion fruit, mango", "p": [["", 12]]}, {"n": "Confession", "d": "Gin, Fernet Branca, lime, sugar, cedrata, shaken mint", "p": [["", 12]]}]}],IM={"pizza-mortadella": "img/pizza-mortadella.jpg", "pizza-porchetta": "img/pizza-porchetta.jpg", "fries": "img/fries.jpg", "olive": "img/olive.jpg", "fiori": "img/fiori.jpg", "onion": "img/onion.jpg", "stella": "img/stella.jpg", "peroni": "img/peroni.jpg", "guinness": "img/guinness.jpg", "weiss": "img/weiss.jpg"},PH={"pizza": ["pizza-mortadella", "pizza-porchetta"], "fried": ["fries", "olive", "fiori"], "mixed": ["fries", "onion"], "beer": ["stella"]},OFF=0.2;
+const eur=n=>'€'+(Math.round(n*100)%100===0?String(Math.round(n)):n.toFixed(2).replace('.',','));
+const dc=n=>Math.round(n*(1-OFF)*100)/100;
 const ICON={wine:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e9c98a" stroke-width="1.5"><path d="M7 3h10l-.5 6a4.5 4.5 0 0 1-9 0L7 3zM12 13.5V21M8.5 21h7"/></svg>',
 cock:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e9c98a" stroke-width="1.5"><path d="M4 4h16l-8 9-8-9zM12 13v8M8 21h8M15 7l3-4"/></svg>',
-panino:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e9c98a" stroke-width="1.5"><path d="M3 11a9 6 0 0 1 18 0H3zM3 14h18M4 17h16a0 0 0 0 1 0 0 3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>'};
-let h='';
+panino:'<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#e9c98a" stroke-width="1.5"><path d="M3 11a9 6 0 0 1 18 0H3zM3 14h18M4 17h16a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z"/></svg>'};
+let f='<h2>Suggested picks</h2>';
 for(const c of D.combos){
  let list=0,items='',th='';
  for(const k in c.parts){const n=c.parts[k],p=D.parts[k];list+=p.list*n;items+='<li>'+(n>1?n+' × ':'')+p.label+'</li>';
   if(PH[k])PH[k].forEach(i=>th+=`<img src="${IM[i]}" alt="" loading="lazy">`);else if(ICON[k])th+=`<div class="ic">${ICON[k]}</div>`;}
- h+=`<div class="card"><div class="row"><div><div class="tag">${c.tag||c.who}</div><h3>${c.name}</h3></div>
- <div style="text-align:right"><div class="price">${eur(c.price)}</div><div class="was">${eur(list)}</div></div></div>
- <div class="thumbs">${th}</div><ul>${items}</ul><div style="margin-top:10px"><span class="save">Save ${eur(list-c.price)}</span> <span class="note">· ${c.who}</span></div></div>`;
+ f+=`<div class="card"><div class="row"><div><div class="tag">${c.tag||c.who}</div><h3>${c.name}</h3></div>
+ <div style="text-align:right"><div class="price">${eur(dc(list))}</div><div class="was">${eur(list)}</div></div></div>
+ <div class="thumbs">${th}</div><ul>${items}</ul><div style="margin-top:10px"><span class="save">20% off</span> <span class="note">· ${c.who}</span></div></div>`;
 }
-document.getElementById('combos').innerHTML=h;
-let b='<div class="card"><div class="tag">Student drink prices</div><div class="row"><span>Small draft beer</span><span class="price">€1 off</span></div><div class="row"><span>Shot</span><span class="price">€2</span></div></div>';
-for(const x of B){
- b+=`<div class="card beer"><img src="${IM[x.img]}" alt="${x.n}"><div class="body"><h3 style="font-size:1.1rem">${x.n}</h3><div class="note">${x.d}</div>`;
- for(const [l,p,dc] of x.s)b+=`<div class="sz"><span>${l}</span><span>${dc?`<span class="was">${eur(p)}</span> <b>${eur(p-1)}</b>`:`<b>${eur(p)}</b>`}</span></div>`;
- b+='</div></div>';
-}
-document.getElementById('beers').innerHTML=b;
+function sect(S){let h='';for(const s of S){h+=`<h2>${s.t}</h2><div class="card" style="padding:6px 16px">`;
+ for(const x of s.items){h+=`<div class="it">${x.img?`<img src="${IM[x.img]}" alt="" loading="lazy">`:''}<div class="b"><div class="n">${x.n}</div>${x.d?`<div class="note">${x.d}</div>`:''}`;
+  for(const [l,p] of x.p)h+=`<div class="pr"><span>${l}</span><span><span class="was">${eur(p)}</span> <b>${eur(dc(p))}</b></span></div>`;h+='</div></div>';}
+ h+='</div>';}return h;}
+document.getElementById('food').innerHTML=f+sect(F);
+document.getElementById('drinks').innerHTML=sect(DR);
 const t1=document.getElementById('t1'),t2=document.getElementById('t2');
-function tab(a){t1.setAttribute('aria-selected',a===1);t2.setAttribute('aria-selected',a===2);document.getElementById('combos').hidden=a!==1;document.getElementById('beers').hidden=a!==2;}
+function tab(a){t1.setAttribute('aria-selected',a===1);t2.setAttribute('aria-selected',a===2);document.getElementById('food').hidden=a!==1;document.getElementById('drinks').hidden=a!==2;}
 t1.onclick=()=>tab(1);t2.onclick=()=>tab(2);
 </script>
