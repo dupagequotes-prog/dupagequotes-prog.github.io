@@ -254,11 +254,21 @@ window.D61 = {
    "items": [
     {
      "n": "House shot",
-     "d": "Premium shots are not on this list (regular menu price)",
+     "d": "Student price, house spirit only",
      "o": [
       {
        "l": "",
        "p": 2.0
+      }
+     ]
+    },
+    {
+     "n": "Regular shot",
+     "d": "Any other shot, regular menu price",
+     "o": [
+      {
+       "l": "",
+       "p": 3.0
       }
      ]
     }
@@ -599,6 +609,140 @@ window.D61 = {
       {
        "l": "",
        "p": 9.6
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Combos",
+   "g": "combos",
+   "items": [
+    {
+     "n": "Pizza & Pint",
+     "d": "White pizza slice + Small draft beer · 1 person",
+     "o": [
+      {
+       "l": "Stella",
+       "p": 9.4
+      },
+      {
+       "l": "Peroni",
+       "p": 9.9
+      },
+      {
+       "l": "Franziskaner",
+       "p": 10.4
+      },
+      {
+       "l": "Guinness",
+       "p": 10.4
+      }
+     ]
+    },
+    {
+     "n": "Pizza & Wine",
+     "d": "White pizza slice + Glass of house wine · 1 person",
+     "o": [
+      {
+       "l": "",
+       "p": 10.4
+      }
+     ]
+    },
+    {
+     "n": "Pizza & Spritz",
+     "d": "White pizza slice + Student cocktail or spritz · 1 person",
+     "o": [
+      {
+       "l": "",
+       "p": 12.4
+      }
+     ]
+    },
+    {
+     "n": "Fry Up",
+     "d": "Fried bite + Small draft beer · 1 person",
+     "o": [
+      {
+       "l": "Stella",
+       "p": 7.8
+      },
+      {
+       "l": "Peroni",
+       "p": 8.3
+      },
+      {
+       "l": "Franziskaner",
+       "p": 8.8
+      },
+      {
+       "l": "Guinness",
+       "p": 8.8
+      }
+     ]
+    },
+    {
+     "n": "Panino & Pint",
+     "d": "Panino + Small draft beer · 1 person",
+     "o": [
+      {
+       "l": "Stella",
+       "p": 11.0
+      },
+      {
+       "l": "Peroni",
+       "p": 11.5
+      },
+      {
+       "l": "Franziskaner",
+       "p": 12.0
+      },
+      {
+       "l": "Guinness",
+       "p": 12.0
+      }
+     ]
+    },
+    {
+     "n": "Two Spritz",
+     "d": "2 × Student cocktail or spritz · 2 people",
+     "o": [
+      {
+       "l": "",
+       "p": 12.0
+      }
+     ]
+    },
+    {
+     "n": "Wine & Share",
+     "d": "2 × Glass of house wine + Fried bite · 2 people",
+     "o": [
+      {
+       "l": "",
+       "p": 12.8
+      }
+     ]
+    },
+    {
+     "n": "The Table",
+     "d": "2 × White pizza slice + Mixed fries to share + 4 × Small draft beer · 4 people",
+     "o": [
+      {
+       "l": "Stella",
+       "p": 32.8
+      },
+      {
+       "l": "Peroni",
+       "p": 34.8
+      },
+      {
+       "l": "Franziskaner",
+       "p": 36.8
+      },
+      {
+       "l": "Guinness",
+       "p": 36.8
       }
      ]
     }
