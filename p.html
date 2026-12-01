@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Player profile</title>
+<html lang="it"><head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Player profile</title>
 <style>
 :root{--ink:#111216;--g:#1c1d22;--s:#b9bec7;--s2:#e6e8ec;--ivory:#f6f5f2;--red:#c0262d;--green:#1f8a3c;--serif:"Didot","Bodoni 72","Bodoni MT",Georgia,serif;--sans:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif}
 /* ---------- pages (A4) ---------- */
@@ -108,7 +108,7 @@ body{margin:0;background:#16171b;font-family:var(--sans)}
 const API = "https://script.google.com/macros/s/AKfycbyhZMVpTW09drWGodTUBtjCvWqbxEt29fpmDgbzyaaY91habK3yg_oRDaRf8U9Ehyyi/exec";
 const P = new URLSearchParams(location.search);
 async function api(params){ const r = await fetch(API + '?' + new URLSearchParams(params), {credentials:'omit'}); return r.json(); }
-function hideLoad(){ const l=document.getElementById('dq-load'); if(l){ l.classList.add('hide'); setTimeout(()=>l.remove(),650); } }
+function hideLoad(){ const l=document.getElementById('dq-load'); if(l){ const w = window.__bxStart ? Math.max(0, 3000 - (Date.now() - window.__bxStart)) : 0; setTimeout(()=>{ l.classList.add('hide'); setTimeout(()=>{ l.remove(); document.documentElement.classList.remove('bxlock'); const m=document.getElementById('bx-tc'); if(m) m.remove(); },650); }, w); } }
 function fail(msg){ hideLoad(); document.body.innerHTML = '<div style="font-family:-apple-system,Helvetica,Arial;max-width:520px;margin:60px auto;padding:0 20px;color:#333"><h2>DuPage Quotes</h2><p>'+msg+'</p></div>'; }
 (async()=>{
 const j = P.get('s') ? await api({api:'shortlist', s:P.get('s'), t:P.get('t')||'', src:P.get('src')||''}) : await api({api:'profile', p:P.get('p')||'', t:P.get('t')||'', src:P.get('src')||''});

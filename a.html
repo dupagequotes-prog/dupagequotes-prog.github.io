@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DuPage Quotes"><meta name="theme-color" content="#222B45"><meta name="robots" content="noindex">
+<html><head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DuPage Quotes"><meta name="theme-color" content="#222B45"><meta name="robots" content="noindex">
 <title>DuPage Quotes</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -124,7 +124,7 @@ input[type=color].tx{height:44px;padding:4px}.newbar{display:flex;gap:8px;flex-w
 const API = "https://script.google.com/macros/s/AKfycbyhZMVpTW09drWGodTUBtjCvWqbxEt29fpmDgbzyaaY91habK3yg_oRDaRf8U9Ehyyi/exec";
 const P = new URLSearchParams(location.search);
 async function api(params){ const r = await fetch(API + '?' + new URLSearchParams(params), {credentials:'omit'}); return r.json(); }
-function hideLoad(){ const l=document.getElementById('dq-load'); if(l){ l.classList.add('hide'); setTimeout(()=>l.remove(),650); } }
+function hideLoad(){ const l=document.getElementById('dq-load'); if(l){ const w = window.__bxStart ? Math.max(0, 3000 - (Date.now() - window.__bxStart)) : 0; setTimeout(()=>{ l.classList.add('hide'); setTimeout(()=>{ l.remove(); document.documentElement.classList.remove('bxlock'); const m=document.getElementById('bx-tc'); if(m) m.remove(); },650); }, w); } }
 function fail(msg){ hideLoad(); document.body.innerHTML = '<div style="font-family:-apple-system,Helvetica,Arial;max-width:520px;margin:60px auto;padding:0 20px;color:#333"><h2>DuPage Quotes</h2><p>'+msg+'</p></div>'; }
 (async()=>{
 const j = await api({api:'admin', k:P.get('k')||''});
