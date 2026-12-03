@@ -1191,6 +1191,23 @@ function rLoad(quiet){ if (window.__Rl && !quiet) return; window.__Rl = 1;
   return rapi('rsvp_list').then(j => { const same = JSON.stringify(j) === JSON.stringify(window.__R); window.__R = j; window.__Rfail = 0; window.__Rl = 0; try { localStorage.setItem('vr_' + TOK, JSON.stringify(j)); } catch(x) {} if (!same || !document.querySelector('#rsvpbox .card')) { vRsvpDraw(); vRemDraw(); } })
     .catch(() => { window.__Rl = 0; window.__Rfail = (window.__Rfail || 0) + 1; if (!window.__R) { vRsvpDraw(); if (window.__Rfail < 5) setTimeout(() => rLoad(), 1500); } }); }
 function rdo(action, extra, okMsg, after){ toast(t('saving')); return rapi(action, extra).then(j => { window.__R = j; try { localStorage.setItem('vr_' + TOK, JSON.stringify(j)); } catch(x) {} vRsvpDraw(); vRemDraw(); if (okMsg) toast(okMsg); if (after) after(j); }).catch(x => toast(errMsg(x))); }
+
+/* instant UI: show the change at once, save in the background, undo + explain only if the save fails */
+let ROPEN = 0;
+function rFast(id, fields, extra, okMsg, after, confirmKind){
+  const R = window.__R; const x = R && R.rsvps.find(r => r.id === id); if (!x) return rdo('rsvp_update', Object.assign({id, fields}, extra || {}), okMsg, after);
+  const old = x.status; if (fields.status) x.status = fields.status; if ('pass_sent' in fields) x.pass_sent = fields.pass_sent ? new Date().toISOString() : '';
+  try { localStorage.setItem('vr_' + TOK, JSON.stringify(R)); } catch(z) {}
+  vRsvpDraw(); vRemDraw();
+  const guess = /@/.test(x.contact || '');
+  if (confirmKind) rConfirm(id, confirmKind, {rsvps:R.rsvps, mailed:guess}); else if (okMsg) toast(okMsg);
+  if (after && !confirmKind) after(R);
+  ROPEN++;
+  return rapi('rsvp_update', Object.assign({id, fields}, extra || {})).then(j => {
+    ROPEN--; if (!ROPEN) { window.__R = j; try { localStorage.setItem('vr_' + TOK, JSON.stringify(j)); } catch(z) {} vRsvpDraw(); vRemDraw(); }
+    if (confirmKind && !!j.mailed !== guess) rConfirm(id, confirmKind, j);
+  }).catch(err => { ROPEN--; const y = (window.__R && window.__R.rsvps.find(r => r.id === id)); if (y) y.status = old; vRsvpDraw(); vRemDraw(); (typeof failSheet==='function'?failSheet(errMsg(err), () => rFast(id, fields, extra, okMsg, after, confirmKind)):toast(errMsg(err))); });
+}
 const rLink = c => rbase() + 'r.html?c=' + encodeURIComponent(c);
 const rNight = (R, id) => (R.nights.find(n => n.id === id) || {label:''}).label;
 const rMsg = x => x.status === 'Declined' ? t('rsvpDecMsg', x.name, D.contractor, rNight(window.__R, x.night)) : t('rsvpMsg', x.name, D.contractor, rNight(window.__R, x.night), rLink(x.code));
@@ -1275,12 +1292,12 @@ function rAct(act, el){
      <div class="btns" style="grid-template-columns:1fr 1fr;margin-bottom:8px"><button class="btn sec" data-act="vrcopymsg" data-v="${e(x.id)}">${t('rsvpCopyMsg')}</button>${x.status === 'Declined' ? '' : `<button class="btn sec" data-act="vrcopypass" data-v="${e(x.id)}">${t('rsvpCopyLink')}</button>`}</div>
      <div style="font-size:13px;color:var(--mute);background:var(--soft,#eef0ec);border-radius:12px;padding:10px;margin-bottom:12px;word-break:break-word">${e(msg)}</div>
      <div class="btns" style="grid-template-columns:1fr"><button class="btn sec" data-act="vrsent" data-v="${e(x.id)}">✔ ${x.pass_sent ? t('rsvpUnsent') : t('rsvpMark')}</button></div>`); }
-  else if (act === 'vrsent' && x) rdo('rsvp_update', {id:x.id, fields:{pass_sent:!x.pass_sent}}, t('okSent'), closeSheet);
+  else if (act === 'vrsent' && x) { closeSheet(); rFast(x.id, {pass_sent:!x.pass_sent}, null, t('okSent')); }
   else if (act === 'vrarr' && x) { const going = x.status !== 'Arrived';
-    rdo('rsvp_update', {id:x.id, fields:{status:going ? 'Arrived' : 'RSVP'}}, going ? t('okArr') : t('okUndo'), () => { if (going) vOp({k:'student_add', name:x.name, school:x.school, rsvp:x.id, code:x.code}, t('okArrStu', x.name)); }); }
-  else if (act === 'vrappr' && x) rdo('rsvp_update', {id:x.id, fields:{status:'RSVP'}, notify:true}, null, j => rConfirm(x.id, 'a', j));
-  else if (act === 'vrdecl' && x) rdo('rsvp_update', {id:x.id, fields:{status:'Declined'}, notify:true}, null, j => rConfirm(x.id, 'd', j));
-  else if (act === 'vrwait' && x) rdo('rsvp_update', {id:x.id, fields:{status:'Waitlist'}}, t('okWait'));
+    rFast(x.id, {status:going ? 'Arrived' : 'RSVP'}, null, going ? t('okArr') : t('okUndo'), () => { if (going) vOp({k:'student_add', name:x.name, school:x.school, rsvp:x.id, code:x.code}, t('okArrStu', x.name)); }); }
+  else if (act === 'vrappr' && x) rFast(x.id, {status:'RSVP'}, {notify:true}, null, null, 'a');
+  else if (act === 'vrdecl' && x) rFast(x.id, {status:'Declined'}, {notify:true}, null, null, 'd');
+  else if (act === 'vrwait' && x) rFast(x.id, {status:'Waitlist'}, null, t('okWait'));
   else if (act === 'vrdel' && x) openSheet(t('rsvpDelQ', e(x.name)), `<p style="font-size:14px;color:var(--mute);margin:4px 0 0">${t('rsvpDelNote')}</p><div class="btns" style="grid-template-columns:1fr 1fr;margin-top:12px"><button class="btn sec" data-act="close">${t('vCancel')}</button><button class="btn pri dngfill" data-act="vrdel2" data-v="${e(x.id)}">🗑 ${t('rsvpDel')}</button></div>`);
   else if (act === 'vrdel2' && x) rdo('rsvp_delete', {id:x.id}, t('okDel'), closeSheet);
   else if (act === 'vnight') { const n = R && R.nights.find(q => q.id === el.dataset.v) || {id:'', label:'', cap:0};
