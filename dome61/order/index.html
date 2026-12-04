@@ -92,7 +92,7 @@ const D61Core = (function () {
       const g = {}; gone.forEach(l => { const k = l.t + '|' + l.for; (g[k] = g[k] || { t: l.t, to: l.for, items: [] }).items.push({ id: l.item, q: l.q }); });
       live.lines = live.lines.filter(l => ids.indexOf(l.id) < 0); Object.keys(g).forEach(k => note_(live, { t: g[k].t, type: 'removed', to: g[k].to, items: g[k].items, ts: now }));
       const rm = st.get('removed') || []; gone.forEach(l => rm.push({ ts: now, t: l.t, for: l.for, by: l.by, item: l.item, q: l.q, p: l.p, why: S(a.why, 60) })); st.set('removed', rm.slice(-500));
-      Object.keys(live.tabs).forEach(id => { if (!live.lines.some(l => l.t === id)) live.tabs[id].bill = 0; }); save = true; out = { ok: true, removed: gone.length };
+      Object.keys(live.tabs).forEach(id => { if (!live.lines.some(l => l.t === id)) live.tabs[id] = { people: [], bill: 0, billBy: '' }; }); save = true; out = { ok: true, removed: gone.length };   // last item removed: table is free again (the 'removed' notice stays so the customer still sees it)
     }
     else if (act === 's_paid') {   // one person pays only their lines, or the whole table
       sku_(cfg, a); const T = table_(cfg, a, false), nm = a.name ? S(a.name, 30) : '', mine = l => l.t === T.id && (!nm || low(l.for) === low(nm)), os = live.lines.filter(mine); if (!os.length) throw new Error('empty');
@@ -111,6 +111,7 @@ const D61Core = (function () {
       else if (op !== 'list') throw new Error('op');
       if (op !== 'list') st.set('cfg', cfg); out = { ok: true, tables: cfg.tables };
     }
+    else if (act === 's_key') { sku_(cfg, a); const nk = String(a.nk == null ? '' : a.nk).trim(); if (nk.length < 4 || nk.length > 40) throw new Error('key'); cfg.staff = nk; st.set('cfg', cfg); out = { ok: true }; }   // change the staff key (needs the current one)
     else if (act === 's_soldout') { sku_(cfg, a); const mi = menuItems_(menu), it = mi[S(a.id, 60)]; if (!it) throw new Error('item'); it.off = !!a.off; st.set('menu', menu); out = { ok: true }; }
     else if (act === 's_report') {
       sku_(cfg, a); const arch = st.get('arch:' + day_(now)) || [], sales = {}; let rev = 0; arch.forEach(p => { rev = r2(rev + p.total); p.lines.forEach(l => { const s = sales[l.item] = sales[l.item] || { item: l.item, q: 0, amt: 0 }; s.q += l.q; s.amt = r2(s.amt + l.p * l.q); }); });
@@ -185,12 +186,18 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px}.langs{display:fl
 document.getElementById('bc').textContent = BASE_CSS;
 const Q = new URLSearchParams(location.search), TB = Q.get('t') || '', KEY = Q.get('k') || '';
 const nmKey = 'd61me:' + TB, seenKey = 'd61seen:' + TB;
-let M = null, V = null, me = localStorage.getItem(nmKey) || '', tab = location.hash === '#table' ? 'table' : 'menu', cat = 'drinks', cart = {}, sheet = false, forSel = 'me', forName = '', err = '', toastMsg = '';
+const EMPTY = () => ({ people: [], bill: 0, lines: [], notes: [], totals: { people: [], sub: 0, total: 0 } });
+let M = window.D61_MENU || null, V = EMPTY(), VL = false, menuT = 0, me = localStorage.getItem(nmKey) || '', tab = location.hash === '#table' ? 'table' : 'menu', cat = 'drinks', cart = {}, sheet = false, forSel = 'me', forName = '', err = '', toastMsg = '';
 const lowc = s => String(s).toLowerCase(), seen = () => JSON.parse(localStorage.getItem(seenKey) || '[]');
 const itemP = id => { for (const c of M.cats) for (const i of c.items) if (i.id === id) return i; };
 const cartN = () => Object.values(cart).reduce((a, b) => a + b, 0), cartTot = () => Object.keys(cart).reduce((a, id) => a + cart[id] * itemP(id).p, 0);
 function toast(m) { toastMsg = m; render(); setTimeout(() => { toastMsg = ''; render(); }, 2600); }
-async function load() { try { if (!M) M = (await api('menu')).menu; V = await api('table', { t: TB, k: KEY }); err = ''; } catch (e) { err = errText(e); } }
+async function load() {
+  try {
+    if (Date.now() - menuT > 30000) { menuT = Date.now(); api('menu').then(j => { if (JSON.stringify(j.menu) !== JSON.stringify(M)) { M = j.menu; if (!sheet) render(); } }).catch(() => {}); }   // sold-out flags refresh in the background – never blocks the page
+    V = await api('table', { t: TB, k: KEY }); VL = true; err = '';
+  } catch (e) { err = errText(e); }
+}
 function head() { return `<header><div class="mark"><i></i>DOME SIXTYONE</div>${langBar()}</header><div class="hero"><div class="kick">${t('table')}</div><h1><em>${esc(V ? V.label : (TB || ''))}</em></h1></div>`; }
 function banners() {
   if (!V || !me) return ''; const sn = seen();
@@ -230,7 +237,7 @@ function sheetView() {
 function render() {
   const app = document.getElementById('app'), keep = window.scrollY;
   if (!TB || !KEY || err) { app.innerHTML = head() + `<div class="center">${esc(err || t('scan'))}</div>`; return; }
-  if (!V || !M) { app.innerHTML = '<div class="center mute">…</div>'; return; }
+  if (!M) { app.innerHTML = '<div class="center mute">…</div>'; return; }
   if (!me) { app.innerHTML = head() + `<div class="wrap"><h2 style="font:600 2.2rem Corm,Georgia,serif;color:var(--brass2);margin-top:30px">${t('who')}</h2><p class="mute">${t('whoSub')}</p><input class="tx" id="nm" placeholder="${t('namePh')}" maxlength="30" autocomplete="given-name"><button class="big" style="margin-top:10px" data-act="setname">${t('go')}</button></div>`; return; }
   app.innerHTML = head() + `<div class="wrap">${banners()}<div class="seg"><button class="${tab === 'menu' ? 'on' : ''}" data-act="tab" data-v="menu">${t('tMenu')}</button><button class="${tab === 'table' ? 'on' : ''}" data-act="tab" data-v="table">${t('tTable')}${V.lines.length ? ' · ' + V.lines.length : ''}</button></div>
    <div class="mute" style="margin:-6px 0 8px">${t('youAre')} <b>${esc(me)}</b> · <a href="#" data-act="chg" style="color:var(--brass2)">${t('change')}</a></div>${tab === 'menu' ? menuView() : tableView()}</div>`
