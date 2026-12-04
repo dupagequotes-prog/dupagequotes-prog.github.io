@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta name="referrer" content="no-referrer"><meta name="robots" content="noindex,nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Player profile</title>
 <style>
-:root{--ink:#111216;--g:#1c1d22;--s:#b9bec7;--s2:#e6e8ec;--ivory:#f6f5f2;--red:#c0262d;--green:#1f8a3c;--serif:"Didot","Bodoni 72","Bodoni MT",Georgia,serif;--sans:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif}
+:root{--ink:#111216;--g:#1c1d22;--dk:#0b0b0f;--s:#b9bec7;--s2:#e6e8ec;--ivory:#f6f5f2;--red:#c0262d;--green:#1f8a3c;--serif:"Didot","Bodoni 72","Bodoni MT",Georgia,serif;--sans:"Avenir Next","Helvetica Neue",Helvetica,Arial,sans-serif}
 /* ---------- pages (A4) ---------- */
 .page{flex:none;width:210mm;height:297mm;position:relative;overflow:hidden;background:#fff;box-shadow:0 10px 40px rgba(0,0,0,.18);font-family:var(--sans);color:var(--ink)}
-.dark{background:#0b0b0f;color:#fff}
+.dark{background:var(--dk);color:#fff}
 .hex{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='104' height='180' viewBox='0 0 104 180'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.06' stroke-width='1.2'%3E%3Cpath d='M52 0 104 30v60L52 120 0 90V30z'/%3E%3Cpath d='M52 120 104 150v60M52 120 0 150v60'/%3E%3C/g%3E%3C/svg%3E");background-size:52px 90px}
 .spot{position:absolute;inset:0;background:radial-gradient(70% 50% at 70% 30%,rgba(255,255,255,.10),transparent 70%),radial-gradient(60% 40% at 10% 100%,rgba(255,255,255,.05),transparent 70%)}
 .flag{display:flex;gap:2.5mm}.flag i{width:9mm;height:1mm;border-radius:1mm;background:#8b8f96}.flag i:first-child{background:var(--green)}.flag i:last-child{background:var(--red)}
@@ -43,11 +43,11 @@
 .st{width:100%;border-collapse:collapse;font-size:9.5pt}.st td{padding:2.2mm 0;border-bottom:.3mm solid #dedcd6}.st td:last-child{text-align:right;font-weight:600}
 .pitch{width:100%;max-height:92mm;display:block;margin:0 auto}
 .vid{display:flex;align-items:center;gap:3mm;text-decoration:none;color:#fff;background:var(--g);border-radius:2mm;padding:3.5mm 4mm;font-size:9pt;font-weight:600}.vid i{width:0;height:0;border-left:3mm solid #fff;border-top:2mm solid transparent;border-bottom:2mm solid transparent}
-.card{background:#0b0b0f;color:#fff;border-radius:3mm;padding:5mm;position:relative;overflow:hidden}.card .hex{opacity:.7}.card *{position:relative}
+.card{background:var(--dk);color:#fff;border-radius:3mm;padding:5mm;position:relative;overflow:hidden}.card .hex{opacity:.7}.card *{position:relative}
 .card small{display:block;font-size:6.5pt;letter-spacing:.3em;color:#8e939b;text-transform:uppercase}.card b{display:block;font:400 14pt var(--serif);margin:2mm 0 1mm}.card div{font-size:8.5pt;color:#d6d9de;line-height:1.6}
 .in .foot{color:#8a8d93;border-top:.3mm solid #d7d5cf;padding-top:3mm}
 /* scout sheet */
-.sc .band{position:absolute;left:0;right:0;top:0;height:78mm;background:#0b0b0f;color:#fff;overflow:hidden}
+.sc .band{position:absolute;left:0;right:0;top:0;height:78mm;background:var(--dk);color:#fff;overflow:hidden}
 .sc .band .ph{position:absolute;right:14mm;top:14mm;width:50mm;height:50mm;border-radius:50%;background-repeat:no-repeat;border:.6mm solid rgba(255,255,255,.5);box-shadow:0 0 0 2mm rgba(255,255,255,.06)}
 .sc .band img.mk{position:absolute;left:14mm;top:11mm;height:11mm}
 .sc .band .who{position:absolute;left:14mm;top:30mm;max-width:115mm}.sc .band .first{font-size:9pt;letter-spacing:.45em;color:var(--s);text-transform:uppercase}.sc .band .last{font:400 32pt/1 var(--serif);margin-top:1mm}
@@ -55,7 +55,7 @@
 .sc .band .kind{position:absolute;left:14mm;bottom:7mm;font-size:7pt;letter-spacing:.35em;color:#8e939b}
 .sc .row{position:absolute;left:14mm;right:14mm;display:grid;gap:3mm}
 .sc .facts{top:86mm;grid-template-columns:repeat(4,1fr)}.sc .facts div,.sc .stats div{border:.3mm solid #e1e1e6;border-radius:2mm;padding:3mm}.sc small{display:block;font-size:6.5pt;letter-spacing:.22em;color:#888;text-transform:uppercase}.sc .facts b{display:block;margin-top:1mm;font-size:10.5pt;font-weight:600}
-.sc .stats{top:112mm;grid-template-columns:repeat(6,1fr)}.sc .stats div{background:#f6f5f2;border-color:#ecebe6}.sc .stats b{display:block;font:400 20pt/1 var(--serif);margin-top:1.5mm}
+.sc .stats{top:112mm;grid-template-columns:repeat(6,1fr)}.sc .stats div{background:var(--ivory);border-color:#ecebe6}.sc .stats b{display:block;font:400 20pt/1 var(--serif);margin-top:1.5mm}
 .sc .two{position:absolute;left:14mm;right:14mm;top:140mm;display:grid;grid-template-columns:.9fr 1.1fr;gap:8mm}
 .sc h3{margin:0 0 3mm;font-size:7pt;letter-spacing:.3em;text-transform:uppercase;color:#6b6f77}
 .sc ul{margin:0;padding:0;list-style:none}.sc li{position:relative;padding-left:5mm;font-size:9.5pt;line-height:1.5;margin-bottom:2.2mm}.sc li:before{content:"";position:absolute;left:0;top:2.2mm;width:2mm;height:.4mm;background:var(--g)}
@@ -64,11 +64,11 @@
 .dl2{margin-top:1.5mm;font-size:7.5pt}.dl2 i{font-style:normal;font-weight:700}.du{color:#1f8a3c}.dd{color:#b42318}.dz{color:#888}
 .rp .stats{grid-template-columns:repeat(6,1fr)}
 .cmp{width:100%;border-collapse:collapse;font-size:8.6pt}.cmp th{background:var(--g);color:#fff;text-align:left;padding:2.4mm 2mm;font-size:6.6pt;letter-spacing:.12em;text-transform:uppercase;font-weight:600}.cmp td{padding:2.6mm 2mm;border-bottom:.3mm solid #dedcd6;vertical-align:middle}.cmp td small{color:#888;font-size:7pt}
-.cmp .th{display:inline-block;width:9mm;height:9mm;border-radius:50%;background-size:cover;background-position:center top;filter:grayscale(1);flex:none}
+.cmp .th{display:inline-block;width:9mm;height:9mm;border-radius:50%;background-size:cover;background-position:center top;filter:grayscale(var(--gray,1));flex:none}
 
 *{box-sizing:border-box}
-body{margin:0;background:#16171b;font-family:var(--sans)}
-.tb{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:rgba(11,11,15,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
+body{margin:0;background:var(--pbg,#16171b);font-family:var(--sans)}
+.tb{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px;background:var(--tb,rgba(11,11,15,.92));backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
 .tb img{height:26px}.tb .nm{font:600 13px var(--sans);letter-spacing:.04em;flex:1;min-width:120px}.tb .nm small{display:block;color:#9aa0a8;font-weight:400;font-size:11px}
 .sg{display:inline-flex;background:rgba(255,255,255,.08);border-radius:9px;padding:3px}.sg button{border:0;background:none;color:#c9ccd2;padding:6px 10px;border-radius:7px;font:600 12px var(--sans);cursor:pointer}.sg button.on{background:#fff;color:#111}
 .pdf{border:0;border-radius:9px;padding:8px 13px;background:#fff;color:#111;font:700 12.5px var(--sans);cursor:pointer}
@@ -121,11 +121,12 @@ const T = {
  it:{profile:'PROFILO GIOCATORE', scout:'SCHEDA SCOUTING', season:'Stagione', apps:'Presenze', goals:'Gol', assists:'Assist', starts:'Da titolare', mins:'Minuti giocati', age:'Età', yrs:'anni', nat:'Nazionalità', height:'Altezza', foot:'Piede', club:'Club', league:'Campionato', contract:'Contratto fino a', value:'Valore di mercato', born:'Nato a', profileH:'Profilo', notesH:'Punti di forza', careerH:'Carriera', posH:'Posizioni', main:'Principale', other:'Alternativa', statsH:'Dati stagione', physH:'Dati personali', video:'Guarda gli highlights', contactH:'Contatto', rep:'Rappresentato da', data:'Dati al', src:'Fonti', foot_r:'Destro', foot_l:'Sinistro', foot_b:'Ambidestro', yellow:'Ammonizioni', red:'Espulsioni', minutes:'Minuti', sample:'ESEMPIO', page:'Pag.'},
  en:{profile:'PLAYER PROFILE', scout:'SCOUTING SHEET', season:'Season', apps:'Appearances', goals:'Goals', assists:'Assists', starts:'Starts', mins:'Minutes played', age:'Age', yrs:'yrs', nat:'Nationality', height:'Height', foot:'Foot', club:'Club', league:'League', contract:'Contract until', value:'Market value', born:'Born in', profileH:'Profile', notesH:'Key qualities', careerH:'Career', posH:'Positions', main:'Main', other:'Alternative', statsH:'Season data', physH:'Personal data', video:'Watch highlights', contactH:'Contact', rep:'Represented by', data:'Data as of', src:'Sources', foot_r:'Right', foot_l:'Left', foot_b:'Both', yellow:'Yellow cards', red:'Red cards', minutes:'Minutes', sample:'SAMPLE', page:'Page'},
  es:{profile:'PERFIL DEL JUGADOR', scout:'FICHA DE SCOUTING', season:'Temporada', apps:'Partidos', goals:'Goles', assists:'Asistencias', starts:'Titular', mins:'Minutos jugados', age:'Edad', yrs:'años', nat:'Nacionalidad', height:'Altura', foot:'Pie', club:'Club', league:'Liga', contract:'Contrato hasta', value:'Valor de mercado', born:'Nacido en', profileH:'Perfil', notesH:'Cualidades', careerH:'Trayectoria', posH:'Posiciones', main:'Principal', other:'Alternativa', statsH:'Datos de la temporada', physH:'Datos personales', video:'Ver highlights', contactH:'Contacto', rep:'Representado por', data:'Datos al', src:'Fuentes', foot_r:'Derecho', foot_l:'Izquierdo', foot_b:'Ambidiestro', yellow:'Amarillas', red:'Rojas', minutes:'Minutos', sample:'MUESTRA', page:'Pág.'}};
+let GCOL = '#1c1d22'; let GRAYV = 1; let BR = {site:'dkmanagementitaly.com', name:'DK Management Italy'};   // per-contractor main color (profile.theme.g); DK graphite by default
 const POS = { // code: [x%, y% on a vertical pitch (attack up), it, en, es]
  GK:[50,95,'Portiere','Goalkeeper','Portero'], CB:[50,84,'Difensore centrale','Centre-Back','Defensa central'], LB:[16,76,'Terzino sinistro','Left-Back','Lateral izquierdo'], RB:[84,76,'Terzino destro','Right-Back','Lateral derecho'],
  DM:[50,66,'Mediano','Defensive Midfield','Mediocentro defensivo'], CM:[50,56,'Centrocampista','Central Midfield','Mediocentro'], LM:[18,54,'Esterno sinistro','Left Midfield','Volante izquierdo'], RM:[82,54,'Esterno destro','Right Midfield','Volante derecho'],
  AM:[50,40,'Trequartista','Attacking Midfield','Mediapunta'], LW:[20,28,'Ala sinistra','Left Winger','Extremo izquierdo'], RW:[80,28,'Ala destra','Right Winger','Extremo derecho'], SS:[50,26,'Seconda punta','Second Striker','Segundo delantero'], CF:[50,16,'Centravanti','Centre-Forward','Delantero centro']};
-const NAT = {Italy:['Italia','Italy','Italia'], Bolivia:['Bolivia','Bolivia','Bolivia'], Peru:['Perù','Peru','Perú'], Venezuela:['Venezuela','Venezuela','Venezuela'], Panama:['Panamá','Panama','Panamá'], 'El Salvador':['El Salvador','El Salvador','El Salvador'], Kosovo:['Kosovo','Kosovo','Kosovo'], Argentina:['Argentina','Argentina','Argentina'], Brazil:['Brasile','Brazil','Brasil'], Colombia:['Colombia','Colombia','Colombia'], Mexico:['Messico','Mexico','México'], Spain:['Spagna','Spain','España'], Germany:['Germania','Germany','Alemania'], Albania:['Albania','Albania','Albania'], Uruguay:['Uruguay','Uruguay','Uruguay'], Paraguay:['Paraguay','Paraguay','Paraguay'], Ecuador:['Ecuador','Ecuador','Ecuador'], Chile:['Cile','Chile','Chile']};
+const NAT = {'United States':['Stati Uniti','United States','Estados Unidos'], Italy:['Italia','Italy','Italia'], Bolivia:['Bolivia','Bolivia','Bolivia'], Peru:['Perù','Peru','Perú'], Venezuela:['Venezuela','Venezuela','Venezuela'], Panama:['Panamá','Panama','Panamá'], 'El Salvador':['El Salvador','El Salvador','El Salvador'], Kosovo:['Kosovo','Kosovo','Kosovo'], Argentina:['Argentina','Argentina','Argentina'], Brazil:['Brasile','Brazil','Brasil'], Colombia:['Colombia','Colombia','Colombia'], Mexico:['Messico','Mexico','México'], Spain:['Spagna','Spain','España'], Germany:['Germania','Germany','Alemania'], Albania:['Albania','Albania','Albania'], Uruguay:['Uruguay','Uruguay','Uruguay'], Paraguay:['Paraguay','Paraguay','Paraguay'], Ecuador:['Ecuador','Ecuador','Ecuador'], Chile:['Cile','Chile','Chile']};
 const LI = {it:2, en:3, es:4}, NI = {it:0, en:1, es:2};
 const BLANK = {name:'', number:'', photo:'', photo_id:'', games:'', extra:'', tm:'', snapshots:[], report_notes:{it:'',en:'',es:''}, dob:'', birthplace:'', nat:'Italy', nat2:'', height:'', foot:'r', pos_main:'CM', pos_other:'', club:'', league:'', contract:'', value:'', season:'2026/27',
   apps:'', starts_pct:'', mins_pct:'', goals:'', assists:'', yellow:'', red:'', intl:{it:'',en:'',es:''}, career:'', summary:{it:'',en:'',es:''}, notes:{it:'',en:'',es:''}, video:'', agent:'Giorgio Barbieri', email:'info@dkmanagementitaly.com', phone:'', data_date:'', sources:'', sample:true};
@@ -139,14 +140,14 @@ function tr(o){ return typeof o === 'object' && o ? (o[LANG] || o.en || o.it || 
 function others(p){ return String(p.pos_other||'').split(/[,\s]+/).filter(c=>POS[c]); }
 function footTxt(p){ const L=T[LANG]; return {r:L.foot_r, l:L.foot_l, b:L.foot_b}[p.foot] || ''; }
 function pitch(p, dark){ const ln = dark ? 'rgba(255,255,255,.35)' : '#b9b7af', fill = dark ? 'transparent' : '#efeee9';
-  const dot = (c, main) => { const q=POS[c]; if(!q) return ''; return `${main?`<circle cx="${q[0]}" cy="${q[1]*1.4}" r="7.5" fill="#1c1d22" fill-opacity=".12"/>`:''}<circle cx="${q[0]}" cy="${q[1]*1.4}" r="${main?4.2:3.4}" fill="${main?'#1c1d22':'#fff'}" stroke="#1c1d22" stroke-width="1.1"/>`; };
+  const dot = (c, main) => { const q=POS[c]; if(!q) return ''; return `${main?`<circle cx="${q[0]}" cy="${q[1]*1.4}" r="7.5" fill="${GCOL}" fill-opacity=".12"/>`:''}<circle cx="${q[0]}" cy="${q[1]*1.4}" r="${main?4.2:3.4}" fill="${main?GCOL:'#fff'}" stroke="${GCOL}" stroke-width="1.1"/>`; };
   return `<svg class="pitch" viewBox="-4 -4 108 148"><rect x="0" y="0" width="100" height="140" rx="2" fill="${fill}" stroke="${ln}" stroke-width=".8"/>
    <line x1="0" y1="70" x2="100" y2="70" stroke="${ln}" stroke-width=".8"/><circle cx="50" cy="70" r="11" fill="none" stroke="${ln}" stroke-width=".8"/>
    <rect x="22" y="0" width="56" height="20" fill="none" stroke="${ln}" stroke-width=".8"/><rect x="22" y="120" width="56" height="20" fill="none" stroke="${ln}" stroke-width=".8"/>
    <rect x="38" y="0" width="24" height="7" fill="none" stroke="${ln}" stroke-width=".8"/><rect x="38" y="133" width="24" height="7" fill="none" stroke="${ln}" stroke-width=".8"/>
    ${others(p).map(c=>dot(c,false)).join('')}${dot(p.pos_main,true)}</svg>`; }
 function nameParts(n){ const w=String(n||'').trim().split(/\s+/); return w.length>1 ? [w.slice(0,-1).join(' '), w[w.length-1]] : ['', w[0]||'']; }
-function foot(p, pg){ const L=T[LANG]; return `<div class="foot"><span>dkmanagementitaly.com · ${e(p.email)}</span><span>${p.data_date?L.data+' '+e(dmy(p.data_date)):''}${pg?' · '+L.page+' '+pg:''}</span></div>`; }
+function foot(p, pg){ const L=T[LANG]; return `<div class="foot"><span>${e([BR.site,p.email].filter(Boolean).join(' · '))}</span><span>${p.data_date?L.data+' '+e(dmy(p.data_date)):''}${pg?' · '+L.page+' '+pg:''}</span></div>`; }
 function stamp(p){ return p.sample ? `<div class="sample">${T[LANG].sample}</div>` : ''; }
 const PHOTOS = {};   // Drive photo id -> data URL (loaded by the page)
 function photoSrc(p){ return p.photo || (p.photo_id && PHOTOS[p.photo_id]) || ''; }
@@ -179,7 +180,7 @@ function profile(p){
      <div class="blk"><h3>${L.physH}</h3><div class="kv"><span>${L.born}</span><b>${e([p.birthplace, dmy(p.dob)].filter(Boolean).join(' · '))}</b><span>${L.height}</span><b>${e(facts[2][1])}</b><span>${L.foot}</span><b>${e(footTxt(p))}</b><span>${L.nat}</span><b>${e(facts[1][1])}</b>${extras(p).map(r=>`<span>${e(r[0])}</span><b>${e(r[1])}</b>`).join('')}</div></div>
      ${p.video?`<div class="blk"><a class="vid" href="${e(p.video)}"><i></i>${L.video}</a></div>`:''}
      ${games(p).length?`<div class="blk"><h3>${GL[LANG]}</h3><ul class="games">${games(p,8).map(g=>`<li><a href="${e(g.url)}" target="_blank" rel="noopener"><i></i><span>${e(g.label)}</span></a></li>`).join('')}</ul></div>`:''}
-     <div class="card"><div class="hex"></div><small>${L.contactH} · ${L.rep}</small><b>DK Management Italy</b><div>${e(p.agent)}<br>${e(p.email)}${p.phone?'<br>'+e(p.phone):''}</div></div>
+     <div class="card"><div class="hex"></div><small>${L.contactH} · ${L.rep}</small><b>${e(BR.name)}</b><div>${e(p.agent)}<br>${e(p.email)}${p.phone?'<br>'+e(p.phone):''}</div></div>
      ${p.sources?`<div style="font-size:7pt;color:#8a8d93;margin-top:4mm">${L.src}: ${e(p.sources)}</div>`:''}
    </div></div>${foot(p,2)}</div>`;
 }
@@ -188,7 +189,7 @@ function scout(p){
   const facts=[[L.age, a!==''?a+' '+L.yrs:''],[L.nat, [nat(p.nat),nat(p.nat2)].filter(Boolean).join(' / ')],[L.club, p.club],[L.contract, month(p.contract)]];
   const stats=[[p.apps,L.apps],[p.goals,L.goals],[p.assists,L.assists],[p.starts_pct!==''?p.starts_pct+'%':'',L.starts],[p.mins_pct!==''?p.mins_pct+'%':'',L.mins],[p.height?(p.height/100).toFixed(2)+' m':'',L.height]];
   return `<div class="page sc">${stamp(p)}<div class="band"><div class="hex"></div><div class="spot"></div><img class="mk" src="${MARK}" alt="">
-     ${photoSrc(p)?`<div class="ph" style="background-image:url('${e(photoSrc(p))}');background-size:${e(p.photo_zoom||100)}%;background-position:${e(p.photo_x||50)}% ${e(p.photo_y||15)}%;filter:grayscale(1) contrast(1.05)"></div>`:''}
+     ${photoSrc(p)?`<div class="ph" style="background-image:url('${e(photoSrc(p))}');background-size:${e(p.photo_zoom||100)}%;background-position:${e(p.photo_x||50)}% ${e(p.photo_y||15)}%;filter:grayscale(${GRAYV}) contrast(1.05)"></div>`:''}
      <div class="who"><div class="first">${e(first)}</div><div class="last chrome">${e(last)}</div><div class="pos">${e(pos(p.pos_main))}${oth.length?` <span>· ${oth.map(pos).map(e).join(' · ')}</span>`:''}</div>
      ${tr(p.intl)?`<div style="margin-top:3mm;font-size:8pt;color:#d6d9de">★ ${e(tr(p.intl))}</div>`:''}</div>
      <div class="kind">${L.scout} · ${e(L.season+' '+p.season)}</div></div>
@@ -199,14 +200,14 @@ function scout(p){
      ${notes.length?`<h3>${L.notesH}</h3><ul>${notes.slice(0,5).map(n=>`<li>${e(n)}</li>`).join('')}</ul>`:''}
      ${p.video?`<div style="margin-top:6mm"><a class="vid" href="${e(p.video)}"><i></i>${L.video}</a></div>`:''}
      ${games(p).length?`<h3 style="margin-top:6mm">${GL[LANG]}</h3><ul class="games">${games(p,3).map(g=>`<li><a href="${e(g.url)}" target="_blank" rel="noopener"><i></i><span>${e(g.label)}</span></a></li>`).join('')}</ul>`:''}
-     <div class="card" style="margin-top:6mm"><div class="hex"></div><small>${L.contactH}</small><b>DK Management Italy</b><div>${e(p.agent)} · ${e(p.email)}${p.phone?' · '+e(p.phone):''}</div></div>
+     <div class="card" style="margin-top:6mm"><div class="hex"></div><small>${L.contactH}</small><b>${e(BR.name)}</b><div>${e(p.agent)} · ${e(p.email)}${p.phone?' · '+e(p.phone):''}</div></div>
    </div></div>${foot(p)}</div>`;
 }
 function drawPhotos(){   // photo blended into the dark page inside a canvas (prints cleanly as one image)
   document.querySelectorAll('canvas.photo').forEach(cv => { const r = cv.getBoundingClientRect(), W = Math.round(cv.offsetWidth*2.2), H = Math.round(cv.offsetHeight*2.2); cv.width = W; cv.height = H;
     const img = new Image(); img.onload = () => { const c = cv.getContext('2d'), fx = (+cv.dataset.x)/100, fy = (+cv.dataset.y)/100;
       const s = Math.max(W/img.width, H/img.height), w = img.width*s, h = img.height*s;
-      c.filter = 'grayscale(1) contrast(1.08) brightness(.9)'; c.drawImage(img, (W-w)*fx, (H-h)*fy, w, h); c.filter = 'none';
+      c.filter = 'grayscale('+GRAYV+') contrast(1.08) brightness(.9)'; c.drawImage(img, (W-w)*fx, (H-h)*fy, w, h); c.filter = 'none';
       c.globalCompositeOperation = 'destination-in';
       c.save(); c.translate(W*0.64, H*0.36); c.scale(1, (H*0.72)/(W*0.74));
       const g = c.createRadialGradient(0, 0, 0, 0, 0, W*0.74); g.addColorStop(0, 'rgba(0,0,0,1)'); g.addColorStop(0.45, 'rgba(0,0,0,1)'); g.addColorStop(0.72, 'rgba(0,0,0,.5)'); g.addColorStop(1, 'rgba(0,0,0,0)');
@@ -237,10 +238,10 @@ function report(p){
   const vd = (() => { if (!prev) return ''; const a=moneyNum(cur.value), b=moneyNum(prev.value); if (a==null||b==null) return ''; return a===b?'<i class="dz">=</i>':`<i class="${a>b?'du':'dd'}">${a>b?'▲':'▼'}</i>`; })();
   const tiles = [[cur.apps,L.apps,delta('apps')],[cur.goals,L.goals,delta('goals')],[cur.assists,L.assists,delta('assists')],[cur.starts_pct!==''&&cur.starts_pct!=null?cur.starts_pct+'%':'',L.starts,delta('starts_pct')],[cur.mins_pct!==''&&cur.mins_pct!=null?cur.mins_pct+'%':'',L.mins,delta('mins_pct')],[cur.value,L.value,vd]];
   const last6 = S.slice(-6), mx = Math.max(1, ...last6.map(s=>Number(s.apps)||0));
-  const bars = last6.map((s,i)=>{ const h = (Number(s.apps)||0)/mx*60, x = 8+i*(184/Math.max(1,last6.length)); const [y2,m2]=String(s.month).split('-'); return `<rect x="${x}" y="${70-h}" width="${Math.min(22,150/last6.length)}" height="${h}" rx="2" fill="${i===last6.length-1?'#1c1d22':'#c9c7c0'}"/><text x="${x+Math.min(11,75/last6.length)}" y="82" font-size="7" text-anchor="middle" fill="#777">${e((R.months[+m2-1]||'').slice(0,3))}</text><text x="${x+Math.min(11,75/last6.length)}" y="${66-h}" font-size="7" text-anchor="middle" fill="#333">${e(s.apps||0)}</text>`; }).join('');
+  const bars = last6.map((s,i)=>{ const h = (Number(s.apps)||0)/mx*60, x = 8+i*(184/Math.max(1,last6.length)); const [y2,m2]=String(s.month).split('-'); return `<rect x="${x}" y="${70-h}" width="${Math.min(22,150/last6.length)}" height="${h}" rx="2" fill="${i===last6.length-1?GCOL:'#c9c7c0'}"/><text x="${x+Math.min(11,75/last6.length)}" y="82" font-size="7" text-anchor="middle" fill="#777">${e((R.months[+m2-1]||'').slice(0,3))}</text><text x="${x+Math.min(11,75/last6.length)}" y="${66-h}" font-size="7" text-anchor="middle" fill="#333">${e(s.apps||0)}</text>`; }).join('');
   const notes = String(tr(p.report_notes)).split('\n').map(s=>s.trim()).filter(Boolean);
   return `<div class="page sc rp">${stamp(p)}<div class="band" style="height:62mm"><div class="hex"></div><div class="spot"></div><img class="mk" src="${MARK}" alt="">
-     ${photoSrc(p)?`<div class="ph" style="width:40mm;height:40mm;top:12mm;background-image:url('${e(photoSrc(p))}');background-size:${e(p.photo_zoom||100)}%;background-position:${e(p.photo_x||50)}% ${e(p.photo_y||15)}%;filter:grayscale(1)"></div>`:''}
+     ${photoSrc(p)?`<div class="ph" style="width:40mm;height:40mm;top:12mm;background-image:url('${e(photoSrc(p))}');background-size:${e(p.photo_zoom||100)}%;background-position:${e(p.photo_x||50)}% ${e(p.photo_y||15)}%;filter:grayscale(${GRAYV})"></div>`:''}
      <div class="who" style="top:27mm"><div class="first">${e(first)}</div><div class="last chrome">${e(last)}</div><div class="pos">${e(pos(p.pos_main))} <span>· ${e(cur.club||p.club||'')}</span></div></div>
      <div class="kind">${R.rep} · ${e(mname)}</div></div>
    <div class="row stats" style="top:70mm">${tiles.map(t=>`<div><small>${t[1]}</small><b>${e(t[0]===''||t[0]==null?'—':t[0])}</b>${t[2]?`<div class="dl2">${t[2]}</div>`:''}</div>`).join('')}</div>
@@ -251,8 +252,8 @@ function report(p){
     <div>${notes.length?`<h3>${R.notes}</h3><ul>${notes.map(n=>`<li>${e(n)}</li>`).join('')}</ul>`:''}
       <h3 style="margin-top:6mm">${L.contract}</h3><p style="font-size:11pt;margin:0 0 5mm">${e(month(cur.contract||p.contract)||'—')}</p>
       ${games(p).length?`<h3>${GL[LANG]}</h3><ul class="games">${games(p,4).map(g=>`<li><a href="${e(g.url)}" target="_blank" rel="noopener"><i></i><span>${e(g.label)}</span></a></li>`).join('')}</ul>`:''}
-      <div class="card" style="margin-top:6mm"><div class="hex"></div><small>${L.contactH}</small><b>DK Management Italy</b><div>${e(p.agent)} · ${e(p.email)}</div></div></div></div>
-   <div class="foot"><span>${R.src}: ${p.tm?`<a href="${e(p.tm)}" style="color:inherit">Transfermarkt</a>`:'Transfermarkt'}${cur.date?' · '+e(dmy(cur.date)):''}</span><span>dkmanagementitaly.com</span></div></div>`;
+      <div class="card" style="margin-top:6mm"><div class="hex"></div><small>${L.contactH}</small><b>${e(BR.name)}</b><div>${e(p.agent)} · ${e(p.email)}</div></div></div></div>
+   <div class="foot"><span>${R.src}: ${p.tm?`<a href="${e(p.tm)}" style="color:inherit">Transfermarkt</a>`:'Transfermarkt'}${cur.date?' · '+e(dmy(cur.date)):''}</span><span>${e(BR.site)}</span></div></div>`;
 }
 function tmParse(t){   // reads the text copied from a Transfermarkt profile page (EN / IT / ES)
   t = String(t||''); const o = {}, num = re => { const m = t.match(re); return m ? m[1] : undefined; };
@@ -275,10 +276,10 @@ function shortlistDocs(SL, profs){
      ${SL.need?`<div class="pos" style="margin-top:7mm;letter-spacing:.12em;text-transform:none;font-size:11pt"><span>${R.need}:</span> ${e(SL.need)}</div>`:''}
      <div class="intl" style="margin-top:8mm">${profs.length} ${R.players} · ${profs.map(p=>e(p.name)).join(' · ')}</div>
      ${SL.note?`<p style="margin-top:9mm;font-size:10.5pt;line-height:1.65;color:#d6d9de;max-width:150mm;white-space:pre-wrap">${e(SL.note)}</p>`:''}</div>
-   <div class="foot"><span>dkmanagementitaly.com</span><span>DK Management Italy</span></div></div>`;
+   <div class="foot"><span>${e(BR.site)}</span><span>${e(BR.name)}</span></div></div>`;
   const comp = `<div class="page in"><div class="hd"><img src="${MARK}" alt=""><div class="nm">${R.comp}<small>${e(SL.club||'')}</small></div></div>
    <div style="position:absolute;left:12mm;right:12mm;top:30mm"><table class="cmp"><tr><th>${R.player}</th><th>${L.posH.slice(0,3)==='Pos'?'Pos.':L.posH}</th><th>${L.age}</th><th>${L.nat}</th><th>${L.club}</th><th>${L.contract}</th><th>${L.apps}</th><th>${L.goals}</th><th>${R.min}</th><th>${L.value}</th></tr>${rows}</table></div>
-   <div class="foot"><span>dkmanagementitaly.com</span><span>${e(SL.title||'')}</span></div></div>`;
+   <div class="foot"><span>${e(BR.site)}</span><span>${e(SL.title||'')}</span></div></div>`;
   return cover + comp + profs.map(scout).join('');
 }
 
@@ -334,6 +335,7 @@ function welcomeCard(cv, p, o){   // o: {face: Image|null, cut: Image|null (tran
   if (D.intro && /\.txt$/.test(D.intro.mark || '')) { try { MARK = (await (await fetch(D.intro.mark)).text()).trim(); } catch (x) {} }
   if (!MARK) MARK = D.logo || '';
   document.getElementById('lg').src = MARK;
+  { const T = (D.profile && D.profile.theme) || (D.profiles && D.profiles[0] && D.profiles[0].theme) || null; if (T && /^#[0-9a-f]{6}$/i.test(T.g || '')) { const R = document.documentElement.style; GCOL = T.g; BR = {site: T.site || '', name: T.name || D.contractor || ''}; if (/^#[0-9a-f]{6}$/i.test(T.dk || '')) R.setProperty('--dk', T.dk); if (/^#[0-9a-f]{6}$/i.test(T.ivory || '')) R.setProperty('--ivory', T.ivory); if (/^#[0-9a-f]{6}$/i.test(T.pbg || '')) R.setProperty('--pbg', T.pbg); if (/^#[0-9a-f]{6}$/i.test(T.dk || '')) R.setProperty('--tb', T.dk + 'eb'); if (T.color) { GRAYV = 0; R.setProperty('--gray', '0'); } R.setProperty('--g', T.g); if (/^#[0-9a-f]{6}$/i.test(T.s || '')) R.setProperty('--s', T.s); if (/^#[0-9a-f]{6}$/i.test(T.s2 || '')) R.setProperty('--s2', T.s2); } }
   const profs = SL ? D.profiles : [Object.assign({}, D.profile, {id: D.id})], p = profs[0] || {};
   await Promise.all(profs.map(async x => { if (x.photo_id && typeof API !== 'undefined') { try { const j = await api(SL ? {api:'pphoto', p:x.id, id:x.photo_id, s:SL.id, t:P2.get('t')||''} : {api:'pphoto', p:D.id, id:x.photo_id, t:P2.get('t')||''}); if (j.ok) PHOTOS[x.photo_id] = 'data:' + j.type + ';base64,' + j.data; } catch (e2) {} } }));
   const title = SL ? (SL.title || 'Shortlist') : (p.name || 'Player');
