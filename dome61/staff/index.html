@@ -74,7 +74,7 @@ const D61Core = (function () {
       const g = {}; gone.forEach(l => { const k = l.t + '|' + l.for; (g[k] = g[k] || { t: l.t, to: l.for, items: [] }).items.push({ id: l.item, q: l.q }); });
       live.lines = live.lines.filter(l => ids.indexOf(l.id) < 0); Object.keys(g).forEach(k => note_(live, { t: g[k].t, type: 'removed', to: g[k].to, items: g[k].items, ts: now }));
       const rm = st.get('removed') || []; gone.forEach(l => rm.push({ ts: now, t: l.t, for: l.for, by: l.by, item: l.item, q: l.q, p: l.p, why: S(a.why, 60) })); st.set('removed', rm.slice(-500));
-      Object.keys(live.tabs).forEach(id => { if (!live.lines.some(l => l.t === id)) live.tabs[id].bill = 0; }); save = true; out = { ok: true, removed: gone.length };
+      Object.keys(live.tabs).forEach(id => { if (!live.lines.some(l => l.t === id)) live.tabs[id] = { people: [], bill: 0, billBy: '' }; }); save = true; out = { ok: true, removed: gone.length };   // last item removed: table is free again (the 'removed' notice stays so the customer still sees it)
     }
     else if (act === 's_paid') {   // one person pays only their lines, or the whole table
       sku_(cfg, a); const T = table_(cfg, a, false), nm = a.name ? S(a.name, 30) : '', mine = l => l.t === T.id && (!nm || low(l.for) === low(nm)), os = live.lines.filter(mine); if (!os.length) throw new Error('empty');
@@ -165,17 +165,18 @@ button{font:inherit;cursor:pointer;border:0;border-radius:10px}.langs{display:fl
 <div id="app"></div>
 <script>
 document.getElementById('bc').textContent = BASE_CSS;
-let SK = localStorage.getItem('d61sk') || '', M = null, L = null, R = null, TBL = null, tab = 'live', flt = 'all', soundOn = false, ac = null, lastN = -1, known = {}, alertTxt = '', dlg = null, bad = '';
+let SK = localStorage.getItem('d61sk') || '', M = null, L = null, R = null, TBL = null, tab = 'live', flt = 'all', soundOn = false, ac = null, lastN = -1, repT = 0, lastOk = 0, busy = false, known = {}, alertTxt = '', dlg = null, bad = '';
 const lowc = s => String(s).toLowerCase(), baseUrl = () => window.D61_CONFIG.orderUrl || location.href.replace(/waiter\.html.*$/, 'order.html');
 function beep() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); [880, 1175].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.25, ac.currentTime + i * .18); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + i * .18 + .3); o.start(ac.currentTime + i * .18); o.stop(ac.currentTime + i * .18 + .32); }); } catch (e) {} }
 async function load() {
   if (!SK) { render(); return; }
-  try { if (!M) M = (await api('menu')).menu; L = await api('s_live', { sk: SK }); R = await api('s_report', { sk: SK }); if (tab === 'tables') TBL = (await api('s_tables', { sk: SK, op: 'list' })).tables; bad = '';
+  if (busy) return; busy = true;
+  try { if (!M) M = (await api('menu')).menu; L = await api('s_live', { sk: SK }); if (!R || Date.now() - repT > 30000) { R = await api('s_report', { sk: SK }); repT = Date.now(); } lastOk = Date.now(); if (tab === 'tables') TBL = (await api('s_tables', { sk: SK, op: 'list' })).tables; bad = '';
     const fresh = []; L.tables.forEach(tb => tb.lines.forEach(l => { if (l.status === 'new' && !known[l.id]) fresh.push(tb.label); known[l.id] = 1; }));
     const bills = L.tables.filter(x => x.bill && !known['b' + x.table + x.bill]); bills.forEach(x => known['b' + x.table + x.bill] = 1);
     if (lastN >= 0 && (fresh.length || bills.length)) { alertTxt = fresh.length ? t('wNewOrder') + ': ' + t('table') + ' ' + Array.from(new Set(fresh)).join(', ') : '🧾 ' + bills.map(b => t('table') + ' ' + b.label).join(', '); if (soundOn) beep(); document.title = '🔔 ' + alertTxt; setTimeout(() => { document.title = 'Dome 61 – Staff'; }, 8000); }
     lastN = L.n; } catch (e) { if (String(e.message) === 'staff') { bad = t('wBadKey'); SK = ''; localStorage.removeItem('d61sk'); } else bad = errText(e); }
-  render();
+  busy = false; render();
 }
 const age = ts => { const m = Math.max(0, Math.round((Date.now() - ts) / 60000)); return m < 1 ? '<1 min' : m + ' min'; };
 function tableCard(tb) {
@@ -231,5 +232,6 @@ document.addEventListener('click', async ev => {
   else if (a === 'copy') { try { await navigator.clipboard.writeText(d.v); } catch (e) { prompt('', d.v); } }
   else if (a === 'off') { await run('s_soldout', { id: d.v, off: d.o === '1' }); M = null; await load(); }
 });
-load(); (function loop() { setTimeout(async () => { if (SK && !dlg && !document.hidden) await load(); loop(); }, 5000); })();
+load(); (function loop() { setTimeout(async () => { if (SK && !dlg && !document.hidden) await load(); loop(); }, 3000); })();
+document.addEventListener('visibilitychange', () => { if (!document.hidden && SK && !dlg) load(); }); window.addEventListener('focus', () => { if (SK && !dlg) load(); });
 </script></body></html>
