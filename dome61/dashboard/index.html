@@ -1070,7 +1070,7 @@ const lvCall = o => fetch(LVAPI, {method:'POST', headers:{'Content-Type':'text/p
 const lvTab = label => LV.d ? (LV.d.tables.find(x => String(x.label) === String(label)) || null) : null;
 function lvBeep(){ try { const ac = window.__lvac = window.__lvac || new (window.AudioContext || window.webkitAudioContext)(); [880, 1175].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.25, ac.currentTime + i * .18); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + i * .18 + .3); o.start(ac.currentTime + i * .18); o.stop(ac.currentTime + i * .18 + .32); }); } catch(x) {} }
 function lvLoad(){
-  if (!LV.sk || LV.busy || document.hidden) return; LV.busy = true; const old = JSON.stringify(LV.d && LV.d.tables);
+  if (!LV.sk || LV.busy || document.hidden) return; lvMenu(); LV.busy = true; const old = JSON.stringify(LV.d && LV.d.tables);
   lvCall({action:'s_live'}).then(j => {
     const fresh = []; j.tables.forEach(tb => tb.lines.forEach(l => { if (l.status === 'new' && !LV.known[l.id]) fresh.push(tb.label); LV.known[l.id] = 1; }));
     j.tables.forEach(tb => { if (tb.bill && !LV.known['b' + tb.table + tb.bill]) { LV.known['b' + tb.table + tb.bill] = 1; if (!LV.first) fresh.push(tb.label); } });
@@ -1080,7 +1080,8 @@ function lvLoad(){
 }
 setInterval(lvLoad, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) lvLoad(); });
 function lvBox(){ return LV.sk ? '' : `<div class="card rise" style="--i:1;--d0:120ms;margin-bottom:12px"><div class="ch"><h2>🔔 ${t('vLvT')}</h2></div><div style="font-size:13.5px;color:var(--mute);margin-bottom:10px">${t('vLvKeySub')}</div><label class="fl" for="lvk">${t('vLvKey')}</label><input class="tx" id="lvk" type="password" autocomplete="off"><div class="btns" style="grid-template-columns:1fr;margin-top:10px"><button class="btn pri" data-act="vlkey">${t('vLvSave')}</button></div></div>`; }
-function lvName(id){ try { const C = (window.D61 && window.D61.cats) || []; for (const c of C) for (const it of c.items) if (String(it.id) === id) return it.n; } catch(x) {} return String(id).replace(/-/g, ' '); }
+function lvName(id){ const M = LV.menu && LV.menu[String(id)]; if (M) return M[LANG] || M.en || M.it || String(id); return String(id).replace(/-/g, ' '); }
+function lvMenu(){ if (LV.menu || LV.mbusy) return; LV.mbusy = true; lvCall({action:'menu'}).then(j => { const m = {}; ((j.menu && j.menu.cats) || []).forEach(c => c.items.forEach(i => m[i.id] = i.n)); LV.menu = m; if (LV.d && D.mode === 'venue' && window.D61 && sheet.classList.contains('on') && sheet.dataset.lv) lvSheet(sheet.dataset.lv); }).catch(() => {}).finally(() => { LV.mbusy = false; }); }
 function lvSheet(label){
   const tb = lvTab(label); if (!tb) { if (sheet.dataset.lv) closeSheet(); return; }
   const by = {}; tb.lines.forEach(l => (by[l.for] = by[l.for] || []).push(l)); const st = l => l.status === 'new' ? t('vLvNew') : l.status === 'preparing' ? t('vLvPrep') : t('vLvServed');
