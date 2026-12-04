@@ -142,7 +142,7 @@ const when = iso => iso ? new Date(iso).toLocaleString('en-US',{month:'short',da
 let tt; const toast = m => { const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); };
 const amap = a => 'https://maps.apple.com/?q='+encodeURIComponent(a), gmap = a => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
 const site = () => location.href.replace(/a\.html.*$/, '');
-const dash = tok => site() + 'd.html?d=' + encodeURIComponent(tok);
+const dash = tok => { const b = String((kOf(tok).look||{}).dash_url || '').trim(); return (b || site() + 'd.html') + (b.indexOf('?') >= 0 ? '&' : '?') + 'd=' + encodeURIComponent(tok); };   // a contractor can have their own dashboard page (Dome 61) – set in 🎨 Edit look & info
 const quote = q => site() + 'q.html?q=' + encodeURIComponent(q.quote_no) + '&t=' + encodeURIComponent(q.token) + '&src=k';
 async function copy(t, msg){ try { await navigator.clipboard.writeText(t); } catch(x){ const a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast(msg||'Copied ✓'); }
 const stTag = s => s==='Done' ? '<span class="tag t-done">Done</span>' : s==='Working' ? '<span class="tag t-work">Working on it</span>' : '<span class="tag t-new">New</span>';
@@ -278,6 +278,7 @@ function lookForm(tok){   // David's editor for a contractor's colors, logo, tit
     <div><label class="fl">Contact name (signs the quote)</label><input class="tx" data-l="contact" value="${v('contact', k.contact)}"></div><div><label class="fl">Phone</label><input class="tx" data-l="phone" inputmode="tel" value="${v('phone')}"></div>
     <div><label class="fl">Email on quotes</label><input class="tx" data-l="email" inputmode="email" value="${v('email', k.email)}"></div><div><label class="fl">Default deposit %</label><input class="tx" data-l="deposit_pct" inputmode="decimal" value="${v('deposit_pct')}"></div></div>
     <label class="fl">How their clients pay (optional)</label><input class="tx" data-l="payment" placeholder="e.g. Check or Zelle" value="${v('payment')}">
+    <label class="fl">Dashboard page address (optional)</label><input class="tx" data-l="dash_url" inputmode="url" placeholder="blank = the standard dashboard" value="${v('dash_url')}"><div class="hint">Only change this if they have their own dashboard page. Paste the address up to the “?” – their private code is added for you. Every “Their dashboard” button in HQ uses it. Clear it to go back to the standard one.</div>
     <div class="hint">Changes show right away on their dashboard, every quote page and every new quote you make. The Mac picks them up on its next run too.</div>
     <div class="acts"><button class="btn pri" data-act="savelook" data-v="${e(tok)}">Save</button><button class="btn sec" data-act="lkcancel" data-v="${e(tok)}">Cancel</button></div></div>`;
 }
@@ -523,7 +524,7 @@ document.addEventListener('click', async ev => {
   else if (act==='lkcancel') { delete EDIT['k_'+v]; delete BUILD['k_'+v]; render(); }
   else if (act==='savelook') { const f = readLook(v), k = kOf(v), mac = k.profile||{}, mt = mac.theme||{}, look = {}, lg = (BUILD['k_'+v]||{}).logo;
     if (f.p !== (mt.p||'').toLowerCase() || f.a !== (mt.a||'').toLowerCase()) look.theme = { p:f.p, a:f.a, s:soft(f.p), f:(mt.f||'Helvetica, Arial, sans-serif') };
-    ['doc_title','contact','phone','email','payment','language'].forEach(x=>{ if (f[x] && f[x] !== String(mac[x]==null?'':mac[x])) look[x] = f[x]; });
+    ['doc_title','contact','phone','email','payment','language','dash_url'].forEach(x=>{ if (f[x] && f[x] !== String(mac[x]==null?'':mac[x])) look[x] = f[x]; });
     if (f.deposit_pct !== '' && String(f.deposit_pct) !== String(mac.deposit_pct==null?'':mac.deposit_pct)) look.deposit_pct = Number(f.deposit_pct);
     el.disabled = true; el.textContent = 'Saving…';
     try { const r = await fetch(API,{method:'POST',credentials:'omit',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'admin_look', k:K, token:v, look, logo:lg||''})}); const j = await r.json();
