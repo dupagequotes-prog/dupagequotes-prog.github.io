@@ -300,8 +300,8 @@ textarea.nt:focus,input.tx:focus{border-color:var(--g);box-shadow:0 0 0 4px colo
 #toast.on{transform:translate(-50%,0)}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
 .tb{border:1.5px solid var(--line);background:#fff;border-radius:16px;padding:10px 4px;min-height:66px;font:800 20px Inter,-apple-system,sans-serif;color:var(--ink);cursor:pointer;transition:transform .12s var(--ease)}.tb:active{transform:scale(.94)}
-.tb small{display:block;font:600 11.5px Inter,-apple-system,sans-serif;color:var(--mute);margin-top:1px}.tb.open{background:var(--g);border-color:var(--g);color:#fff}.tb.open small{color:rgba(255,255,255,.85)}
-@keyframes billflash{0%,100%{background:var(--g);border-color:var(--g);box-shadow:0 0 0 0 rgba(37,99,235,0)}50%{background:#2563eb;border-color:#2563eb;box-shadow:0 0 0 6px rgba(37,99,235,.35)}}.tb.bill{animation:billflash 1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.tb.bill{animation:none;background:#2563eb;border-color:#2563eb}}
+.tb small{display:block;font:600 11.5px Inter,-apple-system,sans-serif;color:var(--mute);margin-top:1px}.tb:not(.open){background:#e6f5ea;border-color:#37a35c;color:#1d6b3a}.tb:not(.open) small{color:#2e8a50}.tb.open{background:#d9363e;border-color:#d9363e;color:#fff}.tb.open small{color:rgba(255,255,255,.9)}
+@keyframes billflash{0%,100%{background:#d9363e;border-color:#d9363e;box-shadow:0 0 0 0 rgba(37,99,235,0)}50%{background:#2563eb;border-color:#2563eb;box-shadow:0 0 0 6px rgba(37,99,235,.35)}}.tb.bill{animation:billflash 1s ease-in-out infinite}@media (prefers-reduced-motion:reduce){.tb.bill{animation:none;background:#2563eb;border-color:#2563eb}}
 .qb{padding:7px 16px!important;font-size:20px!important;min-width:46px;min-height:44px}.qn{min-width:20px;text-align:center;font-size:16px;color:var(--mute)}.qn.on{color:var(--g);font-size:18px}
 .btn.big{padding:16px 10px;font-size:16px}
 /* UX pass (10 tips): same-spot main button, labels above inputs, clear selected states, destructive actions apart, readable lines, disabled buttons explained */
