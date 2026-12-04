@@ -174,7 +174,14 @@ function seedDemo(force) {
 }
 async function api(action, p) {
   const body = Object.assign({ action: action }, p || {});
-  if (window.D61_CONFIG.api) { const r = await fetch(window.D61_CONFIG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) }); const j = await r.json(); if (!j.ok) throw new Error(j.error || 'x'); return j; }
+  if (window.D61_CONFIG.api) {   // Google's server sometimes drops a request: everything except placing an order is quietly retried, so the guest never sees a false error
+    const tries = action === 'order' ? 1 : 3; let j;
+    for (let i = 0; i < tries; i++) {
+      try { const r = await fetch(window.D61_CONFIG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) }); j = await r.json(); break; }
+      catch (e) { if (i === tries - 1) throw e; await new Promise(res => setTimeout(res, 600 * (i + 1))); }
+    }
+    if (!j.ok) throw new Error(j.error || 'x'); return j;
+  }
   seedDemo(); return D61Core.handle(STORE(), body, Date.now());
 }
 const errText = e => { const m = String((e && e.message) || e); return T[LANG]['e_' + m] ? t('e_' + m) : t('e_x'); };
@@ -262,7 +269,11 @@ document.addEventListener('click', async ev => {
     if (forSel === 'other' && !forName.trim()) return; const items = Object.keys(cart).map(id => ({ id: id, q: cart[id], for: forSel === 'other' ? forName.trim() : me }));
     try { V = await api('order', { t: TB, k: KEY, by: me, items: items }); cart = {}; sheet = false; tab = 'table'; toast(t('sent')); } catch (e) { sheet = false; toast(errText(e)); }
   }
-  else if (a === 'bill' || a === 'billoff') { try { V = await api('bill', { t: TB, k: KEY, by: me, off: a === 'billoff' }); render(); } catch (e) { toast(errText(e)); } }
+  else if (a === 'bill' || a === 'billoff') {   // shows at once; cancelling only takes back the "bring the bill" request – the orders stay
+    const off = a === 'billoff'; V.bill = off ? 0 : Date.now(); render();
+    try { V = await api('bill', { t: TB, k: KEY, by: me, off: off }); render(); }
+    catch (e) { if (off && String(e.message) === 'empty') { V.bill = 0; render(); } else { await load(); render(); if (!(off && !V.bill)) toast(errText(e)); } }
+  }
 });
 async function poll() { if (sheet || document.hidden) return; const was = JSON.stringify(V); await load(); if (was !== JSON.stringify(V)) render(); }
 (async () => { render(); if (TB && KEY) { await load(); } render(); (function loop() { setTimeout(async () => { await poll(); loop(); }, tab === 'table' ? 5000 : 10000); })(); })();
