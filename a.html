@@ -142,7 +142,7 @@ const when = iso => iso ? new Date(iso).toLocaleString('en-US',{month:'short',da
 let tt; const toast = m => { const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); };
 const amap = a => 'https://maps.apple.com/?q='+encodeURIComponent(a), gmap = a => 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(a);
 const site = () => location.href.replace(/a\.html.*$/, '');
-const dash = tok => { const b = String((kOf(tok).look||{}).dash_url || '').trim(); return (b || site() + 'd.html') + (b.indexOf('?') >= 0 ? '&' : '?') + 'd=' + encodeURIComponent(tok); };   // a contractor can have their own dashboard page (Dome 61) – set in 🎨 Edit look & info
+const dash = tok => { const b = String((kOf(tok).look||{}).dash_url || '').trim(); const k0 = kOf(tok), bs = ({'Rome City Institute':'rci'})[k0.contractor || ''] ; return (b || site() + 'd.html') + (b.indexOf('?') >= 0 ? '&' : '?') + 'd=' + encodeURIComponent(tok) + (bs ? '&b=' + bs : ''); };   // a contractor can have their own dashboard page (Dome 61) – set in 🎨 Edit look & info
 const quote = q => site() + 'q.html?q=' + encodeURIComponent(q.quote_no) + '&t=' + encodeURIComponent(q.token) + '&src=k';
 async function copy(t, msg){ try { await navigator.clipboard.writeText(t); } catch(x){ const a=document.createElement('textarea'); a.value=t; document.body.appendChild(a); a.select(); document.execCommand('copy'); a.remove(); } toast(msg||'Copied ✓'); }
 const stTag = s => s==='Done' ? '<span class="tag t-done">Done</span>' : s==='Working' ? '<span class="tag t-work">Working on it</span>' : '<span class="tag t-new">New</span>';
