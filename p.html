@@ -332,7 +332,7 @@ function welcomeCard(cv, p, o){   // o: {face: Image|null, cut: Image|null (tran
   const P2 = new URLSearchParams(location.search), SL = D.shortlist, CARD = P2.get('card') === '1';
   LANG = ['it','en','es'].includes(P2.get('lang')) ? P2.get('lang') : (SL ? SL.lang : (localStorage.getItem('plang') || 'it'));
   if (['profile','scout','report'].includes(P2.get('doc'))) DOC = P2.get('doc');
-  if (D.intro && /\.txt$/.test(D.intro.mark || '')) { try { MARK = (await (await fetch(D.intro.mark)).text()).trim(); } catch (x) {} }
+  { const im = D.intro && (D.intro.icon || D.intro.mark); if (im && /\.txt$/.test(im)) { try { MARK = (await (await fetch(im)).text()).trim(); } catch (x) {} } }
   if (!MARK) MARK = D.logo || '';
   document.getElementById('lg').src = MARK;
   { const T = (D.profile && D.profile.theme) || (D.profiles && D.profiles[0] && D.profiles[0].theme) || null; if (T && /^#[0-9a-f]{6}$/i.test(T.g || '')) { const R = document.documentElement.style; GCOL = T.g; BR = {site: T.site || '', name: T.name || D.contractor || ''}; if (/^#[0-9a-f]{6}$/i.test(T.dk || '')) R.setProperty('--dk', T.dk); if (/^#[0-9a-f]{6}$/i.test(T.ivory || '')) R.setProperty('--ivory', T.ivory); if (/^#[0-9a-f]{6}$/i.test(T.pbg || '')) R.setProperty('--pbg', T.pbg); if (/^#[0-9a-f]{6}$/i.test(T.dk || '')) R.setProperty('--tb', T.dk + 'eb'); if (T.color) { GRAYV = 0; R.setProperty('--gray', '0'); } R.setProperty('--g', T.g); if (/^#[0-9a-f]{6}$/i.test(T.s || '')) R.setProperty('--s', T.s); if (/^#[0-9a-f]{6}$/i.test(T.s2 || '')) R.setProperty('--s2', T.s2); } }
