@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DOME SIXTYONE – Privacy e cookie</title>
+<meta name="robots" content="noindex"><!-- DEMO -->
+<meta name="referrer" content="no-referrer">
+<style>
+@font-face{font-family:'Manrope';src:url(fonts/manrope-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+@font-face{font-family:'Cormorant';src:url(fonts/cormorant.woff2) format('woff2');font-weight:300 700;font-display:swap}
+body{margin:0;background:#2b0e14;color:#f6eee3;font:400 16px/1.7 'Manrope',system-ui,sans-serif}
+main{width:min(680px,100% - 40px);margin:0 auto;padding:50px 0 80px}
+a{color:#d4af61}
+h1{font:400 44px/1.1 'Cormorant',serif;color:#d4af61;margin:18px 0}
+h2{font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#d4af61;margin-top:30px}
+p,li{color:rgba(246,238,227,.8)}
+.tbc{font-weight:700;color:#f6eee3}
+.note{border:1px solid rgba(212,175,97,.35);border-radius:6px;padding:14px 16px;font-size:14px}
+</style>
+</head>
+<body><main>
+<div data-v="it">
+<a href="index.html">← DOME SIXTYONE</a>
+<h1>Privacy e cookie</h1>
+<p class="note"><b>Bozza (DEMO).</b> Testo da far verificare al titolare prima della pubblicazione.</p>
+<h2>Cookie</h2>
+<p>Questo sito non usa cookie di tracciamento, strumenti di analisi o pubblicità. Caratteri tipografici e immagini sono ospitati sul sito stesso; la mappa è solo un link a Google Maps, che si apre solo se lo tocchi. La lingua che scegli viene ricordata solo sul tuo dispositivo.</p>
+<h2>Prenotazioni del giovedì</h2>
+<p>Il modulo "Prenota il tuo posto" raccoglie i dati che inserisci (nome e contatto) solo per gestire la serata studenti e inviarti la conferma.</p>
+<h2>Titolare</h2>
+<p>Ragione sociale, P.IVA e contatto privacy: <span class="tbc">DA CONFERMARE</span></p>
+</div>
+<div data-v="en">
+<a href="index.html?lang=en">← DOME SIXTYONE</a>
+<h1>Privacy and cookies</h1>
+<p class="note"><b>Draft (DEMO).</b> For the owner to check before launch.</p>
+<h2>Cookies</h2>
+<p>This site uses no tracking cookies, analytics or advertising. Fonts and images are hosted on the site itself; the map is only a link to Google Maps, which opens only if you tap it. The language you choose is remembered on your own device only.</p>
+<h2>Thursday bookings</h2>
+<p>The "Reserve your spot" form collects what you enter (name and contact) only to run the student night and send you a confirmation.</p>
+<h2>Data controller</h2>
+<p>Company name, VAT number and privacy contact: <span class="tbc">TO BE CONFIRMED</span></p>
+</div>
+<script>
+(function(){var q=(location.search.match(/[?&]lang=(it|en)/)||[])[1],s=null;try{s=localStorage.getItem('d61_lang')}catch(e){}
+var l=q||s||((navigator.language||'it').toLowerCase().indexOf('it')===0?'it':'en');document.documentElement.lang=l;if(l==='en')document.title='DOME SIXTYONE – Privacy and cookies';
+document.querySelectorAll('[data-v]').forEach(function(d){d.hidden=d.getAttribute('data-v')!==l})})();
+</script>
+</main></body>
+</html>
