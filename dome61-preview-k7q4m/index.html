@@ -160,6 +160,13 @@ footer a{text-underline-offset:3px}
  .fgrid{grid-template-columns:1fr}
 }
 @media(max-width:380px){.brand span{display:none}}
+@media(max-width:820px),(hover:none){
+ body{background-attachment:scroll}
+ .grain{display:none}
+ .panel,header.top.solid,#drawer{-webkit-backdrop-filter:none;backdrop-filter:none}
+ .panel{background:rgba(36,11,17,.9)}header.top.solid{background:rgba(36,11,17,.97)}#drawer{background:rgba(30,9,14,.98)}
+ .gal img{transition:none}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.gal img{transition:none}}
 </style>
 </head>
@@ -303,7 +310,8 @@ lbX.onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.c
 /* ---------------- particles ---------------- */
 const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cv=document.getElementById('cv'),cx=cv.getContext('2d');
-const N=innerWidth<820?3800:6500;let W,H,DPR,S=[];
+const LOW=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=3,MOB0=innerWidth<820||matchMedia('(hover:none)').matches;
+const N=MOB0?(LOW?1900:2800):6000;let W,H,DPR,S=[];
 const R=new Float32Array(N);for(let i=0;i<N;i++)R[i]=Math.random();
 const SPIN=[0,0,0,0,1];// only the dome turns all the way round; words sway so they stay readable
 function fromText(txt,weight,depth){const c=document.createElement('canvas'),g=c.getContext('2d');c.width=600;c.height=300;
@@ -377,52 +385,76 @@ function domeOver61(){// first screen: a smaller dome on top, the 61 beneath it
   if(i<N*.55){o[i*3]=d[i*3]*.52;o[i*3+1]=d[i*3+1]*.52-.36;o[i*3+2]=d[i*3+2]*.52}
   else{brass(c,i);o[i*3]=t[i*3]*.78;o[i*3+1]=t[i*3+1]*.78+.4;o[i*3+2]=t[i*3+2]*.7}}
  o.c=c;return o}
-function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
-function scrollState(){const mid=scrollY+innerHeight*.5;let i=0;for(let k=0;k<secs.length;k++)if(secs[k].offsetTop<=mid)i=k;
- const s=secs[i],n=secs[i+1];let f=0;if(n){const a=n.offsetTop-innerHeight*.45,b=n.offsetTop;f=Math.min(1,Math.max(0,(mid-a)/(b-a)))}
- dotsA.forEach((d,k)=>d.classList.toggle('on',k===i));navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+secs[i].id));
- top_.classList.toggle('solid',scrollY>40);return{i,f}}
+function resize(){DPR=Math.min(devicePixelRatio||1,MOB0?1.5:2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+// layout is measured once (and again when the page changes size), never inside the animation loop
+let SEC=[];const measure=()=>{SEC=secs.map(e=>({top:e.offsetTop,h:e.offsetHeight,id:e.id}))};
+new ResizeObserver(()=>measure()).observe(document.body);
+let lastI=-1,lastSolid=null;
+function scrollState(){const y=scrollY,mid=y+H*.5;let i=0;for(let k=0;k<SEC.length;k++)if(SEC[k].top<=mid)i=k;
+ const n=SEC[i+1];let f=0;if(n){const a=n.top-H*.45,b=n.top;f=Math.min(1,Math.max(0,(mid-a)/(b-a)))}
+ if(i!==lastI){lastI=i;dotsA.forEach((d,k)=>d.classList.toggle('on',k===i));navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+SEC[i].id))}
+ const solid=y>40;if(solid!==lastSolid){lastSolid=solid;top_.classList.toggle('solid',solid)}return{i,f}}
 let mx=0,my=0;const t0=performance.now();
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
 const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
-function frame(now){const t=(now-t0)/1000,{i,f}=scrollState(),A=S[i],B=S[Math.min(i+1,S.length-1)];
- const burst=Math.sin(Math.PI*f)*.55,mob=W<820;
- // long sections (gallery, menu): the object sits beside the heading at full strength and scrolls away with it,
- // so the photos and the menu below stay clean; short sections keep it fixed in place
- const pos=k=>{const long=secs[k].offsetHeight>innerHeight*1.3;
-  if(long){const top=secs[k].offsetTop-scrollY;return mob?[W*.5,Math.max(-H*.3,top+H*.24),Math.min(W*.44,H*.3)]:[W*.76,Math.max(-H*.35,top+H*.35),Math.min(W*.22,H*.34)]}
+// dots are grouped by (rounded) colour and drawn one group at a time: a few hundred fills instead of thousands
+const LB=new Map(),DB=new Map(),STR=new Map();
+const style=(k,r,g,b,a)=>{let v=STR.get(k);if(!v){v=`rgba(${r},${g},${b},${a})`;STR.set(k,v)}return v};
+const push=(m,k,x,y,w)=>{let arr=m.get(k);if(!arr){arr=[];m.set(k,arr)}arr.push(x,y,w)};
+let lastT=0,wasEmpty=false;
+function frame(now){if(!RM)requestAnimationFrame(frame);
+ const mob=W<820;if(mob&&!RM&&now-lastT<30)return;// phones: 30 frames a second is plenty for drifting dots
+ lastT=now;if(!SEC.length)measure();
+ const t=(now-t0)/1000,{i,f}=scrollState(),A=S[i],B=S[Math.min(i+1,S.length-1)];
+ const burst=Math.sin(Math.PI*f)*.55;
+ // long sections (gallery, menu): the object sits beside the heading and scrolls away with it
+ const pos=k=>{const sk=SEC[k],long=sk.h>H*1.3;
+  if(long){const top=sk.top-scrollY;return mob?[W*.5,Math.max(-H*.3,top+H*.24),Math.min(W*.44,H*.3)]:[W*.76,Math.max(-H*.35,top+H*.35),Math.min(W*.22,H*.34)]}
   return mob?[W*.5,H*.25,Math.min(W*.44,H*.3)]:[W*.68,H*.5,Math.min(W*.3,H*.5)]};
- const P0=pos(i),P1=pos(Math.min(i+1,secs.length-1)),ef=ease(f),fade=1;
+ const P0=pos(i),P1=pos(Math.min(i+1,SEC.length-1)),ef=ease(f);
  const cxp=P0[0]+(P1[0]-P0[0])*ef,cyp=P0[1]+(P1[1]-P0[1])*ef,scale=P0[2]+(P1[2]-P0[2])*ef;
+ if(cyp+scale*1.3<0||cyp-scale*1.3>H){if(!wasEmpty){cx.clearRect(0,0,W,H);wasEmpty=true}return}// off screen: draw nothing
+ wasEmpty=false;
  const spin=SPIN[i]+(SPIN[Math.min(i+1,4)]-SPIN[i])*ease(f);
  const sway=Math.sin(t*.45)*.42+mx*.6,full=t*.22+(scrollY/innerHeight)*.5;
  const rotY=RM?.3:(sway*(1-spin)+full*spin),rotX=RM?-.12:(-.12+my*.35+Math.sin(t*.4)*.04);
  const cy=Math.cos(rotY),sy=Math.sin(rotY),cr=Math.cos(rotX),sr=Math.sin(rotX);
- cx.clearRect(0,0,W,H);cx.globalCompositeOperation='source-over';const LQ=[];
- for(let n=0;n<N;n++){const o=n*3,r=R[n],lf=ease(Math.min(1,Math.max(0,f*1.35-r*.35)));
+ LB.forEach(v=>v.length=0);DB.forEach(v=>v.length=0);
+ const ca=A.c,cb=B.c,Afl=A.fl,Bfl=B.fl,Adk=A.dk,Bdk=B.dk,Ahd=A.hd,Bhd=B.hd,Agf=A.gf,Bgf=B.gf,sz0=mob?2.3:1.8;
+ for(let n=0;n<N;n++){const o=n*3,r=R[n];let lf=f*1.35-r*.35;lf=lf<=0?0:lf>=1?1:ease(lf);
   let x=A[o]+(B[o]-A[o])*lf,y=A[o+1]+(B[o+1]-A[o+1])*lf,z=A[o+2]+(B[o+2]-A[o+2])*lf;
   if(burst>0){const a=r*6.283+t*.3;x+=Math.cos(a)*burst*(.3+r*.5);y+=Math.sin(a*1.7)*burst*(.25+r*.4);z+=Math.sin(a)*burst*.6}
   if(!RM){x+=Math.sin(t*.9+r*20)*.004;y+=Math.cos(t*.7+r*30)*.004;
-   const fw=(A.fl?A.fl[n]*(1-lf):0)+(B.fl?B.fl[n]*lf:0);if(fw>0)y+=(((t*.06+r*7)%1)-.5)*.07*fw}// stout settling
+   const fw=(Afl?Afl[n]*(1-lf):0)+(Bfl?Bfl[n]*lf:0);if(fw>0)y+=(((t*.06+r*7)%1)-.5)*.07*fw}// stout settling
   const X=x*cy-z*sy,Z1=x*sy+z*cy,Y=y*cr-Z1*sr,Z=y*sr+Z1*cr,per=2.6/(2.6+Z);
-  const px=cxp+X*scale*per,py=cyp+Y*scale*per,depth=Math.min(1,Math.max(0,(1-Z)*.5+.15)),s=(mob?1.9:1.8)*per*(.6+r*.6);
-  const ca=A.c,cb=B.c,r0=ca?ca[o]:212+r*40,g0=ca?ca[o+1]:170+r*35,b0=ca?ca[o+2]:92+r*40,r1=cb?cb[o]:212+r*40,g1=cb?cb[o+1]:170+r*35,b1=cb?cb[o+2]:92+r*40;
-  const dw=(A.dk?A.dk[n]*(1-lf):0)+(B.dk?B.dk[n]*lf:0);
-  if(dw>.5){cx.fillStyle=`rgba(14,3,5,${(.7+depth*.25)*dw*fade})`;const d2=s*3;cx.fillRect(px-d2/2,py-d2/2,d2,d2)}
-  const hw=1+((A.hd?A.hd[n]*(1-lf):0)+(B.hd?B.hd[n]*lf:0))*.7,sz=s*hw;
-  let al=(.18+depth*.55)*fade;const gw=(A.gf?A.gf[n]*(1-lf):0)+(B.gf?B.gf[n]*lf:0);
-  if(gw>0&&!RM){const ph=A.gf&&A.gf[n]?A.gp[n]:B.gp[n];al*=1-gw+gw*(.5+.9*Math.max(0,Math.sin(TAU*(ph-t*.3))))}// spill catches the light as it runs
-  if(dw<.5||r<.12)LQ.push(px-sz/2,py-sz/2,sz,`rgba(${r0+(r1-r0)*lf|0},${g0+(g1-g0)*lf|0},${b0+(b1-b0)*lf|0},${Math.min(1,al)})`)}
- cx.globalCompositeOperation='lighter';for(let q=0;q<LQ.length;q+=4){cx.fillStyle=LQ[q+3];cx.fillRect(LQ[q],LQ[q+1],LQ[q+2],LQ[q+2])}
- cx.globalCompositeOperation='source-over';if(!RM)requestAnimationFrame(frame)}
+  const px=cxp+X*scale*per,py=cyp+Y*scale*per;if(py<-20||py>H+20)continue;
+  let depth=(1-Z)*.5+.15;depth=depth<0?0:depth>1?1:depth;const s=sz0*per*(.6+r*.6);
+  const dw=(Adk?Adk[n]*(1-lf):0)+(Bdk?Bdk[n]*lf:0);
+  if(dw>.5){const al=((.7+depth*.25)*dw*10+.5)|0,d2=s*3;push(DB,al,px-d2/2,py-d2/2,d2)}
+  if(dw<.5||r<.12){
+   const r0=ca?ca[o]:212+r*40,g0=ca?ca[o+1]:170+r*35,b0=ca?ca[o+2]:92+r*40,r1=cb?cb[o]:212+r*40,g1=cb?cb[o+1]:170+r*35,b1=cb?cb[o+2]:92+r*40;
+   const sz=s*(1+((Ahd?Ahd[n]*(1-lf):0)+(Bhd?Bhd[n]*lf:0))*.7);
+   let al=.18+depth*.55;const gw=(Agf?Agf[n]*(1-lf):0)+(Bgf?Bgf[n]*lf:0);
+   if(gw>0&&!RM){const ph=Agf&&Agf[n]?A.gp[n]:B.gp[n];al*=1-gw+gw*(.5+.9*Math.max(0,Math.sin(TAU*(ph-t*.3))))}// spill catches the light
+   const R8=(r0+(r1-r0)*lf)>>3,G8=(g0+(g1-g0)*lf)>>3,B8=(b0+(b1-b0)*lf)>>3,A10=Math.min(10,(al*10+.5)|0);
+   push(LB,((R8*32+G8)*32+B8)*11+A10,px-sz/2,py-sz/2,sz)}}
+ cx.clearRect(0,0,W,H);cx.globalCompositeOperation='source-over';
+ DB.forEach((v,a)=>{if(!v.length)return;cx.fillStyle=style(-1-a,14,3,5,a/10);cx.beginPath();for(let q=0;q<v.length;q+=3)cx.rect(v[q],v[q+1],v[q+2],v[q+2]);cx.fill()});
+ cx.globalCompositeOperation='lighter';
+ LB.forEach((v,k)=>{if(!v.length)return;const a=k%11,c=(k-a)/11,b=c%32,g=((c-b)/32)%32,r=(c-b-g*32)/1024;
+  cx.fillStyle=style(k,r*8+4,g*8+4,b*8+4,a/10);cx.beginPath();for(let q=0;q<v.length;q+=3)cx.rect(v[q],v[q+1],v[q+2],v[q+2]);cx.fill()});
+ cx.globalCompositeOperation='source-over'}
 (async()=>{try{await Promise.all([document.fonts.load('600 200px Cormorant'),document.fonts.load('500 200px Cormorant')])}catch(_){}
  S=[domeOver61(),pint(),fromText('VII','500',.2),fromText('21:00','500',.18),dome()];
  resize();addEventListener('resize',()=>{resize();if(RM)requestAnimationFrame(frame)});
- if(RM)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});requestAnimationFrame(frame)})();
+ measure();if(RM)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});requestAnimationFrame(frame)})();
 
 // reveal on scroll: a plain position check (works even where IntersectionObserver is throttled)
-const reveal=()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*.94&&r.bottom>0)e.classList.add('in')});
-addEventListener('scroll',reveal,{passive:true});addEventListener('resize',reveal);reveal();setTimeout(reveal,300);
+let rvQ=false,RV=[...document.querySelectorAll('.rv')];
+const reveal=()=>{rvQ=false;RV=RV.filter(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*.94&&r.bottom>0){e.classList.add('in');return false}return true});
+ if(!RV.length)removeEventListener('scroll',onRvScroll)};
+const onRvScroll=()=>{if(!rvQ){rvQ=true;requestAnimationFrame(reveal)}};
+addEventListener('scroll',onRvScroll,{passive:true});addEventListener('resize',onRvScroll);reveal();setTimeout(reveal,300);
 setL(L);
 </script>
 </body>
