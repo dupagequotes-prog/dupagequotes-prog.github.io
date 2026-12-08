@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DOME SIXTYONE – Pub e pizza romana a Roma</title>
+<!-- index.html is BUILT from src.html by build.py (menu comes from combos/luxury/menu_data.py). Edit src.html, then run python3 build.py -->
+<meta name="robots" content="noindex"><!-- DEMO: remove at launch -->
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#3a141b">
+<meta name="description" content="DOME SIXTYONE, pub e pizza romana vicino al Vaticano: pizza bianca farcita, pinsa, i Sette Re di Roma, birra alla spina e cocktail. Il giovedì serata studenti. Via del Crocifisso 61–63, Roma.">
+<meta property="og:type" content="website"><meta property="og:site_name" content="DOME SIXTYONE">
+<meta property="og:title" content="DOME SIXTYONE – Pub e pizza romana a Roma">
+<meta property="og:description" content="Pizza romana, i Sette Re di Roma, birra alla spina e cocktail vicino al Vaticano. Giovedì serata studenti.">
+<meta property="og:image" content="media/gallery/dome61-bar-arch-chandeliers.jpg"><!-- DEMO: make absolute on the real domain -->
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="media/logo.png">
+<link rel="preload" href="fonts/cormorant.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/manrope-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:'Cormorant';src:url(fonts/cormorant.woff2) format('woff2');font-weight:300 700;font-display:swap}
+@font-face{font-family:'Cormorant';src:url(fonts/cormorant-italic.woff2) format('woff2');font-weight:300 700;font-style:italic;font-display:swap}
+@font-face{font-family:'Manrope';src:url(fonts/manrope-normal.woff2) format('woff2');font-weight:200 800;font-display:swap}
+:root{--wine:#4a1c24;--deep:#2b0e14;--panel:rgba(36,11,17,.8);--brass:#d4af61;--cream:#f6eee3;--mute:rgba(246,238,227,.72);--line:rgba(212,175,97,.28);--ease:cubic-bezier(.2,.7,.2,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:radial-gradient(120% 90% at 70% 30%,#5a2029 0%,var(--wine) 38%,var(--deep) 100%) fixed var(--deep);color:var(--cream);font:400 16.5px/1.65 'Manrope',system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:3px}
+.skip-link{position:absolute;left:-999px;top:8px;z-index:100;background:var(--cream);color:var(--deep);padding:10px 14px;border-radius:8px}
+.skip-link:focus{left:8px}
+.herobg{position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;z-index:0;pointer-events:none;
+ background:linear-gradient(90deg,rgba(43,14,20,.94) 0%,rgba(43,14,20,.78) 40%,rgba(43,14,20,.5) 100%),linear-gradient(180deg,rgba(43,14,20,0) 60%,var(--deep) 100%),url(media/hero-christmas-tree.jpg) 60% 40%/cover no-repeat}
+#cv{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* nav */
+header.top{position:fixed;inset:0 0 auto;z-index:30;padding-top:env(safe-area-inset-top);transition:background .5s,border-color .5s;border-bottom:1px solid transparent}
+header.top.solid{background:rgba(36,11,17,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-color:var(--line)}
+.bar{display:flex;justify-content:space-between;align-items:center;height:68px;padding:0 clamp(18px,4vw,52px)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:36px;height:36px;border-radius:50%}
+.brand span{font:600 12px/1 'Manrope';letter-spacing:.32em}
+.nl{display:flex;gap:28px;align-items:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:600}
+.nl a{text-decoration:none;opacity:.82;transition:opacity .3s,color .3s}.nl a:hover,.nl a.on{opacity:1;color:var(--brass)}
+.lang{display:inline-flex;padding:3px;border:1px solid var(--line);border-radius:99px;background:rgba(36,11,17,.5)}
+.lang button{border:0;background:none;color:var(--mute);font:700 11px/1 'Manrope';letter-spacing:.14em;padding:9px 11px;border-radius:99px;min-width:38px;transition:background .3s,color .3s}
+.lang button[aria-pressed="true"]{background:var(--brass);color:var(--deep)}
+.mbar{display:none;align-items:center;gap:10px}
+.cta-s{background:var(--brass);color:var(--deep)!important;opacity:1!important;padding:10px 16px;border-radius:99px}
+.burger{display:none;background:none;border:1px solid var(--line);border-radius:99px;width:44px;height:40px}
+.burger i{display:block;width:16px;height:1.5px;background:var(--cream);margin:4px auto}
+#drawer{position:fixed;inset:0;z-index:40;background:rgba(30,9,14,.94);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);display:flex;flex-direction:column;justify-content:center;padding:40px 30px;gap:6px;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+#drawer.on{opacity:1;visibility:visible}
+#drawer a{font:300 40px/1.25 'Manrope';letter-spacing:-.03em;text-decoration:none}
+#drawer a em{font-family:'Cormorant';color:var(--brass)}
+#drawer .x{position:absolute;top:calc(16px + env(safe-area-inset-top));right:18px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font-size:18px}
+#drawer .row{display:flex;gap:10px;margin-top:26px}
+
+.dots{position:fixed;z-index:20;right:clamp(12px,2vw,28px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.dots a{width:8px;height:8px;border-radius:50%;background:rgba(246,238,227,.3);transition:background .4s,transform .4s}
+.dots a.on{background:var(--brass);transform:scale(1.5)}
+
+/* sections */
+main{position:relative;z-index:2}
+.sec{min-height:100vh;min-height:100svh;padding:120px clamp(22px,6vw,96px) 100px;display:flex;flex-direction:column;justify-content:center}
+.col{width:min(580px,100%)}
+.wide{width:min(1060px,100%)}
+.k{font-size:11.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--brass);font-weight:700;display:flex;align-items:center;gap:14px}
+.k::before{content:"";width:40px;height:1px;background:var(--brass)}
+h1,h2{font-family:'Manrope',sans-serif;font-weight:300;letter-spacing:-.045em;line-height:.94}
+h1{font-size:clamp(56px,8.4vw,124px);margin:22px 0 24px}
+h2{font-size:clamp(42px,6.2vw,92px);margin:18px 0 20px}
+h1 em,h2 em{font-family:'Cormorant',serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:var(--brass)}
+.p{color:var(--mute);max-width:46ch;font-size:17.5px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border-radius:99px;text-decoration:none;font:700 12.5px/1 'Manrope';letter-spacing:.16em;text-transform:uppercase;border:0;transition:background .4s,color .4s,box-shadow .4s}
+.btn.g{background:var(--brass);color:var(--deep)}.btn.g:hover{background:var(--cream)}
+.btn.o{background:none;box-shadow:inset 0 0 0 1px var(--line);color:var(--cream)}.btn.o:hover{box-shadow:inset 0 0 0 1px var(--brass);color:var(--brass)}
+.panel{background:var(--panel);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:6px}
+
+/* il locale */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:30px;border-radius:6px;overflow:hidden}
+.facts div{background:var(--panel);padding:18px 18px 16px}
+.facts b{display:block;font:400 26px/1.1 'Cormorant',serif;color:var(--brass);margin-bottom:4px}
+.facts span{font-size:14px;color:var(--mute)}
+.gal{display:grid;grid-auto-flow:dense;grid-template-columns:repeat(4,1fr);grid-auto-rows:170px;gap:10px;margin-top:34px}
+.gal button{position:relative;padding:0;border:0;border-radius:4px;overflow:hidden;background:var(--deep)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
+.gal button:hover img{transform:scale(1.05)}
+.gal .t{grid-column:span 2;grid-row:span 2}.gal .w{grid-column:1/-1;grid-row:span 2}.gal .h{grid-row:span 2}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 9px;font-size:12px;text-align:left;background:linear-gradient(transparent,rgba(20,6,10,.8))}
+dialog#lb{border:0;padding:0;background:transparent;max-width:min(1100px,94vw);max-height:90vh;margin:auto}
+dialog#lb::backdrop{background:rgba(15,4,8,.9)}
+#lb img{display:block;max-width:100%;max-height:82vh;border-radius:4px}
+#lb p{color:var(--cream);text-align:center;padding:10px;font-size:14px}
+#lb .x{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(36,11,17,.8);color:var(--cream);font-size:18px}
+
+/* menu */
+.tabs{display:inline-flex;padding:5px;border-radius:99px;border:1px solid var(--line);background:var(--panel);margin-top:26px}
+.tabs button{border:0;background:none;padding:11px 22px;border-radius:99px;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);transition:background .35s,color .35s}
+.tabs button[aria-selected="true"]{background:var(--brass);color:var(--deep)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 0}
+.chips a{font-size:12.5px;text-decoration:none;padding:7px 12px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.chips a:hover{color:var(--brass);border-color:var(--brass)}
+.menu-card{margin-top:22px;padding:clamp(20px,3.5vw,40px)}
+.mcat{padding:6px 0 18px}
+.mcat+.mcat{border-top:1px solid var(--line);padding-top:24px}
+.mcat h3{font:400 30px/1.1 'Cormorant',serif;color:var(--brass);margin-bottom:2px}
+.mcat .note{font-size:13.5px;color:var(--mute);margin-bottom:6px}
+.mcat ul{list-style:none;columns:2;column-gap:44px;margin-top:10px}
+.mcat li{break-inside:avoid;padding:9px 0}
+.mn{display:flex;align-items:baseline;gap:10px}
+.mn b{font-weight:600;font-size:16px}
+.mn .lead{flex:1;border-bottom:1px dotted rgba(246,238,227,.28);transform:translateY(-4px);min-width:16px}
+.mn .pr{font-weight:700;color:var(--brass);font-variant-numeric:tabular-nums}
+.mcat li p{font-size:13.5px;color:var(--mute);line-height:1.45;margin-top:2px}
+.mfoot{font-size:13px;color:var(--mute);margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+
+/* giovedì */
+.big{font:300 clamp(52px,7.6vw,104px)/.9 'Manrope';letter-spacing:-.05em;color:var(--brass);margin:4px 0 18px}
+.rules{list-style:none;margin-top:22px;padding:6px 22px}
+.rules li{padding:14px 0 14px 34px;position:relative;border-top:1px solid var(--line);color:var(--mute)}
+.rules li:first-child{border-top:0}
+.rules li::before{content:attr(data-n);position:absolute;left:0;top:13px;font:italic 400 20px/1 'Cormorant',serif;color:var(--brass)}
+.rules li b{color:var(--cream);font-weight:600}
+
+/* dove siamo */
+.addr{font:400 clamp(30px,3.2vw,40px)/1.15 'Cormorant',serif}
+dl{display:grid;grid-template-columns:auto 1fr;margin-top:24px}
+dt,dd{padding:13px 0;border-top:1px solid var(--line)}
+dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--brass);padding-right:24px;padding-top:16px;font-weight:700}
+.tbc{font-weight:700;letter-spacing:.06em}
+
+footer{position:relative;z-index:2;background:rgba(26,7,12,.92);border-top:1px solid var(--line);padding:52px clamp(22px,6vw,96px) 90px}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:34px}
+footer img{width:52px;height:52px;border-radius:50%;margin-bottom:14px}
+footer h4{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin-bottom:10px}
+footer p,footer li{font-size:14px;color:var(--mute);list-style:none;line-height:1.8}
+footer a{text-underline-offset:3px}
+.legal{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--mute);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.demo{position:fixed;left:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:25;background:var(--cream);color:var(--deep);font:700 10.5px/1 'Manrope';letter-spacing:.06em;padding:7px 10px;border-radius:6px}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+@media(max-width:980px){.gal{grid-template-columns:repeat(2,1fr);grid-auto-rows:150px}.gal .t{grid-column:span 2}.mcat ul{columns:1}.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}}
+@media(max-width:820px){
+ .nl{display:none}.mbar{display:flex}.burger{display:block}.brand span{font-size:11px;letter-spacing:.26em}.dots{display:none}
+ .sec{padding:46vh 22px 70px;padding:46svh 22px 70px;justify-content:flex-start}
+ .sec>.col,.sec>.wide{position:relative}
+ .sec>.col::before,.sec>.wide::before{content:"";position:absolute;inset:-28px -22px -10px;z-index:-1;background:linear-gradient(180deg,rgba(43,14,20,0),rgba(43,14,20,.6) 60px)}
+ #home{padding-top:38vh;padding-top:38svh}
+ .herobg{background:linear-gradient(180deg,rgba(43,14,20,.55) 0%,rgba(43,14,20,.7) 35%,rgba(43,14,20,.96) 55%,var(--deep) 100%),url(media/hero-christmas-tree.jpg) 50% 30%/cover no-repeat}
+ .facts{grid-template-columns:1fr}
+ .btns .btn{flex:1 1 100%}
+ #dove .btns .btn.g{flex:1 1 40%;padding:0 12px}
+ .tabs{display:flex}.tabs button{flex:1}
+ .fgrid{grid-template-columns:1fr}
+}
+@media(max-width:380px){.brand span{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.gal img{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#menu" data-i="skip">Vai al menu</a>
+<div class="herobg" aria-hidden="true"></div><canvas id="cv" aria-hidden="true"></canvas><div class="grain"></div>
+
+<header class="top" id="top"><div class="bar">
+ <a class="brand" href="#home"><img src="media/logo.png" alt="" width="36" height="36"><span>DOME SIXTYONE</span></a>
+ <nav class="nl" aria-label="Principale"><a href="#locale" data-i="n1">Il locale</a><a href="#menu" data-i="n2">Menu</a><a href="#giovedi" data-i="n3">Giovedì</a><a href="#dove" data-i="n4">Dove siamo</a><a class="cta-s" href="https://dupagequotes-prog.github.io/r.html?v=dome61" data-i="n5">Prenota</a><div class="lang" role="group" aria-label="Lingua / Language"><button data-l="it" lang="it">IT</button><button data-l="en" lang="en">EN</button></div></nav>
+ <div class="mbar"><div class="lang" role="group" aria-label="Lingua / Language"><button data-l="it" lang="it">IT</button><button data-l="en" lang="en">EN</button></div><button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button></div>
+</div></header>
+<div id="drawer" role="dialog" aria-modal="true" aria-label="Menu">
+ <button class="x" id="drawerX" aria-label="Chiudi">✕</button>
+ <a href="#locale" data-i="d1">Il <em>locale</em></a><a href="#menu" data-i="d2">Il <em>menu</em></a><a href="#giovedi" data-i="d3">Il <em>giovedì</em></a><a href="#dove" data-i="d4">Dove <em>siamo</em></a>
+ <div class="row"><a class="btn g" style="font-size:12.5px" href="https://dupagequotes-prog.github.io/r.html?v=dome61" data-i="n5">Prenota</a><div class="lang" role="group" aria-label="Lingua / Language"><button data-l="it" lang="it">IT</button><button data-l="en" lang="en">EN</button></div></div>
+</div>
+<div class="dots" id="dots" aria-hidden="true"><a href="#home"></a><a href="#locale"></a><a href="#menu"></a><a href="#giovedi"></a><a href="#dove"></a></div>
+
+<main>
+<!-- 0 · HOME -->
+<section class="sec" id="home"><div class="col">
+ <div class="k rv" data-i="k0">Pub · Pizza romana · Roma</div>
+ <h1 class="rv" style="--d:.1s" data-i="h0">Le sere<br><em>al sessantuno.</em></h1>
+ <p class="p rv" style="--d:.2s" data-i="p0">DOME SIXTYONE, in Via del Crocifisso 61, vicino al Vaticano. Pizza romana, i Sette Re di Roma, birra alla spina e cocktail.</p>
+ <div class="btns rv" style="--d:.3s"><a class="btn g" href="#menu" data-i="b0">Guarda il menu</a><a class="btn o" href="#giovedi" data-i="b0b">Giovedì studenti</a></div>
+</div></section>
+
+<!-- 1 · IL LOCALE -->
+<section class="sec" id="locale"><div class="wide">
+ <div class="col">
+  <div class="k rv" data-i="k1">Il locale</div>
+  <h2 class="rv" style="--d:.1s" data-i="h1">Mattoni, pelle<br>e <em>cristallo.</em></h2>
+  <p class="p rv" style="--d:.2s" data-i="p1">Un bancone sotto un grande arco, tra due lampadari di cristallo e le spine in ottone. Intorno, volte di mattoni a vista, pareti bordeaux e divani Chesterfield in pelle sotto specchi dorati.</p>
+ </div>
+ <div class="facts rv" style="--d:.25s"><div><b data-i="f1">Il bancone</b><span data-i="f1s">Spine, cocktail e vino al calice</span></div><div><b data-i="f2">Il salotto</b><span data-i="f2s">Divani in pelle e luce bassa</span></div><div><b data-i="f3">La sala</b><span data-i="f3s">Tavoli per mangiare in compagnia</span></div></div>
+ <div class="gal rv" style="--d:.3s" id="gal">
+  <button class="t" data-full="media/gallery/dome61-bar-arch-chandeliers.jpg"><img src="media/gallery/dome61-bar-arch-chandeliers.jpg" alt="Il bancone sotto l'arco, con due lampadari di cristallo" loading="lazy"><figcaption data-i="g1">Il bancone</figcaption></button>
+  <button class="h" data-full="media/gallery/dome61-leather-sofa-gold-mirror.jpg"><img src="media/gallery/dome61-leather-sofa-gold-mirror.jpg" alt="Divano Chesterfield bordeaux sotto uno specchio dorato" loading="lazy"><figcaption data-i="g2">Il salotto</figcaption></button>
+  <button data-full="media/gallery/dome61-campari-stone-wall.jpg"><img src="media/gallery/dome61-campari-stone-wall.jpg" alt="Applique sul muro in pietra accanto a un poster Campari" loading="lazy"><figcaption data-i="g3">Pietra e luce</figcaption></button>
+  <button data-full="media/gallery/dome61-dining-room-arch.jpg"><img src="media/gallery/dome61-dining-room-arch.jpg" alt="La sala bordeaux vista attraverso un arco" loading="lazy"><figcaption data-i="g4">La sala</figcaption></button>
+  <button class="h" data-full="media/gallery/dome61-lounge-arch-poinsettia.jpg"><img src="media/gallery/dome61-lounge-arch-poinsettia.jpg" alt="Poltrone in pelle, tavolino e specchio dorato sotto la volta" loading="lazy"><figcaption data-i="g5">Sotto la volta</figcaption></button>
+  <button class="t" data-full="media/gallery/dome61-christmas-tree-chesterfield.jpg"><img src="media/gallery/dome61-christmas-tree-chesterfield.jpg" alt="Divani Chesterfield e albero di Natale illuminato" loading="lazy"><figcaption data-i="g6">Dicembre</figcaption></button>
+  <button class="h" data-full="media/gallery/dome61-chesterfield-lounge-tree.jpg"><img src="media/gallery/dome61-chesterfield-lounge-tree.jpg" alt="Tavolino lucido e divani in pelle" loading="lazy"><figcaption data-i="g8">I divani</figcaption></button>
+  <button class="w" data-full="media/gallery/dome61-bar-chandeliers-wine-fridge.jpg"><img src="media/gallery/dome61-bar-chandeliers-wine-fridge.jpg" alt="Il bancone con le spine, i lampadari di cristallo e il frigo dei vini" loading="lazy"><figcaption data-i="g9">Spine e vini</figcaption></button>
+ </div>
+</div></section>
+
+<!-- 2 · MENU -->
+<section class="sec" id="menu"><div class="wide">
+ <div class="col">
+  <div class="k rv" data-i="k2">Il menu</div>
+  <h2 class="rv" style="--d:.1s" data-i="h2">Pizza romana,<br><em>i Sette Re</em> e birra.</h2>
+ </div>
+ <div class="tabs rv" style="--d:.2s" role="tablist" aria-label="Menu"><button role="tab" id="tab-food" aria-selected="true" aria-controls="menuCard" data-tab="food" data-i="tfood">Cibo</button><button role="tab" id="tab-drinks" aria-selected="false" aria-controls="menuCard" data-tab="drinks" data-i="tdrinks">Drink</button></div>
+ <div class="chips" id="chips"></div>
+ <div class="menu-card panel rv" style="--d:.25s" id="menuCard" role="tabpanel" aria-labelledby="tab-food"></div>
+</div></section>
+
+<!-- 3 · GIOVEDÌ -->
+<section class="sec" id="giovedi"><div class="col">
+ <div class="k rv" data-i="k3">Ogni giovedì</div>
+ <h2 class="rv" style="--d:.1s" data-i="h3">Serata <em>studenti.</em></h2>
+ <div class="big rv" style="--d:.15s">21:00 – 01:00</div>
+ <p class="p rv" style="--d:.2s" data-i="p3">Per studenti italiani e internazionali. I posti sono limitati: richiedi il tuo posto e riceverai la conferma.</p>
+ <ol class="rules panel rv" style="--d:.25s" id="rules"></ol>
+ <div class="btns rv" style="--d:.3s"><a class="btn g" href="https://dupagequotes-prog.github.io/r.html?v=dome61" data-i="b3">Prenota il tuo posto</a></div>
+</div></section>
+
+<!-- 4 · DOVE SIAMO -->
+<section class="sec" id="dove"><div class="col">
+ <div class="k rv" data-i="k4">Dove siamo</div>
+ <h2 class="rv" style="--d:.1s" data-i="h4">Ci vediamo <em>al 61.</em></h2>
+ <p class="addr rv" style="--d:.15s">Via del Crocifisso 61–63<br>00165 Roma</p>
+ <p class="p rv" style="--d:.18s" data-i="p4">Vicino al Vaticano.</p>
+ <dl class="rv" style="--d:.2s"><dt data-i="hl">Orari</dt><dd class="tbc" data-i="tbc1">DA CONFERMARE</dd><dt>WhatsApp</dt><dd class="tbc" data-i="tbc2">DA CONFERMARE</dd><dt>Instagram</dt><dd class="tbc" data-i="tbc3">DA CONFERMARE</dd></dl>
+ <div class="btns rv" style="--d:.25s"><a class="btn g" href="https://www.google.com/maps/search/?api=1&amp;query=Via+del+Crocifisso+61%2C+00165+Roma" target="_blank" rel="noopener noreferrer" data-i="b4">Google Maps</a><a class="btn g" href="https://maps.apple.com/?address=Via+del+Crocifisso+61%2C+00165+Roma%2C+Italia&amp;q=DOME+SIXTYONE" target="_blank" rel="noopener noreferrer" data-i="b4m">Apple Maps</a><a class="btn o" href="https://dupagequotes-prog.github.io/r.html?v=dome61" data-i="b4b">Prenota il giovedì</a></div>
+</div></section>
+</main>
+
+<footer><div class="fgrid">
+ <div><img src="media/logo.png" alt="" width="52" height="52"><p><b style="color:var(--cream);letter-spacing:.2em">DOME SIXTYONE</b><br>Via del Crocifisso 61–63, 00165 Roma</p></div>
+ <div><h4 data-i="fh1">Il sito</h4><ul><li><a href="#locale" data-i="n1">Il locale</a></li><li><a href="#menu" data-i="n2">Menu</a></li><li><a href="#giovedi" data-i="n3">Giovedì</a></li><li><a href="#dove" data-i="n4">Dove siamo</a></li></ul></div>
+ <div><h4 data-i="fh2">Info</h4><ul><li><span data-i="hl">Orari</span>: <span data-i="tbc1">DA CONFERMARE</span></li><li><a href="privacy.html" data-i="priv">Privacy e cookie</a></li><li data-i="nc">Nessun cookie di tracciamento</li></ul></div>
+</div>
+<div class="legal"><span>© DOME SIXTYONE · <span data-i="piva">Ragione sociale e P.IVA: DA CONFERMARE</span></span><span data-i="cred">Sito di DuPage Quotes</span></div>
+</footer>
+<dialog id="lb"><button class="x" id="lbX" aria-label="Chiudi">✕</button><img id="lbImg" alt=""><p id="lbCap"></p></dialog>
+<div class="demo">DEMO</div>
+
+<script>
+const MENU={"food":[{"c":["Fried","Fritti"],"i":[{"n":["Tris Bruschette","Tris di Bruschette"],"d":["artichoke cream, tomato, olive cream","crema di carciofi, pomodoro, crema di olive"],"p":6},{"n":["French Fries","Patatine fritte"],"d":["",""],"p":6},{"n":["Olive Ascolane","Olive Ascolane"],"d":["Breaded olives stuffed with meat","olive ripiene di carne, impanate e fritte"],"p":6},{"n":["Fiori di Zucca","Fiori di Zucca"],"d":["courgette flowers, mozzarella, anchovies","fiori di zucca, mozzarella, acciughe"],"p":6},{"n":["Onion Rings","Anelli di cipolla"],"d":["",""],"p":6},{"n":["Fried Artichokes","Carciofi fritti"],"d":["",""],"p":6},{"n":["Cod Fillet","Filetto di baccalà"],"d":["",""],"p":6},{"n":["Mixed Fries","Fritto misto"],"d":["to share","da dividere"],"p":10}]},{"c":["Roman pizza & pinsa","Pizza romana e pinsa"],"i":[{"n":["White pizza slice, Mortadella","Pizza bianca farcita, Mortadella"],"d":["Slice of white pizza filled with mortadella","Trancio di pizza bianca farcita con mortadella"],"p":8},{"n":["White pizza slice, Porchetta","Pizza bianca farcita, Porchetta"],"d":["Slice of white pizza filled with porchetta","Trancio di pizza bianca farcita con porchetta"],"p":8},{"n":["Pinsa Romana","Pinsa Romana"],"d":["Traditional Roman speciality, much larger than a slice","Specialità tradizionale romana, molto più grande di un trancio"],"p":12}]},{"c":["The Seven Kings of Rome","I Sette Re di Roma"],"i":[{"n":["Romolo","Romolo"],"d":["Porchetta, chili cream, caramelized onion","Porchetta, crema di peperoncino, cipolla caramellata"],"p":10},{"n":["Numa Pompilio","Numa Pompilio"],"d":["Burrata, grilled vegetables, sun-dried tomatoes, basil","Burrata, verdure grigliate, pomodori secchi, basilico"],"p":10},{"n":["Tullo Ostilio","Tullo Ostilio"],"d":["Salami, smoked provola, grilled eggplant","Salame, provola affumicata, melanzane grigliate"],"p":10},{"n":["Anco Marzio","Anco Marzio"],"d":["Prosciutto crudo, stracciatella, artichoke cream","Prosciutto crudo, stracciatella, crema di carciofi"],"p":11},{"n":["Servio Tullio","Servio Tullio"],"d":["Bresaola, rocket, Grana Padano flakes, lemon oil","Bresaola, rucola, scaglie di Grana Padano, olio al limone"],"p":11},{"n":["Tarquino Prisco","Tarquinio Prisco"],"d":["Cinta senese pork loin, Pecorino flakes, bell pepper cream","Lonza di cinta senese, scaglie di pecorino, crema di peperoni"],"p":12},{"n":["Tarquinio il Superbo","Tarquinio il Superbo"],"d":["Roast beef and Guinness mustard","Roast beef e senape alla Guinness"],"p":12}],"note":["Sandwiches, one for each king of ancient Rome","Panini, uno per ogni re della Roma antica"]}],"drinks":[{"c":["Draft beer · small","Birre alla spina · piccole"],"i":[{"n":["Stella Artois","Stella Artois"],"d":["Premier lager · 5.0% · 20 cl","Premier lager · 5,0% · 20 cl"],"p":4.0},{"n":["Peroni Gran Riserva","Peroni Gran Riserva"],"d":["Pure malt lager · 6.6% · 20 cl","Lager pure malt · 6,6% · 20 cl"],"p":4.5},{"n":["Franziskaner Weiss","Franziskaner Weiss"],"d":["Unfiltered wheat beer · 5.0% · 30 cl","Birra di frumento non filtrata · 5,0% · 30 cl"],"p":5.0},{"n":["Guinness","Guinness"],"d":["Irish stout · 4.2% · 28 cl","Stout irlandese · 4,2% · 28 cl"],"p":5.0}]},{"c":["Shots","Shot"],"i":[{"n":["Shot","Shot"],"d":["",""],"p":3.0}]},{"c":["Wine by the glass","Vino al calice"],"i":[{"n":["Frascati DOC San Marco","Frascati DOC San Marco"],"d":["White, Lazio. Dry, fresh and well-balanced","Bianco del Lazio. Secco, fresco ed equilibrato"],"p":5},{"n":["Cenasese San Marco","Cenasese San Marco"],"d":["Red, Lazio. Full-bodied, soft","Rosso del Lazio. Corposo e morbido"],"p":5}]},{"c":["Cocktails","Cocktail"],"i":[{"n":["Aperol Spritz","Aperol Spritz"],"d":["",""],"p":8},{"n":["Campari Spritz","Campari Spritz"],"d":["",""],"p":8},{"n":["Hugo Spritz","Hugo Spritz"],"d":["",""],"p":8},{"n":["Gin & Tonic","Gin & Tonic"],"d":["",""],"p":8},{"n":["Gin Lemon","Gin Lemon"],"d":["",""],"p":8},{"n":["Vodka Lemon","Vodka Lemon"],"d":["",""],"p":8},{"n":["Vodka Tonic","Vodka Tonic"],"d":["",""],"p":8},{"n":["Cuba Libre","Cuba Libre"],"d":["",""],"p":8},{"n":["Mojito","Mojito"],"d":["",""],"p":8},{"n":["Americano","Americano"],"d":["",""],"p":8},{"n":["Negroni","Negroni"],"d":["",""],"p":8},{"n":["Negroni Sbagliato","Negroni Sbagliato"],"d":["",""],"p":8},{"n":["Negroski","Negroski"],"d":["",""],"p":8},{"n":["Boulevardier","Boulevardier"],"d":["",""],"p":8},{"n":["London Mule","London Mule"],"d":["",""],"p":8},{"n":["Moscow Mule","Moscow Mule"],"d":["",""],"p":8},{"n":["Jack Cola","Jack Cola"],"d":["",""],"p":8},{"n":["Jagerbomb","Jagerbomb"],"d":["",""],"p":8},{"n":["Tequila Sunrise","Tequila Sunrise"],"d":["",""],"p":8},{"n":["Vodka Redbull","Vodka Redbull"],"d":["",""],"p":8}]},{"c":["Long drinks","Long drink"],"i":[{"n":["Japanese Ice Tea","Japanese Ice Tea"],"d":["",""],"p":10},{"n":["Long Island Iced Tea","Long Island Iced Tea"],"d":["",""],"p":10},{"n":["Miami Ice Tea","Miami Ice Tea"],"d":["",""],"p":10},{"n":["Margarita","Margarita"],"d":["",""],"p":10}]},{"c":["Signature drinks","Drink firmati"],"i":[{"n":["Habemus Spicy","Habemus Spicy"],"d":["Mezcal, ancho reyes rosso, lime, spicy mango syrup, tabasco","Mezcal, ancho reyes rosso, lime, sciroppo di mango piccante, tabasco"],"p":12},{"n":["Holy Spirit","Holy Spirit"],"d":["Vodka, blue curaçao, lime, green apple, cranberry","Vodka, blue curaçao, lime, mela verde, mirtillo rosso"],"p":12},{"n":["Il Vescovo","Il Vescovo"],"d":["Rum, Passoa, lime, peach, grenadine, passion fruit","Rum, Passoa, lime, pesca, granatina, frutto della passione"],"p":12},{"n":["La Dolce Vita","La Dolce Vita"],"d":["Bumbu, caramel toffee liqueur, lime, passion fruit, mango","Bumbu, liquore al caramello, lime, frutto della passione, mango"],"p":12},{"n":["Confession","Confession"],"d":["Gin, Fernet Branca, lime, sugar, cedrata, shaken mint","Gin, Fernet Branca, lime, zucchero, cedrata, menta shakerata"],"p":12}]}],"ts":1.5,"student":{"hours":["Thursday · 9 pm to 1 am","Giovedì · dalle 21:00 all'01:00"],"rules":[["House shot €2. All other shots stay at the regular price, €3.","Shot della casa €2. Tutti gli altri shot restano al prezzo normale, €3."],["Small beers €1 off, all night.","Birre piccole con €1 di sconto, tutta la sera."],["20% off food, cocktails and wine by the glass (not bottles). Nine student cocktails at €6. Pinsa Romana €10.","20% di sconto su cibo, cocktail e vino al calice (non sulle bottiglie). Nove cocktail studenti a €6. Pinsa Romana €10."],["Offers cannot be combined: a discounted price never gets a second discount. Signature drinks are not part of the offer and stay at the regular price, €12.","Le offerte non sono cumulabili: un prezzo già scontato non riceve un secondo sconto. I drink firmati sono esclusi dall'offerta e restano a €12."]]},"draft":false};
+/* ---------------- language ---------------- */
+const T={en:{skip:'Skip to the menu',n1:'The place',n2:'Menu',n3:'Thursday',n4:'Find us',n5:'Book',d1:'The <em>place</em>',d2:'The <em>menu</em>',d3:'<em>Thursday</em>',d4:'Find <em>us</em>',
+k0:'Pub · Roman pizza · Rome',h0:'Evenings<br><em>at sixty-one.</em>',p0:'DOME SIXTYONE, at Via del Crocifisso 61, near the Vatican. Roman pizza, the Seven Kings of Rome, draft beer and cocktails.',b0:'See the menu',b0b:'Student Thursday',
+k1:'The place',h1:'Brick, leather<br>and <em>crystal.</em>',p1:'A bar under a great arch, between two crystal chandeliers and brass taps. All around: exposed brick vaults, oxblood walls and leather Chesterfield sofas under gilded mirrors.',
+f1:'The bar',f1s:'Draft beer, cocktails and wine by the glass',f2:'The lounge',f2s:'Leather sofas and low light',f3:'The dining room',f3s:'Tables to eat together',
+g1:'The bar',g2:'The lounge',g3:'Stone and light',g4:'The dining room',g5:'Under the vault',g6:'December',g8:'The sofas',g9:'Taps and wine',
+k2:'The menu',h2:'Roman pizza,<br><em>the Seven Kings</em> and beer.',tfood:'Food',tdrinks:'Drinks',
+k3:'Every Thursday',h3:'Student <em>night.</em>',p3:'For Italian and international students. Places are limited: request yours and you will get a confirmation.',b3:'Reserve your spot',
+k4:'Find us',h4:'See you <em>at 61.</em>',p4:'Near the Vatican.',hl:'Hours',tbc1:'TO BE CONFIRMED',tbc2:'TO BE CONFIRMED',tbc3:'TO BE CONFIRMED',b4:'Google Maps',b4m:'Apple Maps',b4b:'Book Thursday',
+fh1:'The site',fh2:'Info',priv:'Privacy and cookies',nc:'No tracking cookies',piva:'Company name and VAT no.: TO BE CONFIRMED',cred:'Site by DuPage Quotes',
+foot:'Prices in euro. Table service {ts} per person.',cats:'Jump to'}};
+const ii=[...document.querySelectorAll('[data-i]')];T.it={};ii.forEach(e=>{if(!(e.dataset.i in T.it))T.it[e.dataset.i]=e.innerHTML});
+T.it.foot='Prezzi in euro. Servizio al tavolo {ts} a persona.';T.it.cats='Vai a';
+// language: ?lang= in the link wins, then the visitor's last choice on this device, then the phone/browser language
+const saved=(()=>{try{return localStorage.getItem('d61_lang')}catch(_){return null}})();
+const q=(location.search.match(/[?&]lang=(it|en)/)||[])[1];
+let L=q||saved||((navigator.language||'it').toLowerCase().startsWith('it')?'it':'en');const LI=()=>L==='en'?0:1;
+function setL(l,user){L=l;document.documentElement.lang=l;ii.forEach(e=>{const v=T[l][e.dataset.i];if(v!==undefined)e.innerHTML=v});
+ document.querySelectorAll('[data-l]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ document.querySelectorAll('a[href="privacy.html"],a[href^="privacy.html?"]').forEach(a=>a.href='privacy.html?lang='+l);
+ document.title=l==='it'?'DOME SIXTYONE – Pub e pizza romana a Roma':'DOME SIXTYONE – Pub and Roman pizza in Rome';renderMenu();renderRules();
+ if(user){try{localStorage.setItem('d61_lang',l)}catch(_){}// remembered on this device only, not a tracking cookie
+  history.replaceState(null,'',location.pathname+(l==='en'?'?lang=en':'')+location.hash)}}
+document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{setL(b.dataset.l,true);if(drawer.classList.contains('on'))closeDrawer()});
+
+/* ---------------- menu (from menu_data.py) ---------------- */
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const eur=v=>'€'+(Number.isInteger(v)?String(v):v.toFixed(2).replace('.',L==='it'?',':'.'));
+let TAB='food';
+function renderMenu(){if(!MENU)return;const li=LI(),cats=MENU[TAB];
+ chips.innerHTML=`<span class="sr" style="position:absolute;left:-9999px">${T[L].cats}</span>`+cats.map((c,k)=>`<a href="#m-${TAB}-${k}">${esc(c.c[li])}</a>`).join('');
+ menuCard.innerHTML=cats.map((c,k)=>`<section class="mcat" id="m-${TAB}-${k}"><h3>${esc(c.c[li])}</h3>${c.note?`<p class="note">${esc(c.note[li])}</p>`:''}<ul>${
+  c.i.map(it=>`<li><div class="mn"><b>${esc(it.n[li])}</b><span class="lead"></span><span class="pr">${eur(it.p)}</span></div>${it.d[li]?`<p>${esc(it.d[li])}</p>`:''}</li>`).join('')}</ul></section>`).join('')
+  +`<p class="mfoot">${T[L].foot.replace('{ts}',eur(MENU.ts))}</p>`;
+ menuCard.setAttribute('aria-labelledby','tab-'+TAB)}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{TAB=b.dataset.tab;document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x===b));renderMenu()});
+document.querySelector('[role=tablist]').addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;const t=[...document.querySelectorAll('[data-tab]')],i=t.findIndex(x=>x.dataset.tab===TAB),n=t[(i+(e.key==='ArrowRight'?1:t.length-1))%t.length];n.click();n.focus()});
+function renderRules(){if(!MENU)return;const li=LI();rules.innerHTML=MENU.student.rules.map((r,k)=>`<li data-n="${['i.','ii.','iii.','iv.'][k]}">${esc(r[li])}</li>`).join('')}
+
+/* ---------------- nav, drawer, gallery ---------------- */
+const top_=document.getElementById('top'),secs=[...document.querySelectorAll('.sec')],dotsA=[...document.querySelectorAll('.dots a')],navA=[...document.querySelectorAll('.nl a[href^="#"]')];
+burger.onclick=()=>{drawer.classList.add('on');burger.setAttribute('aria-expanded','true');drawerX.focus()};
+const closeDrawer=()=>{drawer.classList.remove('on');burger.setAttribute('aria-expanded','false')};
+drawerX.onclick=closeDrawer;drawer.querySelectorAll('a').forEach(a=>a.addEventListener('click',closeDrawer));
+addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
+gal.querySelectorAll('button').forEach(b=>b.onclick=()=>{lbImg.src=b.dataset.full;lbImg.alt=b.querySelector('img').alt;lbCap.textContent=b.querySelector('img').alt;lb.showModal()});
+lbX.onclick=()=>lb.close();lb.addEventListener('click',e=>{if(e.target===lb)lb.close()});
+
+/* ---------------- particles ---------------- */
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=document.getElementById('cv'),cx=cv.getContext('2d');
+const N=innerWidth<820?3800:6500;let W,H,DPR,S=[];
+const R=new Float32Array(N);for(let i=0;i<N;i++)R[i]=Math.random();
+const SPIN=[0,0,0,0,1];// only the dome turns all the way round; words sway so they stay readable
+function fromText(txt,weight,depth){const c=document.createElement('canvas'),g=c.getContext('2d');c.width=600;c.height=300;
+ g.fillStyle='#fff';g.textAlign='center';g.textBaseline='middle';let size=260;g.font=`${weight} ${size}px Cormorant`;
+ while(g.measureText(txt).width>560&&size>40){size-=10;g.font=`${weight} ${size}px Cormorant`}
+ g.fillText(txt,300,158);const d=g.getImageData(0,0,600,300).data,pts=[];
+ for(let y=0;y<300;y+=2)for(let x=0;x<600;x+=2)if(d[(y*600+x)*4+3]>128)pts.push([(x-300)/300,(y-150)/300]);
+ const o=new Float32Array(N*3);for(let i=0;i<N;i++){const p=pts[(Math.random()*pts.length)|0];o[i*3]=p[0];o[i*3+1]=p[1];o[i*3+2]=(Math.random()-.5)*depth}return o}
+// per-point colours: shapes may carry o.c (rgb per point); text shapes use the brass default
+const brass=(c,i)=>{const r=R[i];c[i*3]=212+r*40;c[i*3+1]=170+r*35;c[i*3+2]=92+r*40};
+const rnd=Math.random,TAU=Math.PI*2;
+function pint(){// a poured stout in the tall gravity glass (from David's reference photo), with foam spilling over the rim,
+ // a drip running down the outside and a small puddle on the bar. Thick glass walls, catch-lights, the thumb-scoop, droplets. No logo.
+ const o=new Float32Array(N*3),c=new Uint8ClampedArray(N*3),fl=new Float32Array(N),dk=new Float32Array(N),hd=new Float32Array(N),gf=new Float32Array(N),gp=new Float32Array(N);
+ const TOP=-.6,HGT=1.18,HEAD=.12,BAR=TOP+HGT+.012,rad=u=>u<.2?.272+.018*Math.sin(Math.max(0,u)/.2*Math.PI/2):.29-.068*Math.pow((u-.2)/.8,1.25);
+ const set=(i,x,y,z,r,g,b)=>{o[i*3]=x;o[i*3+1]=y;o[i*3+2]=z;c[i*3]=r;c[i*3+1]=g;c[i*3+2]=b};
+ const at=(a,r,y)=>[Math.cos(a)*r,y,Math.sin(a)*r];
+ const onGlass=(u,fx,out)=>at(1.5*Math.PI+Math.asin(Math.max(-1,Math.min(1,fx))),rad(u)+out,TOP+u*HGT);
+ const SP=1.5*Math.PI+.62;// where it spills: front right
+ for(let i=0;i<N;i++){const k=rnd(),a=rnd()*TAU,j=rnd();let P;
+  if(k<.17){const u=rnd();P=at(a,rad(u)+.007,TOP+u*HGT);set(i,...P,232+j*20,218+j*20,186+j*30)}// outer wall
+  else if(k<.2){const u=HEAD+rnd()*(.92-HEAD);P=at(a,rad(u)-.012,TOP+u*HGT);set(i,...P,150,120,95)}// inner wall: the glass has thickness
+  else if(k<.23){const side=rnd()<.6?-.55:.38,u=.05+rnd()*.85;P=onGlass(u,side+(rnd()-.5)*.05,.01);set(i,...P,255,252,240)}// catch-lights
+  else if(k<.27){const q=rnd();
+   if(q<.4){P=at(a,rad(0)+.008,TOP+(rnd()-.5)*.01);set(i,...P,250,240,215)}// rim
+   else if(q<.7){P=at(a,rad(1)+.006,TOP+HGT-rnd()*.07);set(i,...P,240,230,205)}// thick base, side
+   else{const r=Math.sqrt(rnd())*rad(1);P=at(a,r,TOP+HGT-.07+Math.pow(r/rad(1),2)*.03);set(i,...P,225,205,170)}}// base punt
+  else if(k<.32){const t=rnd(),q=1-t,fx=q*q*-.6+2*q*t*-.15+t*t*.88,u=q*q*.5+2*q*t*1.08+t*t*.28;
+   P=onGlass(u+(rnd()-.5)*.012,fx,.012);set(i,...P,255,246,225)}// the thumb-scoop
+  else if(k<.36){P=onGlass(HEAD+rnd()*(1-HEAD),(rnd()*2-1)*.97,.014);const big=rnd()<.25;set(i,...P,255,250,240);if(big)hd[i]=.6}// droplets
+  else if(k<.5){const u=rnd()*HEAD,rr=Math.sqrt(rnd()),r=rad(u)*.98*rr;// head, with a domed, bubbly top
+   const top_=u<.025,bub=top_?(Math.sin(a*23+rr*31)*.5+.5)*.012:0,y=top_?TOP-(1-rr*rr)*.034-bub:TOP+u*HGT;
+   P=at(a,r,y);set(i,...P,255,248-j*8,232-j*14);hd[i]=1}
+  else if(k<.52){P=at(a,rad(HEAD)*.97*Math.sqrt(rnd()),TOP+HEAD*HGT+(rnd()-.5)*.012);set(i,...P,214,170,120)}// where the cream meets the stout
+  else if(k<.76){const u=HEAD+rnd()*(.92-HEAD),r=rad(u)*.96*Math.sqrt(rnd());// the stout, settling; ruby at the foot
+   P=at(a,r,TOP+u*HGT);if(u>.86&&rnd()<.6)set(i,...P,200,60+j*30,34);else{set(i,...P,120+j*60,40+j*20,30+j*10);dk[i]=1}fl[i]=1}
+  else if(k<.83){// foam spilling over the rim, front right: a fat lip over the edge that runs down into a tongue
+   const da=(rnd()-.5)*.7,len=.3*Math.pow(Math.cos(da*2.2),3),u=-.03+Math.pow(rnd(),1.4)*(len+.04),lump=(.025+.04*Math.cos(da*4))*Math.max(.25,1-u*2.2);
+   P=at(SP+da,rad(Math.max(0,u))+.008+lump*Math.sqrt(rnd()),TOP+u*HGT-(u<0?.025:0));set(i,...P,255,246-j*10,226-j*16);hd[i]=.8}
+  else if(k<.91){// drips running down the outside: one to the bar, one stopped half way with a bead
+   const main=rnd()<.7,end=main?1:.58,u=.08+rnd()*(end-.08),wob=Math.sin(u*11)*.04+(rnd()-.5)*(main?.07:.045),bead=!main&&u>end-.04;
+   P=at(SP+(main?.05:-.32)+wob*(bead?1.6:1),rad(u)+.016+(bead?.014:0)+rnd()*.008,TOP+u*HGT);set(i,...P,250-j*25,214-j*30,160-j*30);gf[i]=1;gp[i]=u;hd[i]=.45}
+  else if(k<.97){// the puddle on the bar, wider towards the viewer and the spill side
+   const ang=SP+(rnd()-.5)*2.2,d=rad(1)+.01+Math.pow(rnd(),.8)*(.16+.12*Math.cos(ang-SP));
+   P=at(ang,d,BAR-.004);set(i,...P,230-j*30,180-j*30,110-j*30);gf[i]=1;gp[i]=d*3+.5}
+  else{P=[(rnd()-.5)*1.4,BAR+.004,(rnd()-.5)*.6];set(i,...P,212+j*40,170+j*35,92+j*40)}}// the bar top
+ o.c=c;o.fl=fl;o.dk=dk;o.hd=hd;o.gf=gf;o.gp=gp;return o}
+function dome(){// St Peter's style: base, drum with paired columns and windows, 16 ribs, dormers, lantern, ball and cross
+ const o=new Float32Array(N*3),c=new Uint8ClampedArray(N*3),RIB=TAU/16,PH=Math.acos(.13/.6),TIERS=[.3,.66,1.02],DY=.24;
+ for(let i=0;i<N;i++){brass(c,i);const k=rnd();let u=rnd()*TAU,y,rr,x=null,z=null;
+  if(k<.38){let ph,seg;do{u=rnd()*TAU;ph=Math.asin(rnd()*Math.sin(PH));seg=(u/RIB)%1}
+    while(TIERS.some(t=>Math.abs(ph-t)<.05)&&Math.abs(seg-.5)<.12);// dormer windows stay dark
+   rr=.6*Math.cos(ph);y=.12-.672*Math.sin(ph)}
+  else if(k<.5){u=Math.round(rnd()*16)*RIB+(rnd()-.5)*.035;const ph=rnd()*PH;rr=.618*Math.cos(ph);y=.12-.69*Math.sin(ph)}// ribs
+  else if(k<.66){let seg;do{u=rnd()*TAU;y=.18+rnd()*.24;seg=(u/RIB)%1}while(Math.abs(seg-.5)<.17&&y>.22&&y<.37);rr=.6}// drum + windows
+  else if(k<.75){u=(Math.floor(rnd()*16)+(rnd()<.5?.13:-.13))*RIB+(rnd()-.5)*.025;y=.18+rnd()*.24;rr=.645}// paired columns
+  else if(k<.85){const g=[[.18,.67],[.42,.665],[.125,.625],[.47,.74],[.5,.74]][rnd()*5|0];y=g[0]+(rnd()-.5)*.014;rr=g[1]+(rnd()-.5)*.01}// cornices, attic, base
+  else{const q=rnd();
+   if(q<.42){y=-.52-rnd()*.16;rr=.11;if(rnd()<.5){u=Math.floor(rnd()*8)*TAU/8;rr=.125}}// lantern + 8 columns
+   else if(q<.66){const p=Math.asin(rnd());rr=.125*Math.cos(p);y=-.68-.1*Math.sin(p)}// lantern cupola
+   else if(q<.74){rr=.14;y=-.68+(rnd()-.5)*.01}
+   else if(q<.84){const v=Math.acos(2*rnd()-1);rr=.035*Math.sin(v);y=-.82+.035*Math.cos(v);c[i*3]=250;c[i*3+1]=238;c[i*3+2]=205}// ball
+   else{c[i*3]=252;c[i*3+1]=242;c[i*3+2]=215;// cross
+    if(rnd()<.6){x=(rnd()-.5)*.012;z=(rnd()-.5)*.012;y=-.86-rnd()*.13}else{x=(rnd()-.5)*.09;z=(rnd()-.5)*.012;y=-.94+(rnd()-.5)*.012}}}
+  if(x===null){x=Math.cos(u)*rr;z=Math.sin(u)*rr}
+  o[i*3]=x;o[i*3+1]=y+DY;o[i*3+2]=z}
+ o.c=c;return o}
+function domeOver61(){// first screen: a smaller dome on top, the 61 beneath it
+ const d=dome(),t=fromText('61','600',.22),o=new Float32Array(N*3),c=new Uint8ClampedArray(N*3);
+ for(let i=0;i<N;i++){c.set(d.c.subarray(i*3,i*3+3),i*3);// dome points keep their colours; text points are plain brass
+  if(i<N*.55){o[i*3]=d[i*3]*.52;o[i*3+1]=d[i*3+1]*.52-.36;o[i*3+2]=d[i*3+2]*.52}
+  else{brass(c,i);o[i*3]=t[i*3]*.78;o[i*3+1]=t[i*3+1]*.78+.4;o[i*3+2]=t[i*3+2]*.7}}
+ o.c=c;return o}
+function resize(){DPR=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*DPR;cv.height=H*DPR;cx.setTransform(DPR,0,0,DPR,0,0)}
+function scrollState(){const mid=scrollY+innerHeight*.5;let i=0;for(let k=0;k<secs.length;k++)if(secs[k].offsetTop<=mid)i=k;
+ const s=secs[i],n=secs[i+1];let f=0;if(n){const a=n.offsetTop-innerHeight*.45,b=n.offsetTop;f=Math.min(1,Math.max(0,(mid-a)/(b-a)))}
+ dotsA.forEach((d,k)=>d.classList.toggle('on',k===i));navA.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+secs[i].id));
+ top_.classList.toggle('solid',scrollY>40);return{i,f}}
+let mx=0,my=0;const t0=performance.now();
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+const ease=x=>x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;
+function frame(now){const t=(now-t0)/1000,{i,f}=scrollState(),A=S[i],B=S[Math.min(i+1,S.length-1)];
+ const burst=Math.sin(Math.PI*f)*.55,mob=W<820;
+ // long sections (gallery, menu): the object sits beside the heading at full strength and scrolls away with it,
+ // so the photos and the menu below stay clean; short sections keep it fixed in place
+ const pos=k=>{const long=secs[k].offsetHeight>innerHeight*1.3;
+  if(long){const top=secs[k].offsetTop-scrollY;return mob?[W*.5,Math.max(-H*.3,top+H*.24),Math.min(W*.44,H*.3)]:[W*.76,Math.max(-H*.35,top+H*.35),Math.min(W*.22,H*.34)]}
+  return mob?[W*.5,H*.25,Math.min(W*.44,H*.3)]:[W*.68,H*.5,Math.min(W*.3,H*.5)]};
+ const P0=pos(i),P1=pos(Math.min(i+1,secs.length-1)),ef=ease(f),fade=1;
+ const cxp=P0[0]+(P1[0]-P0[0])*ef,cyp=P0[1]+(P1[1]-P0[1])*ef,scale=P0[2]+(P1[2]-P0[2])*ef;
+ const spin=SPIN[i]+(SPIN[Math.min(i+1,4)]-SPIN[i])*ease(f);
+ const sway=Math.sin(t*.45)*.42+mx*.6,full=t*.22+(scrollY/innerHeight)*.5;
+ const rotY=RM?.3:(sway*(1-spin)+full*spin),rotX=RM?-.12:(-.12+my*.35+Math.sin(t*.4)*.04);
+ const cy=Math.cos(rotY),sy=Math.sin(rotY),cr=Math.cos(rotX),sr=Math.sin(rotX);
+ cx.clearRect(0,0,W,H);cx.globalCompositeOperation='source-over';const LQ=[];
+ for(let n=0;n<N;n++){const o=n*3,r=R[n],lf=ease(Math.min(1,Math.max(0,f*1.35-r*.35)));
+  let x=A[o]+(B[o]-A[o])*lf,y=A[o+1]+(B[o+1]-A[o+1])*lf,z=A[o+2]+(B[o+2]-A[o+2])*lf;
+  if(burst>0){const a=r*6.283+t*.3;x+=Math.cos(a)*burst*(.3+r*.5);y+=Math.sin(a*1.7)*burst*(.25+r*.4);z+=Math.sin(a)*burst*.6}
+  if(!RM){x+=Math.sin(t*.9+r*20)*.004;y+=Math.cos(t*.7+r*30)*.004;
+   const fw=(A.fl?A.fl[n]*(1-lf):0)+(B.fl?B.fl[n]*lf:0);if(fw>0)y+=(((t*.06+r*7)%1)-.5)*.07*fw}// stout settling
+  const X=x*cy-z*sy,Z1=x*sy+z*cy,Y=y*cr-Z1*sr,Z=y*sr+Z1*cr,per=2.6/(2.6+Z);
+  const px=cxp+X*scale*per,py=cyp+Y*scale*per,depth=Math.min(1,Math.max(0,(1-Z)*.5+.15)),s=(mob?1.9:1.8)*per*(.6+r*.6);
+  const ca=A.c,cb=B.c,r0=ca?ca[o]:212+r*40,g0=ca?ca[o+1]:170+r*35,b0=ca?ca[o+2]:92+r*40,r1=cb?cb[o]:212+r*40,g1=cb?cb[o+1]:170+r*35,b1=cb?cb[o+2]:92+r*40;
+  const dw=(A.dk?A.dk[n]*(1-lf):0)+(B.dk?B.dk[n]*lf:0);
+  if(dw>.5){cx.fillStyle=`rgba(14,3,5,${(.7+depth*.25)*dw*fade})`;const d2=s*3;cx.fillRect(px-d2/2,py-d2/2,d2,d2)}
+  const hw=1+((A.hd?A.hd[n]*(1-lf):0)+(B.hd?B.hd[n]*lf:0))*.7,sz=s*hw;
+  let al=(.18+depth*.55)*fade;const gw=(A.gf?A.gf[n]*(1-lf):0)+(B.gf?B.gf[n]*lf:0);
+  if(gw>0&&!RM){const ph=A.gf&&A.gf[n]?A.gp[n]:B.gp[n];al*=1-gw+gw*(.5+.9*Math.max(0,Math.sin(TAU*(ph-t*.3))))}// spill catches the light as it runs
+  if(dw<.5||r<.12)LQ.push(px-sz/2,py-sz/2,sz,`rgba(${r0+(r1-r0)*lf|0},${g0+(g1-g0)*lf|0},${b0+(b1-b0)*lf|0},${Math.min(1,al)})`)}
+ cx.globalCompositeOperation='lighter';for(let q=0;q<LQ.length;q+=4){cx.fillStyle=LQ[q+3];cx.fillRect(LQ[q],LQ[q+1],LQ[q+2],LQ[q+2])}
+ cx.globalCompositeOperation='source-over';if(!RM)requestAnimationFrame(frame)}
+(async()=>{try{await Promise.all([document.fonts.load('600 200px Cormorant'),document.fonts.load('500 200px Cormorant')])}catch(_){}
+ S=[domeOver61(),pint(),fromText('VII','500',.2),fromText('21:00','500',.18),dome()];
+ resize();addEventListener('resize',()=>{resize();if(RM)requestAnimationFrame(frame)});
+ if(RM)addEventListener('scroll',()=>requestAnimationFrame(frame),{passive:true});requestAnimationFrame(frame)})();
+
+// reveal on scroll: a plain position check (works even where IntersectionObserver is throttled)
+const reveal=()=>document.querySelectorAll('.rv:not(.in)').forEach(e=>{const r=e.getBoundingClientRect();if(r.top<innerHeight*.94&&r.bottom>0)e.classList.add('in')});
+addEventListener('scroll',reveal,{passive:true});addEventListener('resize',reveal);reveal();setTimeout(reveal,300);
+setL(L);
+</script>
+</body>
+</html>
