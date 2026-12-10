@@ -1133,7 +1133,7 @@ const lvCall = o => fetch(LVAPI, {method:'POST', headers:{'Content-Type':'text/p
 const lvTab = label => LV.d ? (LV.d.tables.find(x => String(x.label) === String(label)) || null) : null;
 function lvBeep(){ try { const ac = window.__lvac = window.__lvac || new (window.AudioContext || window.webkitAudioContext)(); [880, 1175].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.25, ac.currentTime + i * .18); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + i * .18 + .3); o.start(ac.currentTime + i * .18); o.stop(ac.currentTime + i * .18 + .32); }); } catch(x) {} }
 function lvLoad(){
-  if (!LV.sk || LV.busy || document.hidden) return; lvMenu(); LV.busy = true; const old = JSON.stringify(LV.d && [LV.d.tables, LV.d.event]);
+  if (!LV.sk || LV.busy || document.hidden) return; lvPushStu(); lvMenu(); LV.busy = true; const old = JSON.stringify(LV.d && [LV.d.tables, LV.d.event]);
   lvCall({action:'s_live'}).then(j => {
     const fresh = []; j.tables.forEach(tb => tb.lines.forEach(l => { if (l.status === 'new' && !LV.known[l.id]) fresh.push(tb.label); LV.known[l.id] = 1; }));
     j.tables.forEach(tb => { if (tb.bill && !LV.known['b' + tb.table + tb.bill]) { LV.known['b' + tb.table + tb.bill] = 1; if (!LV.first) fresh.push(tb.label); } });
@@ -1162,6 +1162,10 @@ function lvSrvQr(){
   const draw = () => { const el = document.getElementById('srvqr'); if (!el) return; const q = qrcode(0, 'M'); q.addData(lvSrvUrl()); q.make(); el.innerHTML = q.createSvgTag({cellSize:6, margin:0, scalable:true}); };
   if (window.qrcode) return draw();
   const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js'; s.integrity = 'sha384-mZT2gIty7ZDdOGkxfP6joZcYdMW1Jvj9dRlfpTmaJAKKXTqzygtB22k7FLe+KZC1'; s.crossOrigin = 'anonymous'; s.onload = draw; s.onerror = () => toast(t('vSrvNoQr')); document.head.appendChild(s);
+}
+function lvPushStu(){   // shares tonight's student names (+ school only) with the server screen whenever the list changes
+  if (!LV.sk || !window.__Vok || LV.sp) return; const list = (VS().students || []).map(s => ({n: s.name, s: s.school})), sig = JSON.stringify(list);
+  if (sig === LV.sig) return; LV.sp = true; lvCall({action:'s_students', list: list}).then(() => { LV.sig = sig; }).catch(() => {}).finally(() => { LV.sp = false; });
 }
 function lvName(id){ const M = LV.menu && LV.menu[String(id)]; if (M) return M[LANG] || M.en || M.it || String(id); return String(id).replace(/-/g, ' '); }
 function lvMenu(){ if (LV.menu || LV.mbusy) return; LV.mbusy = true; lvCall({action:'menu'}).then(j => { const m = {}; ((j.menu && j.menu.cats) || []).forEach(c => c.items.forEach(i => m[i.id] = i.n)); LV.menu = m; if (LV.d && D.mode === 'venue' && window.D61 && sheet.classList.contains('on') && sheet.dataset.lv) lvSheet(sheet.dataset.lv); }).catch(() => {}).finally(() => { LV.mbusy = false; }); }
