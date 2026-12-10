@@ -1,0 +1,284 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>Dome 61 – Camerieri</title><style id="bc"></style>
+<style>
+:root{--wine:#4a1c24;--deep:#2a0f15;--brass:#d4af61;--line:rgba(74,28,36,.14)}
+header{background:var(--wine);color:#f6eee3;padding:12px 14px;position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;flex-wrap:wrap}header b{font:600 19px Georgia,serif;margin-right:auto}
+.wrap{max-width:640px;margin:0 auto;padding:12px 14px 110px}
+h2{font:600 20px Georgia,serif;color:var(--wine);margin:18px 0 8px}
+.c{background:#fff;border-radius:14px;padding:12px 14px;margin-bottom:10px;border-left:7px solid var(--brass);box-shadow:0 2px 10px rgba(42,15,21,.08)}.c.bill{border-left-color:#c0392b}.c.chk{border-left-color:#2b6cb0}
+.c h3{display:flex;justify-content:space-between;gap:8px;font:700 21px Georgia,serif;color:var(--wine)}.c h3 small{font:600 13px system-ui;color:#7a6468;align-self:center}
+.ln{display:flex;align-items:center;gap:8px;border-top:1px solid var(--line);padding:9px 0 3px;margin-top:6px}.ln .n{flex:1;min-width:0;font-size:17px}.ln small{display:block;font-size:13px;color:#7a6468}
+.b{padding:10px 13px;font-weight:700;font-size:14px;background:#e9dccb;color:var(--wine);border-radius:10px}.b.ok{background:#1e6b38;color:#fff}.b.x{background:#f6dcdc;color:#9a2222}.b.pri{background:var(--wine);color:#f6eee3}.b.big{width:100%;padding:15px;font-size:16px;margin-top:10px}
+.fab{position:fixed;left:14px;right:14px;bottom:14px;max-width:612px;margin:0 auto}.fab .b{box-shadow:0 8px 24px rgba(42,15,21,.35)}
+.c h3 .b{font:700 14px system-ui}.mute{color:#7a6468;font-size:14px}.center{text-align:center;padding:30px 16px}
+.sheet{position:fixed;inset:0;background:rgba(42,15,21,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}.sheet>div{background:#f6eee3;border-radius:18px 18px 0 0;padding:18px;width:100%;max-width:640px;max-height:92vh;overflow:auto}
+input.tx,select.tx{width:100%;padding:12px;border:1.5px solid #cdb9a3;border-radius:10px;font:inherit;background:#fff;margin-top:6px}label{display:block;font-weight:700;margin-top:10px}label.ck{display:flex;gap:10px;align-items:center}
+.mi{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}.mi span{flex:1}.mi b.q{min-width:20px;text-align:center}
+.ban{background:var(--brass);color:var(--deep);padding:13px 15px;border-radius:12px;margin-bottom:10px;font-weight:800;display:flex;justify-content:space-between;gap:10px}
+</style></head><body>
+<script>window.D61_MENU = {"venue": "Dome 61", "cover": 1.5, "currency": "EUR", "cats": [{"id": "fried", "g": "food", "name": {"en": "Fried", "it": "Fritti", "es": "Fritos"}, "items": [{"id": "tris-bruschette", "n": {"en": "Tris Bruschette", "it": "Tris di Bruschette", "es": "Tris di Bruschette"}, "d": {"en": "artichoke cream, tomato, olive cream", "it": "crema di carciofi, pomodoro, crema di olive", "es": "crema de alcachofa, tomate, crema de aceitunas"}, "p": 6, "sp": 4.8, "img": null}, {"id": "french-fries", "n": {"en": "French Fries", "it": "Patatine fritte", "es": "Patatas fritas"}, "d": {"en": "", "it": "", "es": ""}, "p": 6, "sp": 4.8, "img": "fries"}, {"id": "olive-ascolane", "n": {"en": "Olive Ascolane", "it": "Olive Ascolane", "es": "Olive Ascolane"}, "d": {"en": "Breaded olives stuffed with meat", "it": "olive ripiene di carne, impanate e fritte", "es": "Aceitunas rellenas de carne, empanadas y fritas"}, "p": 6, "sp": 4.8, "img": "olive"}, {"id": "fiori-di-zucca", "n": {"en": "Fiori di Zucca", "it": "Fiori di Zucca", "es": "Fiori di Zucca"}, "d": {"en": "courgette flowers, mozzarella, anchovies", "it": "fiori di zucca, mozzarella, acciughe", "es": "flores de calabacín, mozzarella, anchoas"}, "p": 6, "sp": 4.8, "img": "fiori"}, {"id": "onion-rings", "n": {"en": "Onion Rings", "it": "Anelli di cipolla", "es": "Aros de cebolla"}, "d": {"en": "", "it": "", "es": ""}, "p": 6, "sp": 4.8, "img": "onion"}, {"id": "fried-artichokes", "n": {"en": "Fried Artichokes", "it": "Carciofi fritti", "es": "Alcachofas fritas"}, "d": {"en": "", "it": "", "es": ""}, "p": 6, "sp": 4.8, "img": null}, {"id": "cod-fillet", "n": {"en": "Cod Fillet", "it": "Filetto di baccalà", "es": "Filete de bacalao"}, "d": {"en": "", "it": "", "es": ""}, "p": 6, "sp": 4.8, "img": null}, {"id": "mixed-fries", "n": {"en": "Mixed Fries", "it": "Fritto misto", "es": "Fritura mixta"}, "d": {"en": "to share", "it": "da dividere", "es": "para compartir"}, "p": 10, "sp": 8.0, "img": null}]}, {"id": "roman-pizza-pinsa", "g": "food", "name": {"en": "Roman pizza & pinsa", "it": "Pizza romana e pinsa", "es": "Pizza romana y pinsa"}, "items": [{"id": "white-pizza-slice-mortadella", "n": {"en": "White pizza slice, Mortadella", "it": "Pizza bianca farcita, Mortadella", "es": "Pizza blanca, mortadela"}, "d": {"en": "Slice of white pizza filled with mortadella", "it": "Trancio di pizza bianca farcita con mortadella", "es": "Porción de pizza blanca rellena de mortadela"}, "p": 8, "sp": 6.4, "img": "pizza-mortadella"}, {"id": "white-pizza-slice-porchetta", "n": {"en": "White pizza slice, Porchetta", "it": "Pizza bianca farcita, Porchetta", "es": "Pizza blanca, porchetta"}, "d": {"en": "Slice of white pizza filled with porchetta", "it": "Trancio di pizza bianca farcita con porchetta", "es": "Porción de pizza blanca rellena de porchetta"}, "p": 8, "sp": 6.4, "img": "pizza-porchetta"}, {"id": "pinsa-romana", "n": {"en": "Pinsa Romana", "it": "Pinsa Romana", "es": "Pinsa Romana"}, "d": {"en": "Traditional Roman speciality, much larger than a slice.", "it": "Specialità tradizionale romana, molto più grande di un trancio.", "es": "Traditional Roman speciality, much larger than a slice."}, "p": 12, "sp": 10, "img": null}]}, {"id": "the-seven-kings-of-rome-panini", "g": "food", "name": {"en": "The Seven Kings of Rome", "it": "I Sette Re di Roma", "es": "Los Siete Reyes de Roma (bocadillos)"}, "items": [{"id": "romolo", "n": {"en": "Romolo", "it": "Romolo", "es": "Romolo"}, "d": {"en": "Porchetta, chili cream, caramelized onion", "it": "Porchetta, crema di peperoncino, cipolla caramellata", "es": "Porchetta, crema de guindilla, cebolla caramelizada"}, "p": 10, "sp": 8.0, "img": null}, {"id": "numa-pompilio", "n": {"en": "Numa Pompilio", "it": "Numa Pompilio", "es": "Numa Pompilio"}, "d": {"en": "Burrata, grilled vegetables, sun-dried tomatoes, basil", "it": "Burrata, verdure grigliate, pomodori secchi, basilico", "es": "Burrata, verduras a la parrilla, tomates secos, albahaca"}, "p": 10, "sp": 8.0, "img": null}, {"id": "tullo-ostilio", "n": {"en": "Tullo Ostilio", "it": "Tullo Ostilio", "es": "Tullo Ostilio"}, "d": {"en": "Salami, smoked provola, grilled eggplant", "it": "Salame, provola affumicata, melanzane grigliate", "es": "Salami, provola ahumada, berenjena a la parrilla"}, "p": 10, "sp": 8.0, "img": null}, {"id": "anco-marzio", "n": {"en": "Anco Marzio", "it": "Anco Marzio", "es": "Anco Marzio"}, "d": {"en": "Prosciutto crudo, stracciatella, artichoke cream", "it": "Prosciutto crudo, stracciatella, crema di carciofi", "es": "Jamón curado, stracciatella, crema de alcachofa"}, "p": 11, "sp": 8.8, "img": null}, {"id": "servio-tullio", "n": {"en": "Servio Tullio", "it": "Servio Tullio", "es": "Servio Tullio"}, "d": {"en": "Bresaola, rocket, Grana Padano flakes, lemon oil", "it": "Bresaola, rucola, scaglie di Grana Padano, olio al limone", "es": "Bresaola, rúcula, lascas de Grana Padano, aceite de limón"}, "p": 11, "sp": 8.8, "img": null}, {"id": "tarquino-prisco", "n": {"en": "Tarquino Prisco", "it": "Tarquinio Prisco", "es": "Tarquinio Prisco"}, "d": {"en": "Cinta senese pork loin, Pecorino flakes, bell pepper cream", "it": "Lonza di cinta senese, scaglie di pecorino, crema di peperoni", "es": "Lomo de cerdo cinta senese, lascas de pecorino, crema de pimiento"}, "p": 12, "sp": 9.6, "img": null}, {"id": "tarquinio-il-superbo", "n": {"en": "Tarquinio il Superbo", "it": "Tarquinio il Superbo", "es": "Tarquinio il Superbo"}, "d": {"en": "Roast beef and Guinness mustard", "it": "Roast beef e senape alla Guinness", "es": "Roast beef y mostaza con Guinness"}, "p": 12, "sp": 9.6, "img": null}]}, {"id": "beer", "g": "drinks", "name": {"en": "Beer", "it": "Birra", "es": "Cerveza"}, "items": [{"id": "stella-artois", "n": {"en": "Stella Artois", "it": "Stella Artois", "es": "Stella Artois"}, "d": {"en": "Premier lager · 5.0% · 20 cl", "it": "Premier lager · 5,0% · 20 cl", "es": "Premier lager · 5,0% · 20 cl"}, "p": 4.0, "sp": 3.0, "img": "stella"}, {"id": "peroni-gran-riserva", "n": {"en": "Peroni Gran Riserva", "it": "Peroni Gran Riserva", "es": "Peroni Gran Riserva"}, "d": {"en": "Pure malt lager · 6.6% · 20 cl", "it": "Lager pure malt · 6,6% · 20 cl", "es": "Lager de malta pura · 6,6% · 20 cl"}, "p": 4.5, "sp": 3.5, "img": "peroni"}, {"id": "franziskaner-weiss", "n": {"en": "Franziskaner Weiss", "it": "Franziskaner Weiss", "es": "Franziskaner Weiss"}, "d": {"en": "Unfiltered wheat beer · 5.0% · 30 cl", "it": "Birra di frumento non filtrata · 5,0% · 30 cl", "es": "Cerveza de trigo sin filtrar · 5,0% · 30 cl"}, "p": 5.0, "sp": 4.0, "img": "weiss"}, {"id": "guinness", "n": {"en": "Guinness", "it": "Guinness", "es": "Guinness"}, "d": {"en": "Irish stout · 4.2% · 28 cl", "it": "Stout irlandese · 4,2% · 28 cl", "es": "Stout irlandesa · 4,2% · 28 cl"}, "p": 5.0, "sp": 4.0, "img": "guinness"}]}, {"id": "shots", "g": "drinks", "name": {"en": "Shots", "it": "Shot", "es": "Chupitos"}, "items": [{"id": "house-shot", "n": {"en": "House shot", "it": "Shot della casa", "es": "Chupito de la casa"}, "d": {"en": "", "it": "", "es": ""}, "p": 3.0, "sp": 2.0, "img": null}]}, {"id": "wine-by-the-glass-20-off-glasses-only-not-bottles", "g": "drinks", "name": {"en": "Wine by the glass", "it": "Vino al calice", "es": "Vino por copa"}, "items": [{"id": "frascati-doc-san-marco", "n": {"en": "Frascati DOC San Marco", "it": "Frascati DOC San Marco", "es": "Frascati DOC San Marco"}, "d": {"en": "White, Lazio. Dry, fresh and well-balanced", "it": "Bianco del Lazio. Secco, fresco ed equilibrato", "es": "Blanco del Lacio. Seco, fresco y equilibrado"}, "p": 5, "sp": 4.0, "img": null}, {"id": "cenasese-san-marco", "n": {"en": "Cenasese San Marco", "it": "Cenasese San Marco", "es": "Cenasese San Marco"}, "d": {"en": "Red, Lazio. Full-bodied, soft", "it": "Rosso del Lazio. Corposo e morbido", "es": "Tinto del Lacio. Con cuerpo y suave"}, "p": 5, "sp": 4.0, "img": null}]}, {"id": "student-cocktails-6", "g": "drinks", "name": {"en": "Cocktails", "it": "Cocktail", "es": "Cócteles"}, "items": [{"id": "aperol-spritz", "n": {"en": "Aperol Spritz", "it": "Aperol Spritz", "es": "Aperol Spritz"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6, "img": null}, {"id": "campari-spritz", "n": {"en": "Campari Spritz", "it": "Campari Spritz", "es": "Campari Spritz"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6, "img": null}, {"id": "hugo-spritz", "n": {"en": "Hugo Spritz", "it": "Hugo Spritz", "es": "Hugo Spritz"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6, "img": null}, {"id": "gin-tonic", "n": {"en": "Gin & Tonic", "it": "Gin & Tonic", "es": "Gin & Tonic"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6, "img": null}, {"id": "gin-lemon", "n": {"en": "Gin Lemon", "it": "Gin Lemon", "es": "Gin Lemon"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6, "img": null}, {"id": "vodka-lemon", "n": {"en": "Vodka Lemon", "it": "Vodka Lemon", "es": "Vodka Lemon"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6, "img": null}, {"id": "vodka-tonic", "n": {"en": "Vodka Tonic", "it": "Vodka Tonic", "es": "Vodka Tonic"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6, "img": null}, {"id": "cuba-libre", "n": {"en": "Cuba Libre", "it": "Cuba Libre", "es": "Cuba Libre"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6, "img": null}, {"id": "mojito", "n": {"en": "Mojito", "it": "Mojito", "es": "Mojito"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6, "img": null}]}, {"id": "other-cocktails", "g": "drinks", "name": {"en": "Other cocktails", "it": "Altri cocktail", "es": "Otros cócteles"}, "items": [{"id": "americano", "n": {"en": "Americano", "it": "Americano", "es": "Americano"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6.4, "img": null}, {"id": "negroni", "n": {"en": "Negroni", "it": "Negroni", "es": "Negroni"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6.4, "img": null}, {"id": "negroni-sbagliato", "n": {"en": "Negroni Sbagliato", "it": "Negroni Sbagliato", "es": "Negroni Sbagliato"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6.4, "img": null}, {"id": "negroski", "n": {"en": "Negroski", "it": "Negroski", "es": "Negroski"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6.4, "img": null}, {"id": "boulevardier", "n": {"en": "Boulevardier", "it": "Boulevardier", "es": "Boulevardier"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6.4, "img": null}, {"id": "london-mule", "n": {"en": "London Mule", "it": "London Mule", "es": "London Mule"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6.4, "img": null}, {"id": "moscow-mule", "n": {"en": "Moscow Mule", "it": "Moscow Mule", "es": "Moscow Mule"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6.4, "img": null}, {"id": "jack-cola", "n": {"en": "Jack Cola", "it": "Jack Cola", "es": "Jack Cola"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6.4, "img": null}, {"id": "jagerbomb", "n": {"en": "Jagerbomb", "it": "Jagerbomb", "es": "Jagerbomb"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6.4, "img": null}, {"id": "tequila-sunrise", "n": {"en": "Tequila Sunrise", "it": "Tequila Sunrise", "es": "Tequila Sunrise"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6.4, "img": null}, {"id": "vodka-redbull", "n": {"en": "Vodka Redbull", "it": "Vodka Redbull", "es": "Vodka Redbull"}, "d": {"en": "", "it": "", "es": ""}, "p": 8, "sp": 6.4, "img": null}]}, {"id": "long-drinks", "g": "drinks", "name": {"en": "Long drinks", "it": "Long drink", "es": "Long drinks"}, "items": [{"id": "japanese-ice-tea", "n": {"en": "Japanese Ice Tea", "it": "Japanese Ice Tea", "es": "Japanese Ice Tea"}, "d": {"en": "", "it": "", "es": ""}, "p": 10, "sp": 8.0, "img": null}, {"id": "long-island-iced-tea", "n": {"en": "Long Island Iced Tea", "it": "Long Island Iced Tea", "es": "Long Island Iced Tea"}, "d": {"en": "", "it": "", "es": ""}, "p": 10, "sp": 8.0, "img": null}, {"id": "miami-ice-tea", "n": {"en": "Miami Ice Tea", "it": "Miami Ice Tea", "es": "Miami Ice Tea"}, "d": {"en": "", "it": "", "es": ""}, "p": 10, "sp": 8.0, "img": null}, {"id": "margarita", "n": {"en": "Margarita", "it": "Margarita", "es": "Margarita"}, "d": {"en": "", "it": "", "es": ""}, "p": 10, "sp": 8.0, "img": null}]}, {"id": "signature-drinks-not-in-the-offer", "g": "drinks", "name": {"en": "Signature drinks", "it": "Drink firmati", "es": "Cócteles de autor"}, "items": [{"id": "habemus-spicy", "n": {"en": "Habemus Spicy", "it": "Habemus Spicy", "es": "Habemus Spicy"}, "d": {"en": "Mezcal, ancho reyes rosso, lime, spicy mango syrup, tabasco", "it": "Mezcal, ancho reyes rosso, lime, sciroppo di mango piccante, tabasco", "es": "Mezcal, ancho reyes rosso, lima, sirope de mango picante, tabasco"}, "p": 12, "sp": 12, "img": null}, {"id": "holy-spirit", "n": {"en": "Holy Spirit", "it": "Holy Spirit", "es": "Holy Spirit"}, "d": {"en": "Vodka, blue curaçao, lime, green apple, cranberry", "it": "Vodka, blue curaçao, lime, mela verde, mirtillo rosso", "es": "Vodka, blue curaçao, lima, manzana verde, arándano rojo"}, "p": 12, "sp": 12, "img": null}, {"id": "il-vescovo", "n": {"en": "Il Vescovo", "it": "Il Vescovo", "es": "Il Vescovo"}, "d": {"en": "Rum, Passoa, lime, peach, grenadine, passion fruit", "it": "Rum, Passoa, lime, pesca, granatina, frutto della passione", "es": "Ron, Passoa, lima, melocotón, granadina, maracuyá"}, "p": 12, "sp": 12, "img": null}, {"id": "la-dolce-vita", "n": {"en": "La Dolce Vita", "it": "La Dolce Vita", "es": "La Dolce Vita"}, "d": {"en": "Bumbu, caramel toffee liqueur, lime, passion fruit, mango", "it": "Bumbu, liquore al caramello, lime, frutto della passione, mango", "es": "Bumbu, licor de caramelo, lima, maracuyá, mango"}, "p": 12, "sp": 12, "img": null}, {"id": "confession", "n": {"en": "Confession", "it": "Confession", "es": "Confession"}, "d": {"en": "Gin, Fernet Branca, lime, sugar, cedrata, shaken mint", "it": "Gin, Fernet Branca, lime, zucchero, cedrata, menta shakerata", "es": "Ginebra, Fernet Branca, lima, azúcar, cedrata, menta agitada"}, "p": 12, "sp": 12, "img": null}]}], "note": "General public menu, regular prices. Student menu comes separately."};
+</script><script>window.D61_CONFIG = { api: 'https://script.google.com/macros/s/AKfycbwY3pfYrydDIrP1mBCnEypG-eEm2u84BKN9lkG27EwZxRfslSfzyXfMSrvVnxGNnozhxQ/exec', kv: false, orderUrl: 'https://dupagequotes-prog.github.io/dome61/order/' };</script><script>/* Dome 61 table ordering – shared logic. Runs in the browser (demo, localStorage) and inside Google Apps Script (real, sheet storage).
+   store = { get(key) -> object|null, set(key, object) }.  handle(store, request, nowMs) -> result object (throws Error('code') on a refusal). */
+const D61Core = (function () {
+  const MAXQ = 20, MAXLINES = 20, MAXORDER = 300, RL_N = 12, RL_MS = 600000, MAXPEOPLE = 14;
+  const S = (v, n) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f<>]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n || 40);
+  const r2 = x => Math.round(x * 100) / 100, low = s => String(s).toLowerCase();
+  const STATUS = ['new', 'preparing', 'served'];
+  function live_(st) { const l = st.get('live') || {}; l.lines = l.lines || []; l.tabs = l.tabs || {}; l.notes = l.notes || []; l.rl = l.rl || {}; l.n = l.n || 0; return l; }
+  function menuItems_(menu) { const m = {}; ((menu && menu.cats) || []).forEach(c => c.items.forEach(i => m[i.id] = i)); return m; }
+  function table_(cfg, a, needKey) { const id = S(a.t, 12).toUpperCase(), t = (cfg.tables || {})[id]; const k = S(a.k, 20), ev = !!(t && t.ekey && k === t.ekey); if (!t || (needKey !== false && t.key !== k && !ev)) throw new Error('table'); return { id: id, t: t, ev: ev }; }
+  const eventOn_ = (cfg, now) => cfg.event === day_(now);   // Student Night switches itself off the next morning
+  function ekeys_(cfg) { let c = 0; Object.keys(cfg.tables || {}).forEach(id => { if (!cfg.tables[id].ekey) { cfg.tables[id].ekey = key_() + key_(); c++; } }); return c; }
+  function tab_(live, id) { return live.tabs[id] = live.tabs[id] || { people: [], bill: 0, billBy: '' }; }
+  function person_(tab, name) { const f = tab.people.find(p => low(p) === low(name)); if (f) return f; if (tab.people.length >= MAXPEOPLE) throw new Error('people'); tab.people.push(name); return name; }
+  function totals_(live, cfg, id, onlyName) {   // per person: items + cover charge (per person with something on the tab)
+    const by = {}; live.lines.filter(l => l.t === id && (!onlyName || low(l.for) === low(onlyName))).forEach(l => { const p = by[l.for] = by[l.for] || { name: l.for, sub: 0, cover: 0, total: 0 }; p.sub = r2(p.sub + l.p * l.q); });
+    Object.keys(by).forEach(k => { by[k].cover = r2(cfg.cover || 0); by[k].total = r2(by[k].sub + by[k].cover); });
+    const list = Object.keys(by).map(k => by[k]); return { people: list, sub: r2(list.reduce((a, p) => a + p.sub, 0)), total: r2(list.reduce((a, p) => a + p.total, 0)) };
+  }
+  const lineOut_ = l => ({ id: l.id, oid: l.oid, item: l.item, q: l.q, p: l.p, st: l.st || 0, for: l.for, by: l.by, status: l.status, ts: l.ts });
+  function view_(live, cfg, id) {
+    const tab = tab_(live, id);
+    return { ok: true, table: id, label: cfg.tables[id].label, area: cfg.tables[id].area || 'public', people: tab.people, bill: tab.bill, lines: live.lines.filter(l => l.t === id).map(lineOut_), notes: live.notes.filter(n => n.t === id).slice(-40), totals: totals_(live, cfg, id) };
+  }
+  function note_(live, n) { live.n++; n.id = 'N' + live.n; live.notes.push(n); if (live.notes.length > 300) live.notes = live.notes.slice(-300); }
+  function sku_(cfg, a) { if (!cfg.staff || S(a.sk, 40) !== cfg.staff) throw new Error('staff'); }
+  function day_(now) { return new Date(now - 6 * 3600e3).toISOString().slice(0, 10); }   // service day: 18:00–03:00 counts as one day
+  const key_ = () => { const c = 'abcdefghjkmnpqrstuvwxyz23456789'; let s = ''; for (let i = 0; i < 5; i++) s += c[Math.floor(Math.random() * c.length)]; return s; };
+
+  function handle(st, a, now) {
+    now = now || Date.now(); a = a || {}; const act = String(a.action || ''), cfg = st.get('cfg') || { tables: {}, cover: 0, staff: '' }, menu = st.get('menu') || { cats: [] };
+    if (act === 'menu') return { ok: true, menu: menu, cover: cfg.cover || 0, venue: cfg.name || 'Dome 61' };
+    const live = live_(st); let save = false, out;
+    const guest_ = T => Object.assign(view_(live, cfg, T.id), { student: T.ev && eventOn_(cfg, now) });
+    if (act.indexOf('w_') === 0) {   // waiter link: sees what to serve, never prices, totals or payments
+      if (!cfg.waiter || S(a.wk, 40) !== cfg.waiter) throw new Error('staff');
+      const as_ = o => handle(st, o, now);
+      if (act === 'w_status' || act === 'w_remove' || act === 'w_regular') { as_({ action: 's_' + act.slice(2), sk: cfg.staff, ids: a.ids, status: a.status, why: 'waiter' }); return { ok: true }; }
+      if (act === 'w_order') {
+        const id = S(a.t, 12).toUpperCase(), tb = (cfg.tables || {})[id], nm = S(a.name, 30); if (!tb) throw new Error('table'); if (!nm) throw new Error('name');
+        if (a.student && !eventOn_(cfg, now)) throw new Error('event_off');
+        as_({ action: 'order', t: id, k: a.student ? tb.ekey : tb.key, by: nm, items: (Array.isArray(a.items) ? a.items : []).map(x => ({ id: x.id, q: x.q, for: nm })) }); return { ok: true };
+      }
+      if (act === 'w_check') { const id = S(a.t, 12).toUpperCase(); if (!(cfg.tables || {})[id]) throw new Error('table'); tab_(live, id).chk = now; st.set('live', live); return { ok: true }; }
+      if (act !== 'w_live') throw new Error('unknown');
+      const list = Object.keys(cfg.tables).map(id => { const tab = tab_(live, id), ls = live.lines.filter(l => l.t === id); return { table: id, label: cfg.tables[id].label, bill: tab.bill, people: tab.people, chk: tab.chk || 0,
+        lines: ls.map(l => ({ id: l.id, item: l.item, q: l.q, for: l.for, status: l.status, ts: l.ts, sv: l.sv || 0, st: l.st || 0 })) }; });
+      return { ok: true, event: eventOn_(cfg, now), now: now, tables: list };
+    }
+    if (act === 'table') { out = guest_(table_(cfg, a)); }
+    else if (act === 'order') {
+      const T = table_(cfg, a), by = S(a.by, 30); if (!by) throw new Error('name');
+      const mi = menuItems_(menu), raw = Array.isArray(a.items) ? a.items : []; if (!raw.length) throw new Error('items'); if (raw.length > MAXLINES) throw new Error('too_many');
+      const tab = tab_(live, T.id), rl = (live.rl[T.id] || []).filter(x => now - x < RL_MS); if (rl.length >= RL_N) throw new Error('busy'); rl.push(now); live.rl[T.id] = rl;
+      const stu = T.ev && eventOn_(cfg, now), price = it => stu && it.sp != null ? it.sp : it.p;
+      let total = 0; const items = raw.map(x => { const it = mi[S(x.id, 60)]; if (!it) throw new Error('item'); if (it.off) throw new Error('unavailable'); const q = Math.floor(Number(x.q)); if (!(q >= 1 && q <= MAXQ)) throw new Error('qty'); total += price(it) * q; return { it: it, q: q, f: S(x.for, 30) || by }; });
+      if (total > MAXORDER) throw new Error('too_big');
+      const meName = person_(tab, by); live.n++; const oid = 'O' + live.n, gifts = {};
+      items.forEach(x => { const f = person_(tab, x.f); live.n++; const ln = { id: 'L' + live.n, oid: oid, t: T.id, by: meName, for: f, item: x.it.id, q: x.q, p: price(x.it), status: 'new', ts: now }; if (stu) { ln.st = 1; ln.rp = x.it.p; } live.lines.push(ln); if (low(f) !== low(meName)) (gifts[f] = gifts[f] || []).push({ id: x.it.id, q: x.q }); });
+      Object.keys(gifts).forEach(f => note_(live, { t: T.id, type: 'gift', to: f, by: meName, items: gifts[f], ts: now }));
+      tab.bill = 0; save = true; out = Object.assign(guest_(T), { oid: oid });
+    }
+    else if (act === 'bill') { const T = table_(cfg, a), tab = tab_(live, T.id); if (!live.lines.some(l => l.t === T.id)) throw new Error('empty'); tab.bill = a.off ? 0 : now; tab.billBy = a.off ? '' : S(a.by, 30); save = true; out = guest_(T); }
+    // ---------- staff ----------
+    else if (act === 's_live') {
+      sku_(cfg, a); const ids = Object.keys(cfg.tables), tabs = ids.map(id => Object.assign(view_(live, cfg, id), { notes: [] })).filter(v => v.lines.length || v.bill);
+      out = { ok: true, event: eventOn_(cfg, now), tables: tabs, all: ids.map(id => ({ id: id, label: cfg.tables[id].label, area: cfg.tables[id].area || 'public' })), n: live.n, now: now };
+    }
+    else if (act === 's_status') { sku_(cfg, a); if (STATUS.indexOf(a.status) < 0) throw new Error('status'); const ids = (a.ids || []).map(String); let c = 0; live.lines.forEach(l => { if (ids.indexOf(l.id) >= 0) { l.status = a.status; if (a.status === 'served') l.sv = now; c++; } }); save = c > 0; out = { ok: true, changed: c }; }
+    else if (act === 's_event') { sku_(cfg, a); cfg.event = a.on ? day_(now) : ''; if (ekeys_(cfg) || true) st.set('cfg', cfg); out = { ok: true, event: eventOn_(cfg, now) }; }
+    else if (act === 's_regular') {   // student card not shown: put those lines back to the regular price
+      sku_(cfg, a); const ids = (a.ids || []).map(String); let c = 0; live.lines.forEach(l => { if (l.st && ids.indexOf(l.id) >= 0) { l.p = l.rp; delete l.st; delete l.rp; c++; } }); save = c > 0; out = { ok: true, changed: c };
+    }
+    else if (act === 's_sp') { sku_(cfg, a); const mi = menuItems_(menu), sp = a.sp || {}; let c = 0; Object.keys(sp).forEach(id => { const v = Number(sp[id]); if (mi[id] && v >= 0 && v <= mi[id].p) { mi[id].sp = r2(v); c++; } }); st.set('menu', menu); out = { ok: true, changed: c }; }
+    else if (act === 's_remove') {   // waiter removes anything (whole line); the person it was for is told on their phone
+      sku_(cfg, a); const ids = (a.ids || []).map(String), gone = live.lines.filter(l => ids.indexOf(l.id) >= 0); if (!gone.length) throw new Error('nothing');
+      const g = {}; gone.forEach(l => { const k = l.t + '|' + l.for; (g[k] = g[k] || { t: l.t, to: l.for, items: [] }).items.push({ id: l.item, q: l.q }); });
+      live.lines = live.lines.filter(l => ids.indexOf(l.id) < 0); Object.keys(g).forEach(k => note_(live, { t: g[k].t, type: 'removed', to: g[k].to, items: g[k].items, ts: now }));
+      const rm = st.get('removed') || []; gone.forEach(l => rm.push({ ts: now, t: l.t, for: l.for, by: l.by, item: l.item, q: l.q, p: l.p, why: S(a.why, 60) })); st.set('removed', rm.slice(-500));
+      Object.keys(live.tabs).forEach(id => { if (!live.lines.some(l => l.t === id)) live.tabs[id] = { people: [], bill: 0, billBy: '' }; }); save = true; out = { ok: true, removed: gone.length };   // last item removed: table is free again (the 'removed' notice stays so the customer still sees it)
+    }
+    else if (act === 's_paid') {   // one person pays only their lines, or the whole table
+      sku_(cfg, a); const T = table_(cfg, a, false), nm = a.name ? S(a.name, 30) : '', mine = l => l.t === T.id && (!nm || low(l.for) === low(nm)), os = live.lines.filter(mine); if (!os.length) throw new Error('empty');
+      const tt = totals_(live, cfg, T.id, nm), day = day_(now), arch = st.get('arch:' + day) || [];
+      tt.people.forEach(p => arch.push({ ts: now, t: T.id, name: p.name, sub: p.sub, cover: p.cover, total: p.total, lines: os.filter(l => low(l.for) === low(p.name)).map(l => ({ item: l.item, q: l.q, p: l.p, by: l.by })) })); st.set('arch:' + day, arch);
+      live.lines = live.lines.filter(l => !mine(l)); const tab = tab_(live, T.id), left = live.lines.some(l => l.t === T.id);
+      if (!left) { live.tabs[T.id] = { people: [], bill: 0, billBy: '' }; live.notes = live.notes.filter(n => n.t !== T.id); }   // table reopens for new customers
+      else if (nm) tab.people = tab.people.filter(p => low(p) !== low(nm) || live.lines.some(l => l.t === T.id && low(l.for) === low(p)));
+      save = true; out = { ok: true, total: tt.total, reopened: !left };
+    }
+    else if (act === 's_tables') {
+      sku_(cfg, a); const op = String(a.op || ''), id = S(a.id, 12).toUpperCase(); cfg.tables = cfg.tables || {};
+      if (op === 'add') { if (!id) throw new Error('id'); if (cfg.tables[id]) throw new Error('exists'); cfg.tables[id] = { label: S(a.label, 20) || id, area: a.area === 'private' ? 'private' : 'public', key: key_() }; }
+      else if (op === 'remove') { if (live.lines.some(l => l.t === id)) throw new Error('busy'); delete cfg.tables[id]; }
+      else if (op === 'rekey') { if (!cfg.tables[id]) throw new Error('table'); cfg.tables[id].key = key_(); }
+      else if (op !== 'list') throw new Error('op');
+      const made = ekeys_(cfg); if (op !== 'list' || made) st.set('cfg', cfg); out = { ok: true, tables: cfg.tables };
+    }
+    else if (act === 's_key') { sku_(cfg, a); const nk = String(a.nk == null ? '' : a.nk).trim(); if (nk.length < 4 || nk.length > 40) throw new Error('key'); cfg.staff = nk; st.set('cfg', cfg); out = { ok: true }; }   // change the staff key (needs the current one)
+    else if (act === 's_wkey') { sku_(cfg, a); const nk = String(a.nk == null ? '' : a.nk).trim(); if (nk.length < 16 || nk.length > 40) throw new Error('key'); cfg.waiter = nk; st.set('cfg', cfg); out = { ok: true }; }
+    else if (act === 's_soldout') { sku_(cfg, a); const mi = menuItems_(menu), it = mi[S(a.id, 60)]; if (!it) throw new Error('item'); it.off = !!a.off; st.set('menu', menu); out = { ok: true }; }
+    else if (act === 's_report') {
+      sku_(cfg, a); const arch = st.get('arch:' + day_(now)) || [], sales = {}; let rev = 0; arch.forEach(p => { rev = r2(rev + p.total); p.lines.forEach(l => { const s = sales[l.item] = sales[l.item] || { item: l.item, q: 0, amt: 0 }; s.q += l.q; s.amt = r2(s.amt + l.p * l.q); }); });
+      out = { ok: true, day: day_(now), revenue: rev, payments: arch.length, top: Object.keys(sales).map(k => sales[k]).sort((x, y) => y.q - x.q).slice(0, 5) };
+    }
+    else throw new Error('unknown');
+    if (save) st.set('live', live);
+    return out;
+  }
+  return { handle: handle, S: S };
+})();
+</script><script>/* Shared by order.html (customers) and waiter.html (staff): languages, money, and the API (real server if config.js sets one, else a local demo store). */
+window.D61_CONFIG = window.D61_CONFIG || { api: '' };
+const T_STU = {
+ it: { stuBan: 'Serata Studenti: prezzi studenti. Mostra la tessera studente al cameriere.', wEvOff: 'Serata Studenti: SPENTA', wEvOn: 'Serata Studenti: ACCESA', wEvQ: 'Accendere la Serata Studenti? I QR della serata daranno i prezzi studenti fino a domattina.', wEvQoff: 'Spegnere la Serata Studenti?', wStu: 'STUDENTE – controlla tessera', wReg: 'Prezzo pieno', wRegQ: 'Mettere {0} a prezzo pieno?' },
+ en: { stuBan: 'Student Night: student prices. Show your student card to the waiter.', wEvOff: 'Student Night: OFF', wEvOn: 'Student Night: ON', wEvQ: 'Turn Student Night on? The event QR cards will give student prices until tomorrow morning.', wEvQoff: 'Turn Student Night off?', wStu: 'STUDENT – check card', wReg: 'Regular price', wRegQ: 'Charge {0} the regular price?' },
+ es: { stuBan: 'Noche de estudiantes: precios de estudiante. Enseña tu carné al camarero.', wEvOff: 'Noche estudiantes: APAGADA', wEvOn: 'Noche estudiantes: ENCENDIDA', wEvQ: '¿Encender la noche de estudiantes? Los QR del evento darán precios de estudiante hasta mañana.', wEvQoff: '¿Apagar la noche de estudiantes?', wStu: 'ESTUDIANTE – revisar carné', wReg: 'Precio normal', wRegQ: '¿Cobrar a {0} el precio normal?' }
+};
+const T = {
+ it: { _n: 'Italiano', table: 'Tavolo', scan: 'Scansiona il QR code sul tuo tavolo per ordinare.', who: 'Come ti chiami?', whoSub: 'Così il cameriere sa per chi sono le ordinazioni.', namePh: 'Il tuo nome', go: 'Continua',
+  tMenu: 'Menu', tTable: 'Il mio tavolo', food: 'Cibo', drinks: 'Drink', review: 'Rivedi ordine', forWho: 'Per chi è?', forMe: 'Per me', forOther: 'Per qualcun altro', pick: 'Scegli un nome', addP: 'Aggiungi persona', newName: 'Nome della persona',
+  confirm: 'Conferma ordine', sent: 'Ordine inviato! Un cameriere arriva.', more: 'Ordina ancora', st_new: 'Ricevuto', st_preparing: 'In preparazione', st_served: 'Servito', by: 'preso da {0}', forYou: 'per te',
+  gift: '{0} ha ordinato per te: {1}', removed: 'Un cameriere ha tolto dal tuo conto: {0}', dismiss: 'OK', total: 'Totale', cover: 'Coperto', itemsSub: 'Consumazioni', nothing: 'Ancora nulla ordinato.', ask: 'Chiedi il conto', asked: 'Conto richiesto. Un cameriere sta arrivando.', cancel: 'Annulla',
+  sold: 'Esaurito', add: 'Aggiungi', needFor: 'Scegli o scrivi il nome della persona.', needItems: 'Aggiungi almeno un articolo.', youAre: 'Sei', change: 'Cambia',
+  e_table: 'Questo link del tavolo non è valido. Scansiona di nuovo il QR code.', e_busy: 'Troppi ordini in poco tempo. Aspetta un momento.', e_unavailable: 'Spiacenti, questo articolo non è disponibile.', e_too_big: 'Ordine troppo grande. Chiedi al cameriere.', e_people: 'Troppe persone su questo tavolo. Chiedi al cameriere.', e_x: 'Qualcosa non ha funzionato. Riprova o chiama un cameriere.',
+  wLive: 'Live', wTables: 'Tavoli', wMenu: 'Menu', wKey: 'Chiave staff', wKeyGo: 'Entra', wNoOpen: 'Nessun tavolo aperto.', wNew: 'NUOVO', wBill: 'VUOLE PAGARE', wServe: 'Servito', wPrep: 'In preparazione', wAllServed: 'Tutto servito', wRemove: 'Togli', wRemoveQ: 'Togliere {0}? Il cliente verrà avvisato.', wPaidP: 'Ha pagato', wPaidT: 'Tavolo pagato', wPaidQ: 'Segnare come pagato {0} ({1})? Il tavolo si libera se non resta altro.',
+  wSound: 'Attiva suono avvisi', wSoundOn: 'Suono attivo', wRev: 'Incasso di oggi', wPay: 'pagamenti', wTop: 'Più venduti', wLink: 'Copia link', wAdd: 'Aggiungi tavolo', wId: 'Numero', wPrivate: 'Privato', wPublic: 'Pubblico', wOff: 'Esaurito', wOn: 'Disponibile', wNewOrder: 'Nuovo ordine', wFor: 'per', wBy: 'da', wAll: 'Tutti', wBadKey: 'Chiave errata.', wDelT: 'Elimina tavolo', wRekey: 'Nuovo codice', wReopen: 'Tavolo libero.' },
+ en: { _n: 'English', table: 'Table', scan: 'Scan the QR code on your table to order.', who: 'What is your name?', whoSub: 'So the waiter knows who the orders are for.', namePh: 'Your name', go: 'Continue',
+  tMenu: 'Menu', tTable: 'My table', food: 'Food', drinks: 'Drinks', review: 'Review order', forWho: 'Who is this for?', forMe: 'For me', forOther: 'For someone else', pick: 'Pick a name', addP: 'Add a person', newName: 'Person’s name',
+  confirm: 'Confirm order', sent: 'Order sent! A waiter is on the way.', more: 'Order more', st_new: 'Received', st_preparing: 'Being prepared', st_served: 'Served', by: 'bought by {0}', forYou: 'for you',
+  gift: '{0} ordered for you: {1}', removed: 'A waiter removed from your tab: {0}', dismiss: 'OK', total: 'Total', cover: 'Cover charge', itemsSub: 'Items', nothing: 'Nothing ordered yet.', ask: 'Ask for the bill', asked: 'Bill requested. A waiter is on the way.', cancel: 'Cancel',
+  sold: 'Sold out', add: 'Add', needFor: 'Pick or type the person’s name.', needItems: 'Add at least one item.', youAre: 'You are', change: 'Change',
+  e_table: 'This table link is not valid. Please scan the QR code again.', e_busy: 'Too many orders at once. Please wait a moment.', e_unavailable: 'Sorry, that item is not available right now.', e_too_big: 'That order is too big. Please ask a waiter.', e_people: 'Too many people on this table. Please ask a waiter.', e_x: 'Something went wrong. Try again or call a waiter.',
+  wLive: 'Live', wTables: 'Tables', wMenu: 'Menu', wKey: 'Staff key', wKeyGo: 'Enter', wNoOpen: 'No open tables.', wNew: 'NEW', wBill: 'WANTS TO PAY', wServe: 'Served', wPrep: 'Preparing', wAllServed: 'All served', wRemove: 'Remove', wRemoveQ: 'Remove {0}? The customer will be told.', wPaidP: 'Paid', wPaidT: 'Table paid', wPaidQ: 'Mark {0} as paid ({1})? The table frees up if nothing is left.',
+  wSound: 'Turn on alert sound', wSoundOn: 'Sound on', wRev: 'Today’s total', wPay: 'payments', wTop: 'Top sellers', wLink: 'Copy link', wAdd: 'Add table', wId: 'Number', wPrivate: 'Private', wPublic: 'Public', wOff: 'Sold out', wOn: 'Available', wNewOrder: 'New order', wFor: 'for', wBy: 'by', wAll: 'Everyone', wBadKey: 'Wrong key.', wDelT: 'Delete table', wRekey: 'New code', wReopen: 'Table is free.' },
+ es: { _n: 'Español', table: 'Mesa', scan: 'Escanea el código QR de tu mesa para pedir.', who: '¿Cómo te llamas?', whoSub: 'Así el camarero sabe para quién son los pedidos.', namePh: 'Tu nombre', go: 'Continuar',
+  tMenu: 'Carta', tTable: 'Mi mesa', food: 'Comida', drinks: 'Bebidas', review: 'Revisar pedido', forWho: '¿Para quién es?', forMe: 'Para mí', forOther: 'Para otra persona', pick: 'Elige un nombre', addP: 'Añadir persona', newName: 'Nombre de la persona',
+  confirm: 'Confirmar pedido', sent: '¡Pedido enviado! Un camarero va en camino.', more: 'Pedir más', st_new: 'Recibido', st_preparing: 'En preparación', st_served: 'Servido', by: 'pedido por {0}', forYou: 'para ti',
+  gift: '{0} pidió para ti: {1}', removed: 'Un camarero quitó de tu cuenta: {0}', dismiss: 'OK', total: 'Total', cover: 'Cubierto', itemsSub: 'Consumiciones', nothing: 'Aún no has pedido nada.', ask: 'Pedir la cuenta', asked: 'Cuenta solicitada. Un camarero va en camino.', cancel: 'Cancelar',
+  sold: 'Agotado', add: 'Añadir', needFor: 'Elige o escribe el nombre de la persona.', needItems: 'Añade al menos un artículo.', youAre: 'Eres', change: 'Cambiar',
+  e_table: 'Este enlace de mesa no es válido. Escanea el código QR otra vez.', e_busy: 'Demasiados pedidos a la vez. Espera un momento.', e_unavailable: 'Lo sentimos, ese artículo no está disponible ahora.', e_too_big: 'Pedido demasiado grande. Pregunta a un camarero.', e_people: 'Demasiadas personas en esta mesa. Pregunta a un camarero.', e_x: 'Algo salió mal. Inténtalo de nuevo o llama a un camarero.',
+  wLive: 'En vivo', wTables: 'Mesas', wMenu: 'Carta', wKey: 'Clave del personal', wKeyGo: 'Entrar', wNoOpen: 'No hay mesas abiertas.', wNew: 'NUEVO', wBill: 'QUIERE PAGAR', wServe: 'Servido', wPrep: 'En preparación', wAllServed: 'Todo servido', wRemove: 'Quitar', wRemoveQ: '¿Quitar {0}? Se avisará al cliente.', wPaidP: 'Ha pagado', wPaidT: 'Mesa pagada', wPaidQ: '¿Marcar {0} como pagado ({1})? La mesa se libera si no queda nada.',
+  wSound: 'Activar sonido de avisos', wSoundOn: 'Sonido activado', wRev: 'Total de hoy', wPay: 'pagos', wTop: 'Más vendidos', wLink: 'Copiar enlace', wAdd: 'Añadir mesa', wId: 'Número', wPrivate: 'Privada', wPublic: 'Pública', wOff: 'Agotado', wOn: 'Disponible', wNewOrder: 'Nuevo pedido', wFor: 'para', wBy: 'por', wAll: 'Todos', wBadKey: 'Clave incorrecta.', wDelT: 'Eliminar mesa', wRekey: 'Nuevo código', wReopen: 'Mesa libre.' }
+};
+Object.keys(T_STU).forEach(l => Object.assign(T[l], T_STU[l]));
+let LANG = (() => { const s = localStorage.getItem('d61lang'); if (T[s]) return s; const n = (navigator.language || 'en').slice(0, 2).toLowerCase(); return T[n] ? n : 'en'; })();
+const t = (k, ...a) => { let s = (T[LANG] && T[LANG][k]) || T.en[k] || k; a.forEach((v, i) => s = s.replace('{' + i + '}', v)); return s; };
+const setLang = l => { LANG = l; localStorage.setItem('d61lang', l); };
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const eur = n => '€' + Number(n || 0).toFixed(2).replace('.', ',');
+const tx = o => (o && (o[LANG] || o.en)) || '';
+const langBar = () => '<div class="langs">' + Object.keys(T).map(l => `<button class="${l === LANG ? 'on' : ''}" data-act="lang" data-v="${l}">${l.toUpperCase()}</button>`).join('') + '</div>';
+const itemName = (M, id) => { for (const c of M.cats) for (const i of c.items) if (i.id === id) return tx(i.n); return id; };
+const itemsText = (M, items) => items.map(x => x.q + '× ' + itemName(M, x.id)).join(', ');
+
+/* ---- API: remote (Apps Script) when D61_CONFIG.api is set, else a local demo store in this browser ---- */
+const localStore = { get: k => { const v = localStorage.getItem('d61:' + k); return v ? JSON.parse(v) : null; }, set: (k, v) => localStorage.setItem('d61:' + k, JSON.stringify(v)) };
+/* On the test server (http), state is shared between devices through /kv/<key> (see dev_server.py); opened as a file it stays in this browser. */
+const kvStore = { get: k => { const x = new XMLHttpRequest(); x.open('GET', 'kv/' + encodeURIComponent(k), false); x.send(); return x.status === 200 && x.responseText ? JSON.parse(x.responseText) : null; },
+  set: (k, v) => { const x = new XMLHttpRequest(); x.open('PUT', 'kv/' + encodeURIComponent(k), false); x.send(JSON.stringify(v)); } };
+const STORE = () => (window.D61_CONFIG.kv ? kvStore : localStore);
+function seedDemo(force) {
+  if (force) { if (window.D61_CONFIG.kv) { const x = new XMLHttpRequest(); x.open('POST', 'reset', false); x.send(''); } else Object.keys(localStorage).filter(k => k.indexOf('d61:') === 0).forEach(k => localStorage.removeItem(k)); }
+  if (!STORE().get('cfg')) { const tb = {}; for (let i = 1; i <= 10; i++) tb['T' + i] = { label: String(i), area: i > 8 ? 'private' : 'public', key: 'demo' + i }; STORE().set('cfg', { name: 'Dome 61', cover: window.D61_MENU.cover, staff: 'demo', tables: tb }); }
+  if (!STORE().get('menu')) STORE().set('menu', JSON.parse(JSON.stringify(window.D61_MENU)));
+}
+async function api(action, p) {
+  const body = Object.assign({ action: action }, p || {});
+  if (window.D61_CONFIG.api) {   // Google's server sometimes drops a request: everything except placing an order is quietly retried, so the guest never sees a false error
+    const tries = action === 'order' ? 1 : 3; let j;
+    for (let i = 0; i < tries; i++) {
+      try { const r = await fetch(window.D61_CONFIG.api, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(body) }); j = await r.json(); break; }
+      catch (e) { if (i === tries - 1) throw e; await new Promise(res => setTimeout(res, 600 * (i + 1))); }
+    }
+    if (!j.ok) throw new Error(j.error || 'x'); return j;
+  }
+  seedDemo(); return D61Core.handle(STORE(), body, Date.now());
+}
+const errText = e => { const m = String((e && e.message) || e); return T[LANG]['e_' + m] ? t('e_' + m) : t('e_x'); };
+const BASE_CSS = `*{box-sizing:border-box;margin:0;padding:0}body{font:16px/1.45 -apple-system,Inter,Helvetica,Arial,sans-serif;background:#f6eee3;color:#2b1a1d;-webkit-text-size-adjust:100%}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px}.langs{display:flex;gap:4px}.langs button{background:rgba(255,255,255,.14);color:#f6eee3;padding:5px 9px;font-size:12px;font-weight:700}.langs button.on{background:#d4af61;color:#2a0f15}`;
+</script>
+<div id="app"></div>
+<script>
+document.getElementById('bc').textContent = BASE_CSS;
+const C = {
+ it: { serve: 'Da servire', none: 'Niente da servire.', check: 'Passa a controllare', checked: 'Controllato', ago: 'servito {0} fa', bill: 'VUOLE IL CONTO', take: '+ Prendi un ordine', name: 'Nome della persona', stu: 'Studente (tessera controllata)', send: 'Invia ordine', nocard: 'Niente tessera', nocardQ: '{0}: nessuna tessera, mettere il prezzo normale?', newO: 'Nuovo ordine: tavolo {0}', find: 'Cerca nel menu', bad: 'Questo link camerieri non è valido.', sound: 'Attiva suono', soundOn: 'Suono attivo', stuMark: 'controlla tessera', need: 'Scrivi il nome e scegli almeno un articolo.', offline: 'Connessione persa, riprovo…', sentW: 'Ordine inviato' },
+ en: { serve: 'To serve', none: 'Nothing to serve.', check: 'Go check on them', checked: 'Checked', ago: 'served {0} ago', bill: 'WANTS THE BILL', take: '+ Take an order', name: 'Person’s name', stu: 'Student (card checked)', send: 'Send order', nocard: 'No card', nocardQ: '{0} has no student card: charge the regular price?', newO: 'New order: table {0}', find: 'Search the menu', bad: 'This waiter link is not valid.', sound: 'Turn on sound', soundOn: 'Sound on', stuMark: 'check card', need: 'Type a name and pick at least one item.', offline: 'Connection lost, retrying…', sentW: 'Order sent' },
+ es: { serve: 'Por servir', none: 'Nada que servir.', check: 'Pasa a revisar', checked: 'Revisado', ago: 'servido hace {0}', bill: 'QUIERE LA CUENTA', take: '+ Tomar un pedido', name: 'Nombre de la persona', stu: 'Estudiante (carné revisado)', send: 'Enviar pedido', nocard: 'Sin carné', nocardQ: '{0} no tiene carné: ¿cobrar el precio normal?', newO: 'Nuevo pedido: mesa {0}', find: 'Buscar en la carta', bad: 'Este enlace de camareros no es válido.', sound: 'Activar sonido', soundOn: 'Sonido activado', stuMark: 'revisar carné', need: 'Escribe un nombre y elige algo.', offline: 'Sin conexión, reintentando…', sentW: 'Pedido enviado' }
+};
+Object.keys(C).forEach(l => Object.keys(C[l]).forEach(k => T[l]['c_' + k] = C[l][k]));
+const c = (k, ...a) => t('c_' + k, ...a);
+const CHECK_MIN = 10;   // minutes after the last drink was served (or the last check) before "go check on them"
+// the waiter link carries its own key after the #, which is never sent to the web server
+let WK = (location.hash.match(/k=([a-z0-9]+)/i) || [])[1] || localStorage.getItem('d61wk') || '';
+if (WK) localStorage.setItem('d61wk', WK);
+let M = null, L = null, known = null, alertTxt = '', soundOn = false, ac = null, busy = false, bad = '', off = 0, skew = 0, sheet = null, cart = {}, pend = {};
+function beep() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); [880, 1175, 880].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.3, ac.currentTime + i * .18); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + i * .18 + .3); o.start(ac.currentTime + i * .18); o.stop(ac.currentTime + i * .18 + .32); }); } catch (e) {} try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch (e) {} }
+const mins = ts => Math.max(0, Math.round((Date.now() + skew - ts) / 60000));
+async function load() {
+  if (!WK || busy || document.hidden) return; busy = true;
+  try {
+    if (!M) M = (await api('menu')).menu;
+    const j = await api('w_live', { wk: WK }); skew = j.now - Date.now();
+    j.tables.forEach(tb => tb.lines.forEach(l => { if (pend[l.id]) l.status = pend[l.id]; }));
+    const fresh = [], seen = {};
+    j.tables.forEach(tb => { tb.lines.forEach(l => { seen[l.id] = 1; if (known && !known[l.id] && l.status === 'new') fresh.push(tb.label); }); if (tb.bill) { const k = 'b' + tb.table + tb.bill; seen[k] = 1; if (known && !known[k]) fresh.push(tb.label); } });
+    known = seen; L = j; off = 0; bad = '';
+    if (fresh.length) { alertTxt = c('newO', Array.from(new Set(fresh)).join(', ')); beep(); }
+  } catch (e) { if (String(e.message) === 'staff') { bad = c('bad'); L = null; WK = ''; localStorage.removeItem('d61wk'); } else off++; }
+  busy = false; if (!sheet) render();
+}
+function cards() {
+  const now = Date.now() + skew, serve = [], check = [];
+  L.tables.forEach(tb => { const open = tb.lines.filter(l => l.status !== 'served');
+    if (open.length || tb.bill) serve.push({ tb: tb, open: open, since: open.length ? Math.min(...open.map(l => l.ts)) : tb.bill });
+    else if (tb.lines.length) { const last = Math.max(tb.chk, ...tb.lines.map(l => l.sv)); if (now - last >= CHECK_MIN * 60000) check.push({ tb: tb, last: last }); } });
+  serve.sort((a, b) => a.since - b.since); check.sort((a, b) => a.last - b.last);
+  return `<h2>${c('serve')}${serve.length ? ' · ' + serve.length : ''}</h2>` + (serve.length ? serve.map(({ tb, open, since }) => {
+    const stuNames = Array.from(new Set(open.filter(l => l.st).map(l => l.for)));
+    return `<div class="c${tb.bill ? ' bill' : ''}"><h3><span>${t('table')} ${esc(tb.label)}</span><small>${tb.bill ? '🧾 ' + c('bill') + ' · ' : ''}${mins(since)} min</small></h3>`
+     + open.map(l => `<div class="ln"><div class="n"><b>${l.q}×</b> ${esc(itemName(M, l.item))}<small>${esc(l.for)}${l.st ? ' · 🎓 ' + c('stuMark') : ''}${l.status === 'preparing' ? ' · ' + t('st_preparing') : ''}</small></div>${l.status === 'new' ? `<button class="b" data-act="st" data-v="${l.id}" data-s="preparing" aria-label="${t('wPrep')}">⏱</button>` : ''}<button class="b ok" data-act="st" data-v="${l.id}" data-s="served">✓ ${t('wServe')}</button><button class="b x" data-act="rm" data-v="${l.id}" aria-label="${t('wRemove')}">✕</button></div>`).join('')
+     + stuNames.map(n => `<button class="b x" style="margin:8px 6px 0 0" data-act="reg" data-v="${open.filter(l => l.st && l.for === n).map(l => l.id).join(',')}" data-n="${esc(n)}">${c('nocard')}: ${esc(n)}</button>`).join('')
+     + (open.length > 1 ? `<button class="b ok big" data-act="st" data-v="${open.map(l => l.id).join(',')}" data-s="served">${t('wAllServed')}</button>` : '') + `</div>`; }).join('') : `<div class="center mute">${c('none')}</div>`)
+   + (check.length ? `<h2>${c('check')} · ${check.length}</h2>` + check.map(({ tb, last }) => `<div class="c chk"><h3><span>${t('table')} ${esc(tb.label)}</span><button class="b ok" data-act="chk" data-v="${tb.table}">${c('checked')}</button></h3><div class="mute">${esc(tb.people.join(', '))} · ${c('ago', mins(last) + ' min')}</div></div>`).join('') : '');
+}
+function sheetView() {
+  if (sheet.q) return `<div class="sheet"><div><p style="font-size:18px">${esc(sheet.q)}</p><button class="b ok big" data-act="yes">OK</button><button class="b big" data-act="close">${t('cancel')}</button></div></div>`;
+  return `<div class="sheet"><div><h2 style="margin-top:0">${c('take')}</h2><label for="ot">${t('table')}</label><select class="tx" id="ot">${L.tables.map(x => `<option value="${x.table}">${esc(x.label)}</option>`).join('')}</select>
+   <label for="on">${c('name')}</label><input class="tx" id="on" maxlength="30" autocomplete="off">${L.event ? `<label class="ck"><input type="checkbox" id="os"> 🎓 ${c('stu')}</label>` : ''}
+   <input class="tx" id="of" type="search" placeholder="${c('find')}">
+   <div>${M.cats.map(k => k.items.filter(i => !i.off).map(i => `<div class="mi" data-nm="${esc((tx(i.n) + ' ' + tx(k.name)).toLowerCase())}"><span>${esc(tx(i.n))}</span><button class="b" data-act="dec" data-v="${i.id}">−</button><b class="q" id="q-${i.id}">${cart[i.id] || 0}</b><button class="b pri" data-act="inc" data-v="${i.id}">+</button></div>`).join('')).join('')}</div>
+   <div style="position:sticky;bottom:-18px;background:#f6eee3;padding-bottom:12px"><button class="b ok big" data-act="send">${c('send')}</button><button class="b big" data-act="close">${t('cancel')}</button></div></div></div>`;
+}
+function render() {
+  const app = document.getElementById('app'), y = scrollY;
+  if (!WK) { app.innerHTML = `<div class="center">${esc(bad || c('bad'))}</div>`; return; }
+  if (!L || !M) { app.innerHTML = `<div class="center mute">${off ? c('offline') : '…'}</div>`; return; }
+  app.innerHTML = `<header><b>DOME 61${L.event ? ' · 🎓' : ''}</b><button class="b ${soundOn ? 'ok' : ''}" data-act="snd">🔔 ${soundOn ? c('soundOn') : c('sound')}</button>${langBar()}</header><div class="wrap">${off > 1 ? `<div class="ban">${c('offline')}</div>` : ''}${alertTxt ? `<div class="ban" data-act="ban"><span>🔔 ${esc(alertTxt)}</span><span>✕</span></div>` : ''}${cards()}</div>
+   <div class="fab"><button class="b pri big" data-act="new">${c('take')}</button></div>` + (sheet ? sheetView() : '');
+  scrollTo(0, y);
+}
+const run = async (action, p) => { try { await api(action, Object.assign({ wk: WK }, p)); return true; } catch (e) { alert(String(e.message) === 'event_off' ? t('wEvOff') : errText(e)); return false; } };
+const after = async () => { while (busy) await new Promise(r => setTimeout(r, 200)); await load(); };
+document.addEventListener('input', ev => { if (ev.target.id === 'of') { const q = ev.target.value.trim().toLowerCase(); document.querySelectorAll('.mi').forEach(r => r.style.display = !q || r.dataset.nm.indexOf(q) >= 0 ? 'flex' : 'none'); } });
+document.addEventListener('click', async ev => {
+  const el = ev.target.closest('[data-act]'); if (!el) return; const a = el.dataset.act, v = el.dataset.v;
+  if (a === 'lang') { setLang(el.dataset.v); render(); }
+  else if (a === 'snd') { soundOn = true; beep(); render(); }
+  else if (a === 'ban') { alertTxt = ''; render(); }
+  else if (a === 'st') { const ids = v.split(','), s = el.dataset.s; ids.forEach(i => pend[i] = s); L.tables.forEach(tb => tb.lines.forEach(l => { if (pend[l.id]) { l.status = s; if (s === 'served') l.sv = Date.now() + skew; } })); render();   // shows at once, saves behind
+    await run('w_status', { ids: ids, status: s }); await after(); ids.forEach(i => delete pend[i]); }
+  else if (a === 'chk') { const tb = L.tables.find(x => x.table === v); tb.chk = Date.now() + skew; render(); await run('w_check', { t: v }); await after(); }
+  else if (a === 'rm') { const l = L.tables.flatMap(x => x.lines).find(x => x.id === v); sheet = { q: t('wRemoveQ', l.q + '× ' + itemName(M, l.item)), go: () => run('w_remove', { ids: [v] }) }; render(); }
+  else if (a === 'reg') { sheet = { q: c('nocardQ', el.dataset.n), go: () => run('w_regular', { ids: v.split(',') }) }; render(); }
+  else if (a === 'yes') { const g = sheet.go; sheet = null; render(); await g(); await after(); }
+  else if (a === 'new') { cart = {}; sheet = {}; render(); }
+  else if (a === 'close') { sheet = null; render(); }
+  else if (a === 'inc' || a === 'dec') { cart[v] = Math.max(0, Math.min(20, (cart[v] || 0) + (a === 'inc' ? 1 : -1))); document.getElementById('q-' + v).textContent = cart[v]; }
+  else if (a === 'send') { const name = document.getElementById('on').value.trim(), items = Object.keys(cart).filter(i => cart[i]).map(i => ({ id: i, q: cart[i] })); if (!name || !items.length) { alert(c('need')); return; }
+    const p = { t: document.getElementById('ot').value, name: name, student: !!(document.getElementById('os') || {}).checked, items: items }; el.disabled = true; if (await run('w_order', p)) { sheet = null; alertTxt = c('sentW'); render(); await after(); } else el.disabled = false; }
+});
+render(); load(); (function loop() { setTimeout(async () => { await load(); loop(); }, 3000); })();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
+</script></body></html>
