@@ -89,7 +89,7 @@ const D61Core = (function () {
       if (act !== 'w_live') throw new Error('unknown');
       const list = Object.keys(cfg.tables).map(id => { const tab = tab_(live, id), ls = live.lines.filter(l => l.t === id); return { table: id, label: cfg.tables[id].label, bill: tab.bill, people: tab.people, chk: tab.chk || 0,
         lines: ls.map(l => ({ id: l.id, item: l.item, q: l.q, for: l.for, status: l.status, ts: l.ts, sv: l.sv || 0, st: l.st || 0, w: l.w || '' })) }; });
-      return { ok: true, event: eventOn_(cfg, now), now: now, tables: list };
+      return { ok: true, event: eventOn_(cfg, now), now: now, tables: list, students: st.get('students') || [] };
     }
     if (act === 'table') { out = guest_(table_(cfg, a)); }
     else if (act === 'order') {
@@ -142,6 +142,7 @@ const D61Core = (function () {
     }
     else if (act === 's_key') { sku_(cfg, a); const nk = String(a.nk == null ? '' : a.nk).trim(); if (nk.length < 4 || nk.length > 40) throw new Error('key'); cfg.staff = nk; st.set('cfg', cfg); out = { ok: true }; }   // change the staff key (needs the current one)
     else if (act === 's_wkey') { sku_(cfg, a); const nk = String(a.nk == null ? '' : a.nk).trim(); if (nk.length < 16 || nk.length > 40) throw new Error('key'); cfg.waiter = nk; st.set('cfg', cfg); out = { ok: true }; }
+    else if (act === 's_students') { sku_(cfg, a); const list = (Array.isArray(a.list) ? a.list : []).slice(0, 400).map(x => ({ n: S(x && x.n, 30), s: S(x && x.s, 40) })).filter(x => x.n); st.set('students', list); out = { ok: true, count: list.length }; }   // names + school from the dashboard, for server search
     else if (act === 's_wlink') { sku_(cfg, a); out = { ok: true, wk: cfg.waiter || '' }; }   // lets the dashboard show the server link
     else if (act === 's_soldout') { sku_(cfg, a); const mi = menuItems_(menu), it = mi[S(a.id, 60)]; if (!it) throw new Error('item'); it.off = !!a.off; st.set('menu', menu); out = { ok: true }; }
     else if (act === 's_report') {
