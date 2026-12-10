@@ -1133,12 +1133,12 @@ const lvCall = o => fetch(LVAPI, {method:'POST', headers:{'Content-Type':'text/p
 const lvTab = label => LV.d ? (LV.d.tables.find(x => String(x.label) === String(label)) || null) : null;
 function lvBeep(){ try { const ac = window.__lvac = window.__lvac || new (window.AudioContext || window.webkitAudioContext)(); [880, 1175].forEach((f, i) => { const o = ac.createOscillator(), g = ac.createGain(); o.frequency.value = f; o.connect(g); g.connect(ac.destination); g.gain.setValueAtTime(.25, ac.currentTime + i * .18); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + i * .18 + .3); o.start(ac.currentTime + i * .18); o.stop(ac.currentTime + i * .18 + .32); }); } catch(x) {} }
 function lvLoad(){
-  if (!LV.sk || LV.busy || document.hidden) return; lvPushStu(); lvMenu(); LV.busy = true; const old = JSON.stringify(LV.d && [LV.d.tables, LV.d.event]);
+  if (!LV.sk || LV.busy || document.hidden) return; lvPushStu(); lvMenu(); LV.busy = true; const old = JSON.stringify(LV.d && [LV.d.tables, LV.d.event, LV.d.paid]);
   lvCall({action:'s_live'}).then(j => {
     const fresh = []; j.tables.forEach(tb => tb.lines.forEach(l => { if (l.status === 'new' && !LV.known[l.id]) fresh.push(tb.label); LV.known[l.id] = 1; }));
     j.tables.forEach(tb => { if (tb.bill && !LV.known['b' + tb.table + tb.bill]) { LV.known['b' + tb.table + tb.bill] = 1; if (!LV.first) fresh.push(tb.label); } });
     if (LV.evb && LV.d) j.event = LV.d.event; LV.d = j; if (!LV.first && fresh.length) { lvBeep(); try { navigator.vibrate && navigator.vibrate(200); } catch(x) {} } LV.first = false;
-    if (JSON.stringify([j.tables, j.event]) !== old) { if (D.mode === 'venue' && window.D61) renderVenue(); if (sheet.classList.contains('on') && sheet.dataset.lv) lvSheet(sheet.dataset.lv); }
+    if (JSON.stringify([j.tables, j.event, j.paid]) !== old) { if (D.mode === 'venue' && window.D61) renderVenue(); if (sheet.classList.contains('on') && sheet.dataset.lv) lvSheet(sheet.dataset.lv); }
   }).catch(x => { if (String(x.message) === 'staff') { LV.sk = ''; try { localStorage.removeItem('d61sk'); } catch(y) {} if (D.mode === 'venue' && window.D61) renderVenue(); } }).finally(() => { LV.busy = false; });
 }
 function lvStart(){ if (LV.t) return; LV.t = setInterval(lvLoad, 4000); document.addEventListener('visibilitychange', () => { if (!document.hidden) lvLoad(); }); lvLoad(); }   // only ever started from the venue (Dome 61) screen
@@ -1166,6 +1166,14 @@ function lvSrvQr(){
 function lvPushStu(){   // shares tonight's student names (+ school only) with the server screen whenever the list changes
   if (!LV.sk || !window.__Vok || LV.sp) return; const list = (VS().students || []).map(s => ({n: s.name, s: s.school})), sig = JSON.stringify(list);
   if (sig === LV.sig) return; LV.sp = true; lvCall({action:'s_students', list: list}).then(() => { LV.sig = sig; }).catch(() => {}).finally(() => { LV.sp = false; });
+}
+const lvOpen = () => LV.d ? LV.d.tables.filter(x => x.lines.length) : [];   // tables with orders from the table cards / servers
+const lvDue = () => lvOpen().reduce((a, x) => a + x.totals.total, 0);
+const lvOrders = () => { const m = {}; lvOpen().forEach(x => x.lines.forEach(l => { const k = x.label + '|' + l.oid; (m[k] = m[k] || {tb: x.label, who: l.for, ts: l.ts, lines: []}).lines.push(l); })); return Object.values(m); };
+const lvPaid = () => (LV.d && LV.d.paid) || {total:0, sub:0, svc:0, tables:0, people:0, today:0, days:{}, log:[]};
+function vRevAll(V){   // money from dashboard orders + money from table-card / server orders
+  const a = V.rev || {}, b = lvPaid(), days = Object.assign({}, a.days || {}); Object.keys(b.days).forEach(d => { days[d] = (days[d] || 0) + b.days[d]; });
+  const n = k => (a[k] || 0) + (b[k] || 0); return {total: n('total'), sub: n('sub'), svc: n('svc'), tables: n('tables'), people: n('people'), days: days};
 }
 function lvName(id){ const M = LV.menu && LV.menu[String(id)]; if (M) return M[LANG] || M.en || M.it || String(id); return String(id).replace(/-/g, ' '); }
 function lvMenu(){ if (LV.menu || LV.mbusy) return; LV.mbusy = true; lvCall({action:'menu'}).then(j => { const m = {}; ((j.menu && j.menu.cats) || []).forEach(c => c.items.forEach(i => m[i.id] = i.n)); LV.menu = m; if (LV.d && D.mode === 'venue' && window.D61 && sheet.classList.contains('on') && sheet.dataset.lv) lvSheet(sheet.dataset.lv); }).catch(() => {}).finally(() => { LV.mbusy = false; }); }
@@ -1198,17 +1206,18 @@ function renderVenue(){
   const V = VS(), cover = window.D61.cover, byT = vTabs(V), stu = id => vStu(V, id);
   const tabs = Object.keys(byT).sort(vNat), lvL = LV.d ? LV.d.tables.map(x => String(x.label)) : [], tbAll = Array.from(new Set(V.tables.concat(tabs, lvL))).sort(vNat);
   const tTot = tb => vTotal(byT[tb]);
-  const due = tabs.reduce((a,tb)=>a + tTot(tb), 0), rv = V.rev || {total:0, tables:0, days:{}}, today = (rv.days || {})[vDay()] || 0;
+  const due = tabs.reduce((a,tb)=>a + tTot(tb), 0) + lvDue(), rv = vRevAll(V), today = (((V.rev || {}).days || {})[vDay()] || 0) + lvPaid().today;
+  const openN = new Set(tabs.concat(lvOpen().map(x => String(x.label)))).size;
   const kpi = (i,cls,l,v,s,key) => `<div class="kpi rise ${cls}" style="--i:${i};--d0:120ms;cursor:pointer" data-act="vk" data-v="${key}"><div class="l">${l}</div><b class="num">${v}</b><small>${s||''}</small></div>`;
   const _inst = !(navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches)) && !localStorage.getItem('vn_inst');
   const syncing = !window.__Vok ? '⟳' : '';
   document.getElementById('main').innerHTML = (_inst ? `<div class="card rise" style="display:flex;align-items:center;gap:12px;margin-bottom:14px;--i:0;--d0:120ms"><div style="font-size:26px">📲</div><div style="flex:1;font-size:14px">${t('vInstall')}</div><button class="btn sec" style="padding:7px 14px" data-act="vinst">${t('vGot')}</button></div>` : '') + `
   <div class="seg3" style="grid-template-columns:1fr 1fr 1fr;margin-bottom:12px"><button class="${vtab() === 'floor' ? 'on' : ''}" data-act="vtab" data-v="floor">${t('vTabFloor')}</button><button class="${vtab() === 'rsvp' ? 'on' : ''}" data-act="vtab" data-v="rsvp">${t('vTabRsvp')}${window.__R ? ' · ' + window.__R.rsvps.filter(x => rOK(x)).length : ''}</button><button class="${vtab() === 'wait' ? 'on' : ''}" data-act="vtab" data-v="wait">${t('vTabWait')}${window.__R && window.__R.rsvps.some(x => x.status === 'Waitlist') ? ' · ⏳' + window.__R.rsvps.filter(x => x.status === 'Waitlist').length : ''}</button></div>
   ${vtab() !== 'floor' ? '' : `<div class="card rise" data-act="vrev" style="--i:0;--d0:120ms;margin-bottom:12px;cursor:pointer;padding:14px 16px"><div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div><div style="font-size:12px;font-weight:700;color:var(--mute)">💶 ${t('vRev')}</div><div class="num" style="font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1.1">${eur(rv.total)}</div></div><div style="text-align:right;font-size:13px;color:var(--mute)">${t('vRevToday')} <b style="color:var(--ink)">${eur(today)}</b><br>${t('vRevTables')}: ${rv.tables || 0} ${syncing || '›'}</div></div></div>
-  ${vtab() === 'floor' ? lvStuCard() + lvBox() + lvSrvCard() : ''}<div class="card rise" style="--i:1;--d0:120ms"><div class="ch"><h2>${t('vTables')}</h2><span>${tabs.length}/${tbAll.length}</span></div>
+  ${vtab() === 'floor' ? lvStuCard() + lvBox() + lvSrvCard() : ''}<div class="card rise" style="--i:1;--d0:120ms"><div class="ch"><h2>${t('vTables')}</h2><span>${openN}/${tbAll.length}</span></div>
    ${tbAll.length ? `<div class="tgrid">${tbAll.map(tb => (lvTab(tb) && !byT[tb]) ? `<button class="tb open${lvTab(tb).bill ? ' bill' : ''}" data-act="vltable" data-v="${e(tb)}">${e(tb)}${lvTab(tb).bill ? ' 🧾' : lvTab(tb).lines.some(l => l.status === 'new') ? ' 🔔' : ''}<small>${eur(lvTab(tb).totals.total)}</small></button>` : byT[tb] ? `<button class="tb open" data-act="vtable" data-v="${e(tb)}">${e(tb)}<small>${eur(tTot(tb))}</small></button>` : `<button class="tb" data-act="vorder" data-v="${e(tb)}">${e(tb)}<small>${t('vFree')}</small></button>`).join('')}</div><div style="font-size:12px;color:var(--mute);margin-top:8px">${t('vTapHint')}</div>` : vEmptyBox(t('vNoTbl'))}
    <div class="btns" style="grid-template-columns:1fr;margin-top:12px"><button class="btn sec" data-act="vtman">⚙ ${t('vTMan')}</button></div></div>
-  <div style="height:14px"></div><div class="kpis">${kpi(0,'hl',t('vOpen'),tabs.length,t('vTables'),'tables')}${kpi(1,'',t('vDue'),eur(due),'','due')}${kpi(2,'',t('vStud'),V.students.length,'','studs')}${kpi(3,'',t('vOrd'),V.orders.length,'','orders')}</div>
+  <div style="height:14px"></div><div class="kpis">${kpi(0,'hl',t('vOpen'),openN,t('vTables'),'tables')}${kpi(1,'',t('vDue'),eur(due),'','due')}${kpi(2,'',t('vStud'),V.students.length,'','studs')}${kpi(3,'',t('vOrd'),V.orders.length + lvOrders().length,'','orders')}</div>
   <div class="card rise" style="--i:5;--d0:120ms;margin-top:14px"><div class="ch"><h2>${t('vSt')}</h2><span>${V.students.length}</span></div>
    ${V.students.length ? V.students.map(s => `<div style="display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line)"><div data-act="vpass" data-v="${e(s.id)}" style="flex:1;min-width:0;cursor:pointer"><b>${e(s.name)}</b> 🎓<div style="font-size:13px;color:var(--mute)">${e(s.school)}${s.age ? ' · ' + e(s.age) : ''}</div></div><button class="btn sec" style="padding:7px 12px;font-size:13px" data-act="vpass" data-v="${e(s.id)}">${t('vPass')}</button><button class="btn dng" style="margin-left:10px" data-act="vstrem" data-v="${e(s.id)}" aria-label="${t('vStRemove')}">✕</button></div>`).join('') : vEmptyBox(t('vNoS') + '<br><span style="font-size:13px">' + t('vNoSHint') + '</span>')}
    <div class="btns" style="grid-template-columns:1fr;margin-top:12px"><button class="btn pri" data-act="vadd">+ ${t('vAdd')}</button></div></div>
@@ -1276,7 +1285,7 @@ function vBestSheet(){
   openSheet(t('vBest'), all.length ? `<div class="stpl">${t('vBestAll', tot, all.length)}</div>` + all.map((x, i) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)"><div style="min-width:0"><b>${i + 1}. ${e(x.n)}</b>${x.l ? ' <small style="color:var(--mute)">' + e(x.l) + '</small>' : ''}<div style="font-size:12px;color:var(--mute)">${t('vLast', vWhen(x.last))}</div></div><div style="text-align:right;white-space:nowrap"><b>${t('vSold', x.q)}</b><div style="font-size:12px;color:var(--mute)">${eur(x.amt)}</div></div></div>`).join('') + `<div class="btns" style="grid-template-columns:1fr"><button class="btn pri" data-act="vpdf" data-k="best">⬇ ${t('vPdf')}</button></div>` : `<div class="empty">${t('vBestNone')}</div>`);
 }
 function vRevSheet(){
-  const V = VS(), rv = V.rev || {}, paid = (V.log || []).filter(l => l.k === 'paid').sort((a, b) => b.ts - a.ts), days = Object.keys(rv.days || {}).sort().reverse();
+  const V = VS(), rv = vRevAll(V), paid = (V.log || []).filter(l => l.k === 'paid').concat(lvPaid().log).sort((a, b) => b.ts - a.ts), days = Object.keys(rv.days || {}).sort().reverse();
   openSheet(t('vRev'), `<div class="sbox" style="margin-top:0"><div style="font-size:34px;font-weight:800">${eur(rv.total)}</div>
     <div style="display:flex;justify-content:space-between;padding:8px 0 0;font-size:14px"><span style="color:var(--mute)">${t('vRevSub')}</span><b>${eur(rv.sub)}</b></div>
     <div style="display:flex;justify-content:space-between;padding:4px 0;font-size:14px"><span style="color:var(--mute)">${t('vRevSvc')}</span><b>${eur(rv.svc)}</b></div>
@@ -1289,10 +1298,11 @@ function vRevSheet(){
 }
 function vKpiSheet(v){
   const V = VS(), m = vTabs(V), tbs = Object.keys(m).sort(vNat);
-  if (v === 'tables' || v === 'due') openSheet(v === 'tables' ? t('vOpen') : t('vDue'), (tbs.length ? tbs.map(tb => vRow('vtable', tb, t('vTable') + ' ' + e(tb), t('vPeople', new Set(m[tb].map(o => o.sid)).size), eur(vTotal(m[tb])))).join('') : vEmptyBox(t('vNoT') + '<br><span style="font-size:13px">' + t('vNoTHint') + '</span>'))
-    + (v === 'due' ? `<div style="display:flex;justify-content:space-between;padding:14px 0;border-top:2px solid var(--line);font-size:17px"><b>Total</b><b>${eur(tbs.reduce((a, tb) => a + vTotal(m[tb]), 0))}</b></div>` : ''));
+  const lvR = lvOpen().map(x => vRow('vltable', x.label, t('vTable') + ' ' + e(x.label), e(x.totals.people.map(p => p.name + ' ' + eur(p.total)).join(' · ')), eur(x.totals.total))).join('');
+  if (v === 'tables' || v === 'due') openSheet(v === 'tables' ? t('vOpen') : t('vDue'), (tbs.length || lvR ? lvR + tbs.map(tb => vRow('vtable', tb, t('vTable') + ' ' + e(tb), t('vPeople', new Set(m[tb].map(o => o.sid)).size), eur(vTotal(m[tb])))).join('') : vEmptyBox(t('vNoT') + '<br><span style="font-size:13px">' + t('vNoTHint') + '</span>'))
+    + (v === 'due' ? `<div style="display:flex;justify-content:space-between;padding:14px 0;border-top:2px solid var(--line);font-size:17px"><b>Total</b><b>${eur(tbs.reduce((a, tb) => a + vTotal(m[tb]), 0) + lvDue())}</b></div>` : ''));
   else if (v === 'studs') openSheet(t('vStud'), V.students.map(s => { const mine = V.orders.filter(o => o.sid === s.id); return vRow('vpass', s.id, e(s.name) + ' 🎓', e(s.school) + (s.age ? ' · ' + e(s.age) : ''), mine.length ? eur(vSum(mine.flatMap(o => o.items))) : '–'); }).join('') || vEmptyBox(t('vNoS') + '<br><span style="font-size:13px">' + t('vNoSHint') + '</span>'));
-  else if (v === 'orders') openSheet(t('vOrd'), V.orders.slice().sort((a, b) => b.ts - a.ts).map(o => vRow('vtable', o.table, e(vStu(V, o.sid).name) + ' · ' + t('vTable') + ' ' + e(o.table), e(o.items.map(i => i.q + '× ' + i.n).join(', ')), eur(vSum(o.items)) + '<div style="font-size:12px;font-weight:400;color:var(--mute)">' + vAgo(o.ts) + '</div>')).join('') || vEmptyBox(t('vNoT') + '<br><span style="font-size:13px">' + t('vNoTHint') + '</span>'));
+  else if (v === 'orders') openSheet(t('vOrd'), lvOrders().sort((a, b) => b.ts - a.ts).map(o => vRow('vltable', o.tb, e(o.who) + ' · ' + t('vTable') + ' ' + e(o.tb), e(o.lines.map(l => l.q + '× ' + lvName(l.item)).join(', ')), eur(o.lines.reduce((a, l) => a + l.p * l.q, 0)) + '<div style="font-size:12px;font-weight:400;color:var(--mute)">' + vAgo(o.ts) + '</div>')).join('') + V.orders.slice().sort((a, b) => b.ts - a.ts).map(o => vRow('vtable', o.table, e(vStu(V, o.sid).name) + ' · ' + t('vTable') + ' ' + e(o.table), e(o.items.map(i => i.q + '× ' + i.n).join(', ')), eur(vSum(o.items)) + '<div style="font-size:12px;font-weight:400;color:var(--mute)">' + vAgo(o.ts) + '</div>')).join('') || vEmptyBox(t('vNoT') + '<br><span style="font-size:13px">' + t('vNoTHint') + '</span>'));
 }
 function vTMan(){
   const V = VS(), m = vTabs(V), tbs = V.tables.slice().sort(vNat);
