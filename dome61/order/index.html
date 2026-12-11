@@ -262,7 +262,7 @@ function banners() {
 function menuView() {
   const cats = M.cats.filter(c => c.g === cat);
   return `<div class="seg"><button class="${cat === 'drinks' ? 'on' : ''}" data-act="cat" data-v="drinks">🍺 ${t('drinks')}</button><button class="${cat === 'food' ? 'on' : ''}" data-act="cat" data-v="food">🍕 ${t('food')}</button></div>`
-   + cats.map(c => `<div class="cat">${esc(tx(c.name))}</div>` + c.items.map(i => { const q = cart[i.id] || 0;
+   + cats.map(c => `<div class="cat">${esc(tx(c.name))}</div>` + c.items.filter(i => !(V.student && /-large-/.test(i.id))).map(i => { const q = cart[i.id] || 0;
      return `<div class="it${i.off ? ' so' : ''}">${i.img ? `<img src="${(window.IMGS || {})[i.img] || 'img/' + i.img + '.jpg'}" alt="" loading="lazy">` : ''}<div class="n"><div class="ln0"><b>${esc(tx(i.n))}</b><span class="lead"></span><span class="pr">${price(i) < i.p ? `<s style="opacity:.55;font-size:.8em;margin-right:6px">${eur(i.p)}</s>` : ''}${eur(price(i))}</span></div>${tx(i.d) ? `<small>${esc(tx(i.d))}</small>` : ''}`
       + (i.off ? `<span class="mute">${t('sold')}</span>` : `<div class="q">${qtyView(i.id)}</div>`) + '</div></div>'; }).join('')).join('');
 }
