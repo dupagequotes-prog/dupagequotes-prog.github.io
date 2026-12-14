@@ -1616,17 +1616,17 @@ function docsCard(){ return (D.docs||[]).map(x => { const m = x.info, box = 'cla
   const line = (l, v, col, id) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px"><span style="font-size:16px;font-weight:700">${l}</span><b class="num"${id?` id="${id}"`:''} style="font-size:26px;color:${col}">${m0(v)}</b></div>`;
   return `<div ${box}><div style="font-weight:700;font-size:17px">💲 ${e(c(q).name)}</div>
   <div style="font-size:13.5px;color:var(--mute)">${open ? t('prMove') : t('prSigned')}</div>
-  <div class="num" id="pr_v" style="font-size:44px;font-weight:800;text-align:center;margin-top:6px">${m0(P.pv)}</div>
+  <div class="num" id="pr_v_${qn}" style="font-size:44px;font-weight:800;text-align:center;margin-top:6px">${m0(P.pv)}</div>
   ${open ? `<input type="range" data-price="${qn}" min="${Math.min(m.min, P.pv)}" max="${Math.max(m.max, P.pv)}" step="50" value="${P.pv}" style="width:100%;height:40px;accent-color:var(--g)">
   <div style="display:flex;gap:8px;margin-top:4px">${(m.prices||[]).map(v=>`<button class="btn sec" style="flex:1;padding:10px 4px" data-act="prchip" data-q="${qn}" data-v="${v}">${m0(v)}</button>`).join('')}</div>` : ''}
-  <div style="font-weight:700;font-size:14px;margin-top:14px">${t('prSees')}</div><div id="pr_rows">${P.rows}</div>
-  ${open ? `<button class="btn pri" id="pr_save" style="width:100%;margin-top:10px" data-act="prsave" data-q="${qn}"${P.pv===Number(q.price)?' disabled':''}>${t('prSave')}</button>${smsBtn(q)}` : ''}
+  <div style="font-weight:700;font-size:14px;margin-top:14px">${t('prSees')}</div><div id="pr_rows_${qn}">${P.rows}</div>
+  ${open ? `<button class="btn pri" id="pr_save_${qn}" style="width:100%;margin-top:10px" data-act="prsave" data-q="${qn}"${P.pv===Number(q.price)?' disabled':''}>${t('prSave')}</button>${smsBtn(q)}` : ''}
   <div style="margin-top:14px;border-top:2px dashed var(--line);padding-top:8px"><div style="font-size:13px;color:var(--mute);font-weight:700">🔒 ${t('docsS')}</div>
-  ${line(t('matSpend'), m.spend, '#AA1111')}${line(t('matKeep'), P.pv - m.spend, '#1E8E3E', 'pr_keep')}
+  ${line(t('matSpend'), m.spend, '#AA1111')}${line(t('matKeep'), P.pv - m.spend, '#1E8E3E', 'pr_keep_'+qn)}
   <details ${window.MATOPEN?'open':''} ontoggle="window.MATOPEN=this.open" style="margin-top:8px"><summary style="font-weight:700;font-size:15px;padding:8px 0;cursor:pointer">${t('matList')}</summary>
   ${(m.items||[]).map(i => `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px"><span>${i.q} × ${e(LANG==='es'?i.es:i.en)}</span><b class="num">$${Number(i.a).toFixed(2)}</b></div>`).join('')}</details>
   <div style="font-size:12px;color:var(--mute);margin-top:6px;line-height:1.4">${t('matNote', e(m.date))}</div></div></div>`; }).join(''); }
-function priceDraw(qno){ const x = (D.docs||[]).find(z => z.info && z.quote_no === qno), q = Q.find(z => z.quote_no === qno); if (!x || !q) return; const P = priceParts(q), g = id => document.getElementById(id);
+function priceDraw(qno){ const x = (D.docs||[]).find(z => z.info && z.quote_no === qno), q = Q.find(z => z.quote_no === qno); if (!x || !q) return; const P = priceParts(q), g = id => document.getElementById(id+'_'+qno);
   g('pr_v').textContent = m0(P.pv); g('pr_rows').innerHTML = P.rows; g('pr_keep').textContent = m0(P.pv - x.info.spend); const b = g('pr_save'); if (b) b.disabled = P.pv === Number(q.price); }
 document.addEventListener('input', ev => { const n = ev.target && ev.target.dataset && ev.target.dataset.price; if (n) { SLIDE[n] = Number(ev.target.value); priceDraw(n); } });
 async function priceSave(qno){ const q = Q.find(z => z.quote_no === qno); if (!q) return; const P = priceParts(q);
@@ -2023,7 +2023,7 @@ document.addEventListener('click', ev => {
   else if (act==='job' && q) jobSheet(q);
   else if (act==='nudge' && q) nudge(q);
   else if (act==='doc') openDoc(el.dataset.v);
-  else if (act==='prchip') { SLIDE[el.dataset.q] = Number(el.dataset.v); const sl = document.querySelector('input[data-price]'); if (sl) sl.value = el.dataset.v; priceDraw(el.dataset.q); }
+  else if (act==='prchip') { SLIDE[el.dataset.q] = Number(el.dataset.v); const sl = document.querySelector('input[data-price="'+el.dataset.q+'"]'); if (sl) sl.value = el.dataset.v; priceDraw(el.dataset.q); }
   else if (act==='prsave') priceSave(el.dataset.q);
   else if (act==='docshare' && DOCF) navigator.share({files:[DOCF]}).catch(()=>{});
   else if (act==='adjust' && q) adjust(q);
