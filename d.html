@@ -1612,6 +1612,7 @@ function render0(){
   if (S.day) upcoming = acc.filter(q=>q.sd===S.day || q.deadline===S.day).filter(q=>!S.who || (q.crew||[]).includes(S.who));
   const thisM = Q.filter(q=>q.iso.slice(0,7)===month), accM = thisM.filter(q=>q.status==='Accepted');
   const bill = sum(thisM,q=>q.fee==='Paid'?7.99:0);
+  const NOBILL = D.contractor === 'Diego Painting LLC';   // David: no bill / price shown on this dashboard
   const dayBox = q => { if(!q.sd) return `<div class="day nd" data-act="date" data-q="${e(q.quote_no)}">${t('setDate')}</div>`; const d=dnum(q.sd), n=dTo(q.sd);
     return `<div class="day${n!=null&&n<=7&&n>=0?' soon':''}" data-act="date" data-q="${e(q.quote_no)}"><small>${fd(d,{month:'short'}).replace('.','')}</small><b>${d.getDate()}</b><small>${fd(d,{weekday:'short'}).replace('.','')}</small></div>`; };
   const when = q => { const n=dTo(q.sd); if(n==null) return ''; return n===0?`<span class="tag br">${t('today')}</span>`:n===1?`<span class="tag br">${t('tomorrow')}</span>`:n<0?`<span class="tag br">${t('started')}</span>`:`<span class="tag br">${t('inDays',n)}</span>`; };
@@ -1644,11 +1645,11 @@ function render0(){
   const deadl = acc.filter(q=>(q.deadline&&q.deadline>=today)||(q.sd&&q.sd>=today)).map(q=>({q, d:q.deadline||q.sd, k:q.deadline?'dl':'st'})).sort((a,b)=>a.d.localeCompare(b.d)).slice(0,6);
   const kpi = (i,cls,ic,l,val,raw,s,act) => `<div class="kpi rise ${cls}" style="--i:${i};--d0:120ms" data-act="kpi" data-v="${act}" role="button"><span class="go">›</span><div class="l">${I[ic]}${l}</div><b class="num" data-to="${raw}" data-fmt="${val}">${val==='n'?raw:m0(raw)}</b><small>${s}</small></div>`;
   document.getElementById('main').innerHTML = `
-  <div class="kpis">
+  <div class="kpis"${NOBILL ? ' style="grid-template-columns:repeat(3,1fr)"' : ''}>
    ${kpi(0,'hl','cal',t('upcoming'),'n',acc.filter(q=>!q.sd||q.sd>=today).length,t('upSub'),'up')}
    ${kpi(1,'','clock',t('waiting'),'n',waiting.length,t('notSigned',m0(sum(waiting,q=>q.price))),'wait')}
    ${kpi(2,'','check',t('won'),'$',sum(accM,q=>q.price),t('ofQuotes',accM.length,thisM.length),'won')}
-   ${D.plan ? `<div class="kpi rise" style="--i:3;--d0:120ms"><div class="l">${I.bill}${t('plan')}</div><b class="num">${D.plan.monthly==null?'—':t('planMo', m0(D.plan.monthly))}</b><small>${D.plan.monthly==null?t('planNotSet'):(D.plan.paid?t('planPaid', fd(dnum(D.plan.month+'-15'),{month:'long'})):t('planDue', fd(dnum(D.plan.month+'-15'),{month:'long'})))}</small></div>` : `<div class="kpi rise" style="--i:3;--d0:120ms" data-act="kpi" data-v="bill" role="button"><span class="go">›</span><div class="l">${I.bill}${t('bill')}</div><b class="num">${m2(bill)}</b><small>${t('freeN',thisM.filter(q=>q.fee==='Free').length)} · ${thisM.filter(q=>q.fee==='Paid').length} × $7.99</small></div>`}
+   ${NOBILL ? '' : D.plan ? `<div class="kpi rise" style="--i:3;--d0:120ms"><div class="l">${I.bill}${t('plan')}</div><b class="num">${D.plan.monthly==null?'—':t('planMo', m0(D.plan.monthly))}</b><small>${D.plan.monthly==null?t('planNotSet'):(D.plan.paid?t('planPaid', fd(dnum(D.plan.month+'-15'),{month:'long'})):t('planDue', fd(dnum(D.plan.month+'-15'),{month:'long'})))}</small></div>` : `<div class="kpi rise" style="--i:3;--d0:120ms" data-act="kpi" data-v="bill" role="button"><span class="go">›</span><div class="l">${I.bill}${t('bill')}</div><b class="num">${m2(bill)}</b><small>${t('freeN',thisM.filter(q=>q.fee==='Free').length)} · ${thisM.filter(q=>q.fee==='Paid').length} × $7.99</small></div>`}
   </div>
   ${D.notify ? (D.notify.email
      ? `<div class="card rise rbn" style="--i:3;--d0:120ms;margin:14px 0 0;padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer" data-act="remind"><span style="font-size:22px">🔔</span><div style="flex:1;min-width:0"><div style="font-weight:700;font-size:14.5px">${t('remBanOn')}</div><div style="font-size:12.5px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${e(D.notify.email)}</div></div><span class="tag br">${t('remEditB')}</span></div>`
@@ -1684,7 +1685,7 @@ function render0(){
      <div><span>${t('qSent')}</span><span class="num">${thisM.length}</span></div>
      <div><span>${t('qValue')}</span><span class="num">${m0(sum(thisM,q=>q.price))}</span></div>
      <div><span>${t('qAcc')}</span><span class="num">${m0(sum(accM,q=>q.price))}</span></div>
-     ${D.plan ? '' : `<div class="bill"><span>${t('dqBill')}</span><span class="num">${m2(bill)}</span></div>`}
+     ${D.plan || NOBILL ? '' : `<div class="bill"><span>${t('dqBill')}</span><span class="num">${m2(bill)}</span></div>`}
     </div></div>
   </div></div>`;
   document.querySelectorAll('input.rg').forEach(r=>{ r.oninput = () => { r.style.setProperty('--v', r.value+'%'); const l=document.getElementById('pv_'+r.dataset.q); if(l) l.textContent=r.value+'%'; };
