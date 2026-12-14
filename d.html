@@ -1622,22 +1622,26 @@ function matBlock(q, pv){ const x = matDoc(q.quote_no); if (!x) return ''; const
   <details ${window.MATOPEN?'open':''} ontoggle="window.MATOPEN=this.open" style="margin-top:8px"><summary style="font-weight:700;font-size:15px;padding:8px 0;cursor:pointer">${t('matList')}</summary>
   ${(m.items||[]).map(i => `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px"><span>${i.q} × ${e(LANG==='es'?i.es:i.en)}</span><b class="num">$${Number(i.a).toFixed(2)}</b></div>`).join('')}</details>
   <div style="font-size:12px;color:var(--mute);margin-top:6px;line-height:1.4">${t('matNote', e(m.date))}</div></div>`; }
-const PROPEN = {};
-function priceBox(q, only){ const x = matDoc(q.quote_no); if (!x || q.status === 'Accepted') return ''; const m = x.info, P = priceParts(q), qn = e(q.quote_no), open = PROPEN[q.quote_no] ?? only;
-  return `<details ${open?'open':''} ontoggle="PROPEN['${qn}']=this.open" style="margin-top:12px;border:2px solid var(--line);border-radius:14px;padding:0 12px"><summary style="font-weight:700;font-size:16px;padding:12px 0;cursor:pointer">💲 ${t('prChange')}</summary>
-  <div style="font-size:13.5px;color:var(--mute)">${t('prMove')}</div>
-  <div class="num" id="pr_v_${qn}" style="font-size:44px;font-weight:800;text-align:center;margin-top:6px">${m0(P.pv)}</div>
+function priceBox(q){ const x = matDoc(q.quote_no); if (!x || q.status === 'Accepted') return ''; const m = x.info, P = priceParts(q), qn = e(q.quote_no);
+  const line = (l, v, col, id) => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:6px"><span style="font-size:16px;font-weight:700">${l}</span><b class="num"${id?` id="${id}"`:''} style="font-size:24px;color:${col}">${m0(v)}</b></div>`;
+  return `<div class="num" id="pr_v_${qn}" style="font-size:42px;font-weight:800;text-align:center;margin-top:8px">${m0(P.pv)}</div>
+  <div style="font-size:13.5px;color:var(--mute);text-align:center">${t('prMove')}</div>
   <input type="range" data-price="${qn}" min="${Math.min(m.min, P.pv)}" max="${Math.max(m.max, P.pv)}" step="50" value="${P.pv}" style="width:100%;height:40px;accent-color:var(--g)">
-  <div style="display:flex;gap:8px;margin-top:4px">${(m.prices||[]).map(v=>`<button class="btn sec" style="flex:1;padding:10px 4px" data-act="prchip" data-q="${qn}" data-v="${v}">${m0(v)}</button>`).join('')}</div>
-  <div style="font-weight:700;font-size:14px;margin-top:14px">${t('prSees')}</div><div id="pr_rows_${qn}">${P.rows}</div>
+  <div style="display:flex;gap:8px">${(m.prices||[]).map(v=>`<button class="btn sec" style="flex:1;padding:9px 4px" data-act="prchip" data-q="${qn}" data-v="${v}">${m0(v)}</button>`).join('')}</div>
+  <div style="margin-top:12px;border:2px dashed var(--line);border-radius:14px;padding:6px 12px 10px"><div style="font-size:12.5px;color:var(--mute);font-weight:700">🔒 ${t('docsS')}</div>
+  ${line(t('matSpend'), m.spend, '#AA1111')}${line(t('matKeep'), P.pv - m.spend, '#1E8E3E', 'pr_keep_'+qn)}</div>
   <button class="btn pri" id="pr_save_${qn}" style="width:100%;margin-top:10px" data-act="prsave" data-q="${qn}"${P.pv===Number(q.price)?' disabled':''}>${t('prSave')}</button>
-  ${matBlock(q, P.pv)}<div style="height:12px"></div></details>`; }
+  <details style="margin-top:8px"><summary style="font-weight:700;font-size:15px;padding:8px 0;cursor:pointer">${t('prSees')}</summary><div id="pr_rows_${qn}">${P.rows}</div></details>`; }
+function matList(q){ const x = matDoc(q.quote_no); if (!x) return ''; const m = x.info;
+  return `<details style="margin-top:4px"><summary style="font-weight:700;font-size:15px;padding:8px 0;cursor:pointer">${t('matList')}</summary>
+  ${(m.items||[]).map(i => `<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:14.5px"><span>${i.q} × ${e(LANG==='es'?i.es:i.en)}</span><b class="num">$${Number(i.a).toFixed(2)}</b></div>`).join('')}
+  <div style="font-size:12px;color:var(--mute);margin-top:6px;line-height:1.4">${t('matNote', e(m.date))}</div></details>`; }
 function priceDraw(qno){ const x = matDoc(qno), q = Q.find(z => z.quote_no === qno); if (!x || !q) return; const P = priceParts(q), g = id => document.getElementById(id+'_'+qno);
   g('pr_v').textContent = m0(P.pv); g('pr_rows').innerHTML = P.rows; const k = g('pr_keep'); if (k) k.textContent = m0(P.pv - x.info.spend); const b = g('pr_save'); if (b) b.disabled = P.pv === Number(q.price); }
 document.addEventListener('input', ev => { const n = ev.target && ev.target.dataset && ev.target.dataset.price; if (n) { SLIDE[n] = Number(ev.target.value); priceDraw(n); } });
 async function priceSave(qno){ const q = Q.find(z => z.quote_no === qno); if (!q) return; const P = priceParts(q);
   if (P.pv === Number(q.price) || !confirm(t('prSaveQ', m0(P.pv)))) return;
-  try { await rapi('dash_update', {quote_no:qno, fields:{price:P.pv}}); q.base = P.base; q.items = P.items; q.price = P.pv; delete SLIDE[qno]; render(); toast(t('prSaved')); }
+  try { await rapi('dash_update', {quote_no:qno, fields:{price:P.pv}}); q.base = P.base; q.items = P.items; q.price = P.pv; delete SLIDE[qno]; render(); if (sheet.classList.contains('on')) waitSheet(q); toast(t('prSaved')); }
   catch(err) { toast(t('notSaved', err.message || t('tryAgain'))); } }
 let DOCF = null;
 async function openDoc(id){ const x = (D.docs||[]).find(y=>y.id===id); if (!x) return; openSheet(e(x.name), `<p>${t('docWait')}</p>`);
@@ -1673,15 +1677,11 @@ function render0(){
   const steps = q => { const v = !!q.viewed_at, sgn = q.status==='Accepted';
     return `<div class="trk"><span class="dt done">${I.tick}</span><span class="ln ${v?'done':''}"></span><span class="dt ${sgn?'done':v?'cur':''}">${sgn?I.tick:''}</span><span class="ln ${sgn?'done':''}"></span><span class="dt ${sgn?'done':''}">${sgn?I.tick:''}</span></div>
       <div class="trkl"><span><b>${t('sent')}</b></span><span>${v?`<b>${t('viewed')}</b> ${ago(q.last_viewed_at||q.viewed_at)}${q.views>1?` · ${q.views}×`:''}`:t('notOpened')}</span><span>${t('signed')}</span></div>`; };
-  const wCard = q => { const d=days(q); return `<div class="wcard">
-     <div class="t"><span>${e(c(q).name)}</span><span class="num">${m0(q.price)}</span></div>
-     <div class="p" style="color:#3a3e45;font-size:14px">${e(q.project)}</div>
-     <div class="pend"><span class="num">${m0(q.price)}</span> ${t('pending')}</div>
-     ${pdfBtn(q)}${smsBtn(q)}${priceBox(q, waiting.length === 1)}
-     ${steps(q)}
-     <div class="wmeta">${t('sentWhen', d===0?t('sentToday'):d===1?t('sentYest'):t('daysAgo',d))}${c(q).email?t('to',e(c(q).email)):''}${d>=5?` · <b style="color:#b42318">${t('callThem')}</b>`:''}</div>
-     ${addrBlock(q)}
-     <div class="btns"><button class="btn pri" data-act="nudge" data-q="${e(q.quote_no)}">${I.bellr}${t('nudge')}</button><button class="btn sec" data-act="adjust" data-q="${e(q.quote_no)}">${I.edit}${t('adjust')}</button></div></div>`; };
+  const wCard = q => `<div class="wcard" data-act="wjob" data-q="${e(q.quote_no)}" role="button" style="cursor:pointer;display:flex;align-items:center;gap:12px">
+     <div style="flex:1;min-width:0"><div class="t"><span>${e(c(q).name)}</span><span class="num">${m0(q.price)}</span></div>
+     <div style="font-size:13.5px;color:var(--mute);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${q.viewed_at?'👀 '+t('viewed'):'📤 '+t('sent')} · ${e(q.project)}</div></div>
+     <span style="font-size:24px;color:var(--mute)">›</span></div>`;
+  window.__steps = steps;
   // chart: last 6 months, quoted vs won
   const mons = []; { const t=dnum(today); for(let i=5;i>=0;i--){ const d=new Date(t.getFullYear(), t.getMonth()-i, 1); mons.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')); } }
   const mq = mons.map(mo=>sum(Q.filter(q=>q.iso.slice(0,7)===mo),q=>q.price)), mw = mons.map(mo=>sum(Q.filter(q=>q.iso.slice(0,7)===mo && q.status==='Accepted'),q=>q.price));
@@ -1748,6 +1748,18 @@ function closeSheet(){ sheet.dataset.t=''; if (typeof stopVoice === 'function') 
 scrim.onclick = closeSheet;
 { let y0=null; sheet.addEventListener('touchstart',ev=>{ if(sheet.scrollTop<=0) y0=ev.touches[0].clientY; },{passive:true});
   sheet.addEventListener('touchend',ev=>{ if(y0!=null && ev.changedTouches[0].clientY-y0>90) closeSheet(); y0=null; },{passive:true}); }
+
+function waitSheet(q){
+  const d = days(q);
+  openSheet(e(c(q).name), `<div style="font-size:14px;color:var(--mute);font-weight:600">${e(q.project)}</div>
+   ${priceBox(q) || `<div class="num" style="font-size:42px;font-weight:800;text-align:center;margin-top:8px">${m0(q.price)}</div>`}
+   ${pdfBtn(q)}${smsBtn(q)}${matList(q)}
+   <div style="margin-top:12px">${window.__steps(q)}</div>
+   <div class="wmeta">${t('sentWhen', d===0?t('sentToday'):d===1?t('sentYest'):t('daysAgo',d))}${c(q).email?t('to',e(c(q).email)):''}${d>=5?` · <b style="color:#b42318">${t('callThem')}</b>`:''}</div>
+   ${addrBlock(q)}
+   <div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri" style="flex:1" data-act="nudge" data-q="${e(q.quote_no)}">${I.bellr}${t('nudge')}</button><button class="btn sec" style="flex:1" data-act="adjust" data-q="${e(q.quote_no)}">${I.edit}${t('adjust')}</button></div>`);
+  sheet.dataset.q = q.quote_no;
+}
 
 function jobSheet(q){
   const a = addrOf(q), dep = depAmt(q), paid = Number(q.deposit_paid||0), p = Number(q.progress||0);
@@ -2027,6 +2039,7 @@ document.addEventListener('click', ev => {
     else if (v==='jobs') { S.tab=0; S.day=''; S.who=''; closeSheet(); render(); document.getElementById('seg').scrollIntoView({behavior:'smooth',block:'start'}); mark(); }
     else if (v==='clients') { clientsSheet(); mark(); }
     else if (v==='more') { moreSheet(); mark(); } }
+  else if (act==='wjob' && q) { delete SLIDE[q.quote_no]; waitSheet(q); }
   else if (act==='job' && q) jobSheet(q);
   else if (act==='nudge' && q) nudge(q);
   else if (act==='doc') openDoc(el.dataset.v);
