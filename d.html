@@ -1627,7 +1627,6 @@ function priceBox(q){ const x = matDoc(q.quote_no); if (!x || q.status === 'Acce
   return `<div class="num" id="pr_v_${qn}" style="font-size:42px;font-weight:800;text-align:center;margin-top:8px">${m0(P.pv)}</div>
   <div style="font-size:13.5px;color:var(--mute);text-align:center">${t('prMove')}</div>
   <input type="range" data-price="${qn}" min="${Math.min(m.min, P.pv)}" max="${Math.max(m.max, P.pv)}" step="50" value="${P.pv}" style="width:100%;height:40px;accent-color:var(--g)">
-  <div style="display:flex;gap:8px">${(m.prices||[]).map(v=>`<button class="btn sec" style="flex:1;padding:9px 4px" data-act="prchip" data-q="${qn}" data-v="${v}">${m0(v)}</button>`).join('')}</div>
   <div style="margin-top:12px;border:2px dashed var(--line);border-radius:14px;padding:6px 12px 10px"><div style="font-size:12.5px;color:var(--mute);font-weight:700">🔒 ${t('docsS')}</div>
   ${line(t('matSpend'), m.spend, '#AA1111')}${line(t('matKeep'), P.pv - m.spend, '#1E8E3E', 'pr_keep_'+qn)}</div>
   <button class="btn pri" id="pr_save_${qn}" style="width:100%;margin-top:10px" data-act="prsave" data-q="${qn}"${P.pv===Number(q.price)?' disabled':''}>${t('prSave')}</button>
