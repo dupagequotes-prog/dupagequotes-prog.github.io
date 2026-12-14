@@ -598,7 +598,7 @@ const TX = {
   jobProgress:'Job progress', changeDate:'Change date', schedDate:'Schedule date', jobDetails:'Job details', viewQuote:'View quote',
   sent:'Sent', viewed:'Viewed', notOpened:'Not opened yet', signed:'Signed', pending:'pending signature',
   sentWhen:'Sent {0}', sentToday:'today', sentYest:'yesterday', daysAgo:'{0} days ago', to:' to {0}', callThem:'give them a call',
-  nudge:'1-tap nudge client', nudgeShort:'Nudge client', adjust:'Adjust quote',
+  textC:'Text it to the client', nudge:'1-tap nudge client', nudgeShort:'Nudge client', adjust:'Adjust quote',
   upcoming:'Upcoming jobs', upSub:'accepted &amp; booked', waiting:'Waiting on clients', notSigned:'{0} not signed yet', won:'Won this month', ofQuotes:'{0} of {1} quotes',
   bill:'Your bill', freeN:'{0} free', schedule:'Schedule', waitTab:'Waiting', allQuotes:'All quotes', jobsN:'{0} jobs', job1:'1 job',
   filtered:'Filtered', showAll:'Show all', nothingHere:'Nothing scheduled here.', noBooked:'No booked jobs yet.<br>They show up here the moment a client taps Accept.',
@@ -624,7 +624,7 @@ const TX = {
   jobProgress:'Avance del trabajo', changeDate:'Cambiar fecha', schedDate:'Poner fecha', jobDetails:'Detalles', viewQuote:'Ver cotización',
   sent:'Enviada', viewed:'Vista', notOpened:'Aún no la abre', signed:'Firmada', pending:'pendiente de firma',
   sentWhen:'Enviada {0}', sentToday:'hoy', sentYest:'ayer', daysAgo:'hace {0} días', to:' a {0}', callThem:'llámele',
-  nudge:'Recordar al cliente', nudgeShort:'Recordar', adjust:'Cambiar cotización',
+  textC:'Enviar por mensaje de texto', nudge:'Recordar al cliente', nudgeShort:'Recordar', adjust:'Cambiar cotización',
   upcoming:'Próximos trabajos', upSub:'aceptados y agendados', waiting:'Esperando clientes', notSigned:'{0} sin firmar', won:'Ganado este mes', ofQuotes:'{0} de {1} cotizaciones',
   bill:'Su cuenta', freeN:'{0} gratis', schedule:'Agenda', waitTab:'Esperando', allQuotes:'Todas', jobsN:'{0} trabajos', job1:'1 trabajo',
   filtered:'Filtrado', showAll:'Ver todo', nothingHere:'Nada agendado aquí.', noBooked:'Todavía no hay trabajos agendados.<br>Aparecen aquí en cuanto un cliente acepta.',
@@ -650,7 +650,7 @@ const TX = {
   jobProgress:'Avanzamento lavoro', changeDate:'Cambia data', schedDate:'Metti data', jobDetails:'Dettagli', viewQuote:'Vedi preventivo',
   sent:'Inviato', viewed:'Visto', notOpened:'Non ancora aperto', signed:'Firmato', pending:'in attesa di firma',
   sentWhen:'Inviato {0}', sentToday:'oggi', sentYest:'ieri', daysAgo:'{0} giorni fa', to:' a {0}', callThem:'chiamalo',
-  nudge:'Ricorda al cliente', nudgeShort:'Ricorda', adjust:'Modifica preventivo',
+  textC:'Invia per SMS', nudge:'Ricorda al cliente', nudgeShort:'Ricorda', adjust:'Modifica preventivo',
   upcoming:'Prossimi lavori', upSub:'accettati e in agenda', waiting:'In attesa dei clienti', notSigned:'{0} non firmati', won:'Vinto questo mese', ofQuotes:'{0} di {1} preventivi',
   bill:'Il tuo conto', freeN:'{0} gratis', schedule:'Agenda', waitTab:'In attesa', allQuotes:'Tutti', jobsN:'{0} lavori', job1:'1 lavoro',
   filtered:'Filtrato', showAll:'Mostra tutto', nothingHere:'Niente in agenda qui.', noBooked:'Ancora nessun lavoro in agenda.<br>Appaiono qui appena un cliente accetta.',
@@ -1637,7 +1637,7 @@ function render0(){
      ${steps(q)}
      <div class="wmeta">${t('sentWhen', d===0?t('sentToday'):d===1?t('sentYest'):t('daysAgo',d))}${c(q).email?t('to',e(c(q).email)):''}${d>=5?` · <b style="color:#b42318">${t('callThem')}</b>`:''}</div>
      ${addrBlock(q)}
-     <div class="btns"><button class="btn pri" data-act="nudge" data-q="${e(q.quote_no)}">${I.bellr}${t('nudge')}</button><button class="btn sec" data-act="adjust" data-q="${e(q.quote_no)}">${I.edit}${t('adjust')}</button></div></div>`; };
+     <div class="btns"><button class="btn pri" data-act="nudge" data-q="${e(q.quote_no)}">${I.bellr}${t('nudge')}</button><button class="btn sec" data-act="adjust" data-q="${e(q.quote_no)}">${I.edit}${t('adjust')}</button></div>${smsBtn(q)}</div>`; };
   // chart: last 6 months, quoted vs won
   const mons = []; { const t=dnum(today); for(let i=5;i>=0;i--){ const d=new Date(t.getFullYear(), t.getMonth()-i, 1); mons.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')); } }
   const mq = mons.map(mo=>sum(Q.filter(q=>q.iso.slice(0,7)===mo),q=>q.price)), mw = mons.map(mo=>sum(Q.filter(q=>q.iso.slice(0,7)===mo && q.status==='Accepted'),q=>q.price));
@@ -1725,13 +1725,13 @@ function jobSheet(q){
        <button class="cm" data-act="crewadd"><span class="add">+</span>${t('add')}</button></div>
      <div style="font-size:12px;color:var(--mute);margin-top:8px">${t('tapName')}</div></div>`:`
    <div class="sbox"><h4>${I.clock}${t('status')}</h4><div style="font-size:14px">${t('waitFor',e(c(q).name))} ${q.viewed_at?`${t('opened',ago(q.last_viewed_at||q.viewed_at))}${q.views>1?t('times',q.views):''}.`:t('notYet')}</div>
-     <div class="btns"><button class="btn pri" data-act="nudge" data-q="${e(q.quote_no)}">${I.bellr}${t('nudgeShort')}</button><button class="btn sec" data-act="adjust" data-q="${e(q.quote_no)}">${I.edit}${t('adjust')}</button></div></div>`}
+     <div class="btns"><button class="btn pri" data-act="nudge" data-q="${e(q.quote_no)}">${I.bellr}${t('nudgeShort')}</button><button class="btn sec" data-act="adjust" data-q="${e(q.quote_no)}">${I.edit}${t('adjust')}</button></div>${smsBtn(q)}</div>`}
    <div class="sbox"><h4>${I.money}${t('payDep')}</h4>
      ${dep||paid?`<label class="tgl"><span>${t('depPaidT',m0(dep||paid))}</span><span class="sw"><input type="checkbox" id="fdp" ${paid?'checked':''}><span></span></span></label>`:`<div style="font-size:13.5px;color:var(--mute)">${t('noDep')}</div>`}
      <div class="bl" style="margin-top:10px"><div><span>${t('totalL')}</span><span class="num">${m0(q.price)}</span></div><div><span>${t('paidL')}</span><span class="num" id="bpaid">${m0(paid)}</span></div><div class="due"><span>${t('balance')}</span><span class="num" id="bdue">${m0(q.price-paid)}</span></div></div>
      <div style="font-size:11.5px;color:var(--mute);margin-top:6px">${t('ownRecord')}</div></div>
    ${q.status==='Accepted'?`<div class="sbox"><h4>${I.doc}${t('notes')}</h4><textarea class="nt" id="fnt" rows="3" placeholder="${t('notesPh')}">${e(q.job_notes||'')}</textarea></div>`:''}
-   <div class="btns" style="grid-template-columns:1fr 1fr"><a class="btn sec" href="${link(q)}&src=k">${I.doc}${t('viewQuote')}</a><button class="btn sec" data-act="copy" data-v="${e(pubLink(q))}">${I.copy}${t('copyLink')}</button></div>`);
+   <div class="btns" style="grid-template-columns:1fr 1fr"><a class="btn sec" href="${link(q)}&src=k">${I.doc}${t('viewQuote')}</a><button class="btn sec" data-act="copy" data-v="${e(pubLink(q))}">${I.copy}${t('copyLink')}</button></div>${q.status==='Accepted'?'':smsBtn(q)}`);
   sheet.dataset.q = q.quote_no;
   const g = id => document.getElementById(id);
   if (g('srg')) { g('srg').oninput = ev => { ev.target.style.setProperty('--v', ev.target.value+'%'); g('sp').textContent = t('complete', ev.target.value); };
@@ -1914,6 +1914,15 @@ function moreSheet(){
 }
 
 /* ---------- actions ---------- */
+// Diego only: opens a text message with the quote link filled in; he picks who to send it to (client's quote language)
+function smsBtn(q){
+  if (D.contractor !== 'Diego Painting LLC') return '';
+  const l = q.language||'', who = D.contractor;
+  const msg = /ital/i.test(l) ? `Buongiorno, ecco il preventivo di ${who} per ${q.project}. Può vederlo e accettarlo qui: ${pubLink(q)}`
+    : /span/i.test(l) ? `Hola, aquí está la cotización de ${who} para ${q.project}. Puede revisarla y aceptarla aquí: ${pubLink(q)}`
+    : `Hi, here is the quote from ${who} for ${q.project}. You can review and accept it here: ${pubLink(q)}`;
+  return `<a class="btn sec" style="margin-top:8px;width:100%;box-sizing:border-box" href="sms:?&amp;body=${encodeURIComponent(msg)}">${I.bellr}${t('textC')}</a>`;
+}
 function nudge(q){
   const n = (c(q).name||'').split(/[ &]/)[0] || 'there';
   const msg = /ital/i.test(q.language||'')
